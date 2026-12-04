@@ -2645,7 +2645,7 @@
   },
   "PartnersList": {
     "title": "Partenaires",
-    "intro": "Paiements encaissés par Ticketwaze Pay pour le compte de nos partenaires. Cet argent leur revient : il n’est compté ni dans Paiements, ni dans Finances, ni dans Analyses.",
+    "intro": "Paiements encaissés par Ticketwaze Pay pour le compte de nos partenaires et des organisations qui l’utilisent. Cet argent leur revient : il n’est compté ni dans Paiements, ni dans Finances, ni dans Analyses.",
     "collected": "Encaissé pour {name}",
     "breakdown": "{count, plural, =0 {Aucun paiement} one {# paiement} other {# paiements}} · MonCash {moncash} · Carte {stripe}",
     "unnotified": "{count, plural, one {# paiement payé} other {# paiements payés}} pas encore confirmé(s) au partenaire",
@@ -2670,7 +2670,8 @@
     },
     "provider": {
       "moncash": "MonCash",
-      "stripe": "Carte"
+      "stripe": "Carte",
+      "natcash": "NatCash"
     },
     "purpose": {
       "admission_fee": "Frais d’admission"
@@ -2690,7 +2691,12 @@
       "no_results": "Aucun paiement ne correspond à ces filtres.",
       "prev": "Page précédente",
       "next": "Page suivante",
-      "fee": "dont {fee} de frais"
+      "fee": "dont {fee} de frais",
+      "fee_taken": "{fee} de frais · {net} crédités",
+      "balance": {
+        "pending": "Dans le solde en attente",
+        "available": "Disponible au retrait"
+      }
     },
     "manage": {
       "title": "Configuration",
@@ -2714,7 +2720,8 @@
         "webhook": "URL du webhook",
         "webhook_hint": "Reçoit « payment.succeeded » à chaque paiement réussi. En https. Pour BTI : l’API de BTI suivie de /api/v1/webhooks/ticketwaze.",
         "origins": "Origines de retour",
-        "origins_hint": "Une par ligne, par exemple https://admission.bti.edu.ht. Un payeur ne peut être renvoyé que vers ces sites."
+        "origins_hint": "Une par ligne, par exemple https://admission.bti.edu.ht. Un payeur ne peut être renvoyé que vers ces sites.",
+        "organisation": "Organisation"
       },
       "drawer": {
         "payments": "Paiements",
@@ -2791,7 +2798,10 @@
         "INVALID_FIELDS": "Vérifiez le nom, l’identifiant et les adresses.",
         "PARTNER_HAS_PAYMENTS": "Ce partenaire a des paiements : mettez-le en pause plutôt.",
         "generic": "Une erreur est survenue. Réessayez."
-      }
-    }
+      },
+      "owner": "Organisation : {name}"
+    },
+    "owner": "Organisation : {name}",
+    "after_fees": "Crédité après frais : {owed}. Encore en attente : {held}."
   }
 }

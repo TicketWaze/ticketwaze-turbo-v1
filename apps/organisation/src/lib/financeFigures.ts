@@ -14,6 +14,10 @@ import { ticketOrganisationAmount } from "@/lib/ticketEarnings";
  *
  * Returned tickets count in none of them. Restaurant and counter sales issue no
  * tickets, so they are not in revenue or profit, but they are in the balance.
+ *
+ * Ticketwaze Pay counts: what customers paid its hooks is revenue (gross) and
+ * what the organisation was credited after the fee is profit (net). Both screens
+ * that call this pass the same `pay` from the API, so they cannot disagree.
  */
 export function financeFigures(
   orders: Order[],
@@ -25,6 +29,7 @@ export function financeFigures(
     | "usdPendingBalance"
   >,
   currency: string,
+  pay?: { gross: { htg: number; usd: number }; net: { htg: number; usd: number } } | null,
 ) {
   // Each ticket with whether its event is online — an unused giveaway seat
   // earns only there (see `ticketOrganisationAmount`).
@@ -37,6 +42,9 @@ export function financeFigures(
     )
     .filter(({ ticket }) => ticket.status !== "RETURNED");
   const round = (n: number) => Math.round(n * 100) / 100;
+  const isUsd = currency === "USD";
+  const payGross = pay ? Number(isUsd ? pay.gross.usd : pay.gross.htg) || 0 : 0;
+  const payNet = pay ? Number(isUsd ? pay.net.usd : pay.net.htg) || 0 : 0;
   const revenue = round(
     tickets.reduce(
       (sum, { ticket }) =>
@@ -45,16 +53,15 @@ export function financeFigures(
           currency === "USD" ? ticket.ticketUsdPrice : ticket.ticketPrice,
         ) || 0),
       0,
-    ),
+    ) + payGross,
   );
   const profit = round(
     tickets.reduce(
       (sum, { ticket, online }) =>
         sum + ticketOrganisationAmount(ticket, currency, online),
       0,
-    ),
+    ) + payNet,
   );
-  const isUsd = currency === "USD";
   return {
     revenue,
     profit,

@@ -2652,7 +2652,7 @@
   },
   "PartnersList": {
     "title": "Partners",
-    "intro": "Payments Ticketwaze Pay collects on behalf of our partners. This money is theirs: it is not counted in Payments, Finance or Analytics.",
+    "intro": "Payments Ticketwaze Pay collects on behalf of our partners and of the organisations that use it. This money is theirs: it is not counted in Payments, Finance or Analytics.",
     "collected": "Collected for {name}",
     "breakdown": "{count, plural, =0 {No payments} one {# payment} other {# payments}} · MonCash {moncash} · Card {stripe}",
     "unnotified": "{count, plural, one {# paid payment} other {# paid payments}} not yet confirmed to the partner",
@@ -2677,7 +2677,8 @@
     },
     "provider": {
       "moncash": "MonCash",
-      "stripe": "Card"
+      "stripe": "Card",
+      "natcash": "NatCash"
     },
     "purpose": {
       "admission_fee": "Admission fee"
@@ -2697,7 +2698,12 @@
       "no_results": "No payment matches these filters.",
       "prev": "Previous page",
       "next": "Next page",
-      "fee": "incl. {fee} fees"
+      "fee": "incl. {fee} fees",
+      "fee_taken": "{fee} fee · {net} credited",
+      "balance": {
+        "pending": "In the pending balance",
+        "available": "Available to withdraw"
+      }
     },
     "manage": {
       "title": "Configuration",
@@ -2721,7 +2727,8 @@
         "webhook": "Webhook URL",
         "webhook_hint": "Receives “payment.succeeded” for every successful payment. Must be https. For BTI: BTI’s API followed by /api/v1/webhooks/ticketwaze.",
         "origins": "Return origins",
-        "origins_hint": "One per line, e.g. https://admission.bti.edu.ht. A payer can only be sent back to these sites."
+        "origins_hint": "One per line, e.g. https://admission.bti.edu.ht. A payer can only be sent back to these sites.",
+        "organisation": "Organisation"
       },
       "drawer": {
         "payments": "Payments",
@@ -2798,7 +2805,10 @@
         "INVALID_FIELDS": "Check the name, identifier and addresses.",
         "PARTNER_HAS_PAYMENTS": "This partner has payments: pause it instead.",
         "generic": "Something went wrong. Try again."
-      }
-    }
+      },
+      "owner": "Organisation: {name}"
+    },
+    "owner": "Organisation: {name}",
+    "after_fees": "Credited after fees: {owed}. Still pending: {held}."
   }
 }

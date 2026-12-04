@@ -692,7 +692,8 @@
         "description": "It takes a few minutes: an ID, a selfie and, for registered organisations, their official papers.",
         "pending_description": "Your documents are under review. You’ll be able to continue once they’re approved.",
         "verify": "Verify now",
-        "back": "Back to dashboard"
+        "back": "Back to dashboard",
+        "pay_title": "Verify your organisation to accept payments"
       },
       "selfie": {
         "open": "Open camera",
@@ -1087,6 +1088,153 @@
       "success_description": "Your withdrawal request is on its way. Our team processes payouts within 1–3 business days, and you’ll get a confirmation once the money is sent.",
       "opening": "Opening finance page…",
       "no_pin": "Create your withdrawal PIN first."
+    },
+    "pay": {
+      "title": "Ticketwaze Pay",
+      "copy": "Copy",
+      "copied": "Copied",
+      "save": "Save",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "credentials": {
+        "title": "Save your credentials",
+        "description": "Copy them now and keep them somewhere safe. For your security we can’t show them again.",
+        "api_key": "API key",
+        "webhook_secret": "Webhook secret",
+        "warning": "Anyone with your API key can create payments in your name. Keep it on your server, never in a web page or an app.",
+        "done": "I’ve saved them"
+      },
+      "rotate": {
+        "key_title": "Create a new API key?",
+        "key_description": "The current key stops working immediately. Update your server with the new one first, or its payments will fail.",
+        "key_confirm": "Create new key",
+        "secret_title": "Create a new webhook secret?",
+        "secret_description": "Messages are signed with the new secret from now on. Update your server so it keeps accepting them.",
+        "secret_confirm": "Create new secret"
+      },
+      "snippet": {
+        "title": "Create your first payment",
+        "description": "Run this from your server with your API key. Amounts are in the currency you choose; MonCash charges in gourdes and cards in US dollars.",
+        "response": "The answer contains a checkoutUrl: send your customer there. They come back to your returnUrl once they have paid, and we confirm the payment to your webhook.",
+        "guide": "Read the full developer guide (PDF)."
+      },
+      "provider": {
+        "moncash": "MonCash",
+        "natcash": "NatCash",
+        "stripe": "Card"
+      },
+      "status": {
+        "successful": "Successful",
+        "pending": "Pending",
+        "failed": "Failed",
+        "cancelled": "Cancelled"
+      },
+      "errors": {
+        "generic": "Something went wrong. Please try again.",
+        "origins_required": "Add at least one website address.",
+        "ORIGIN_NOT_HTTPS": "Website addresses must start with https://.",
+        "WEBHOOK_NOT_HTTPS": "The webhook URL must start with https://.",
+        "INVALID_URL": "One of the addresses is not valid.",
+        "KYC_REQUIRED": "Verify your organisation first.",
+        "name_required": "Give the hook a name (2 characters or more).",
+        "INVALID_FIELDS": "Some fields are not valid.",
+        "HOOK_HAS_PAYMENTS": "This hook has payments, so it can’t be deleted. Pause it instead.",
+        "HOOK_NOT_FOUND": "This hook no longer exists."
+      },
+      "table": {
+        "title": "Payments",
+        "search": "Search by reference or transaction",
+        "reference": "Reference",
+        "method": "Method",
+        "status": "Status",
+        "available": "Available",
+        "available_on": "Available on {date}",
+        "empty": "No payment yet. They appear here as your customers pay.",
+        "no_match": "No payment matches your search.",
+        "load_failed": "We couldn’t load the payments. Please try again.",
+        "hook": "Hook",
+        "all_hooks": "All hooks",
+        "gross": "Customer paid",
+        "net": "You receive",
+        "fee_line": "− {fee} fee ({rate}%)"
+      },
+      "create_hook": "Create hook",
+      "view_only": "Only an owner or an admin can create or manage hooks. You can see the payments here.",
+      "kpi": {
+        "hooks": "Hooks",
+        "hooks_active": "{count} active",
+        "payments": "Paid payments",
+        "gross": "Gross amount",
+        "net": "Net amount",
+        "pending": "Pending",
+        "held": "{amount} not yet withdrawable"
+      },
+      "hooks": {
+        "title": "Hooks",
+        "empty_title": "No hook yet",
+        "empty": "A hook is one website or app that takes payments through Ticketwaze Pay, with its own key, webhook and payments. Create one for each site.",
+        "empty_cta": "Create your first hook",
+        "none_yet": "No payment yet",
+        "last": "Last payment {date}",
+        "table": {
+          "name": "Hook",
+          "status": "Status",
+          "payments": "Payments",
+          "gross": "Gross",
+          "net": "Net"
+        }
+      },
+      "form": {
+        "create_title": "Create a hook",
+        "create_description": "Give it a name, the addresses of your website or app, and optionally a webhook.",
+        "edit_title": "Edit hook",
+        "name": "Hook name",
+        "origins": "Website addresses",
+        "origins_hint": "Where your customers come back to after paying, one per line. https only.",
+        "webhook": "Webhook URL (optional)",
+        "webhook_hint": "We send a signed payment.succeeded message here each time a payment is paid.",
+        "webhook_locked": "Only members who manage webhooks can change this.",
+        "creating": "Creating…",
+        "saving": "Saving…"
+      },
+      "detail": {
+        "title": "Details",
+        "status": "Status",
+        "active": "Active",
+        "paused": "Paused",
+        "paused_note": "This hook is paused: its API key is refused. Payments already started still complete.",
+        "pause": "Pause",
+        "resume": "Resume",
+        "delete": "Delete",
+        "api_key": "API key",
+        "api_key_hint": "The key starts with these characters. We can’t show it again; create a new one if you lose it.",
+        "new_key": "New key",
+        "origins": "Website addresses",
+        "webhook": "Webhook URL",
+        "webhook_secret": "Webhook secret",
+        "new_secret": "New secret",
+        "none": "Not set",
+        "created": "Created"
+      },
+      "delete": {
+        "title": "Delete this hook?",
+        "description": "Its API key stops working immediately and this can’t be undone. A hook that has payments can’t be deleted: pause it instead.",
+        "confirm": "Delete hook"
+      },
+      "finance": {
+        "title": "Ticketwaze Pay",
+        "view_all": "View hooks and payments",
+        "empty": "Payments collected through Ticketwaze Pay will show up here.",
+        "columns": {
+          "reference": "Reference",
+          "hook": "Hook",
+          "method": "Method",
+          "gross": "Customer paid",
+          "net": "You receive",
+          "date": "Paid on"
+        }
+      },
+      "docs": "Documentation"
     }
   },
   "Events": {
@@ -3518,7 +3666,10 @@
         }
       }
     },
-    "back": "Back"
+    "back": "Back",
+    "pay": {
+      "title": "Ticketwaze Pay"
+    }
   },
   "SaveStatus": {
     "saving": "Saving…",

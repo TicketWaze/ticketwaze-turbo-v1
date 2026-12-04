@@ -13,7 +13,7 @@ export default async function KycGateView({
   status,
   canVerify,
 }: {
-  action: "create" | "withdraw";
+  action: "create" | "withdraw" | "pay";
   status: KycStatus;
   canVerify: boolean;
 }) {
@@ -32,7 +32,13 @@ export default async function KycGateView({
           <h2 className="font-primary font-medium text-[2.6rem] leading-[3.2rem] text-black">
             {pending
               ? t("pending.title")
-              : t(action === "create" ? "gate.create_title" : "gate.withdraw_title")}
+              : t(
+                  action === "create"
+                    ? "gate.create_title"
+                    : action === "pay"
+                      ? "gate.pay_title"
+                      : "gate.withdraw_title",
+                )}
           </h2>
           <p className="text-[1.5rem] leading-[2.5rem] text-neutral-700">
             {pending

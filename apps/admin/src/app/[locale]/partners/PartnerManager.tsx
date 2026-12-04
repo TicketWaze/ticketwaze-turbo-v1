@@ -42,6 +42,9 @@ export type ManagedPartner = {
   slug: string;
   name: string;
   active: boolean;
+  /** The organisation this account pays into; null for a legacy partner. */
+  organisationId: string | null;
+  organisationName: string | null;
   apiKeyPrefix: string;
   webhookUrl: string | null;
   hasWebhookSecret: boolean;
@@ -252,6 +255,11 @@ export default function PartnerManager({ initial }: { initial: ManagedPartner[] 
                   <span className="flex flex-col">
                     <span className="font-medium">{partner.name}</span>
                     <span className="text-[1.2rem] leading-6 text-neutral-500">{partner.slug}</span>
+                    {partner.organisationName && (
+                      <span className="text-[1.2rem] leading-6 text-primary-500">
+                        {t("owner", { name: partner.organisationName })}
+                      </span>
+                    )}
                   </span>
                 </td>
                 <td className={cn(TABLE_CELL, "whitespace-nowrap font-mono text-[1.3rem]")}>
@@ -296,6 +304,8 @@ export default function PartnerManager({ initial }: { initial: ManagedPartner[] 
                     </p>
                   )}
                   {detailRow(t("fields.slug"), selected.slug)}
+                  {selected.organisationName &&
+                    detailRow(t("fields.organisation"), selected.organisationName)}
                   {detailRow(
                     t("columns.status"),
                     <Badge tone={selected.active ? "success" : "warning"}>
