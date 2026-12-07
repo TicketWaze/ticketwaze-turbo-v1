@@ -12,6 +12,7 @@ import {
   needsRefresh,
   readJsonBody,
   refreshApiTokens,
+  revokeApiSession,
   sharedSessionCookies,
 } from "@ticketwaze/auth";
 
@@ -198,6 +199,12 @@ const nextAuthResult = NextAuth({
   pages: {
     signIn: "/auth/login",
     error: "/auth/login",
+  },
+  events: {
+    // Best-effort: revoke the API token too, never blocks signing out.
+    async signOut(message) {
+      await revokeApiSession("/auth/logout", "GET", "token" in message ? message.token : null);
+    },
   },
   callbacks: {
     async signIn({ user, account }) {

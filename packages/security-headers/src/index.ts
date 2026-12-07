@@ -139,7 +139,7 @@ export type AllowedFeature = "camera" | "microphone" | "geolocation";
  * and admin apps reported "no permission" without asking, because of it.
  */
 export function securityHeaders(
-  options: { csp?: CspOptions; allow?: AllowedFeature[] } = {}
+  options: { csp?: CspOptions; allow?: AllowedFeature[]; noindex?: boolean } = {}
 ): SecurityHeader[] {
   const allowed = new Set(options.allow ?? []);
   const headers = baselineSecurityHeaders.map((header) =>
@@ -160,6 +160,10 @@ export function securityHeaders(
     headers.push(buildContentSecurityPolicy(options.csp));
     // Full policy still report-only: enforce the low-risk directives now.
     if (options.csp.reportOnly) headers.push(buildEnforcedBaselinePolicy(options.csp));
+  }
+  // Private dashboards (admin, organisation, payment): keep out of search results.
+  if (options.noindex) {
+    headers.push({ key: "X-Robots-Tag", value: "noindex, nofollow" });
   }
   return headers;
 }

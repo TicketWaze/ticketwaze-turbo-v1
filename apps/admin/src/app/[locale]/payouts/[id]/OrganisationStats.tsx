@@ -10,6 +10,34 @@ import formatDate from "@/lib/FormatDate";
 import Separator from "@/components/shared/Separator";
 import { TickCircle, CloseCircle } from "iconsax-reactjs";
 
+// Organisation-supplied URLs only become links when they are http(s); anything
+// else (javascript:, data:…) is shown as plain text.
+function safeHttpUrl(value: unknown): string | undefined {
+  try {
+    const url = new URL(String(value).trim());
+    return url.protocol === "http:" || url.protocol === "https:"
+      ? url.href
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function SafeLink({ url }: { url: unknown }) {
+  const href = safeHttpUrl(url);
+  if (!href) return <>{String(url)}</>;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-primary-500 underline underline-offset-2"
+    >
+      {String(url)}
+    </a>
+  );
+}
+
 function Row({ label, value }: { label: string; value?: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-[0.4rem]">
@@ -74,14 +102,7 @@ export default function OrganisationStats({
           label={t("fields.website")}
           value={
             organisation.organisationWebsite ? (
-              <a
-                href={organisation.organisationWebsite}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary-500 underline underline-offset-2"
-              >
-                {organisation.organisationWebsite}
-              </a>
+              <SafeLink url={organisation.organisationWebsite} />
             ) : undefined
           }
         />
@@ -228,16 +249,7 @@ export default function OrganisationStats({
                     <Row
                       key={platform}
                       label={platform}
-                      value={
-                        <a
-                          href={String(url)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-primary-500 underline underline-offset-2"
-                        >
-                          {String(url)}
-                        </a>
-                      }
+                      value={<SafeLink url={url} />}
                     />
                   ) : null,
               )}

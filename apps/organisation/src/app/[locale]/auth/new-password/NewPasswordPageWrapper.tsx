@@ -20,7 +20,12 @@ export default function NewPasswordPageWrapper({
   const t = useTranslations("Auth.new_password");
   const NewPasswordSchema = z
     .object({
-      password: z.string().min(8, t("errors.password_length")),
+      // Same rules as register and the forgot-password form (and the API).
+      password: z
+        .string()
+        .min(8, t("errors.password_length"))
+        .refine((p) => /[A-Z]/.test(p))
+        .refine((p) => /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(p)),
       password_confirmation: z.string().min(8, t("errors.password_length")),
     })
     .refine((data) => data.password === data.password_confirmation, {
@@ -93,7 +98,9 @@ export default function NewPasswordPageWrapper({
               transition={{ duration: 0.5, delay: 0.4 }}
             >
               <PasswordInput
-                error={errors.password?.message}
+                t={t}
+                validate={true}
+                maxLength={72}
                 {...register("password")}
               >
                 {t("placeholders.password")}
@@ -106,6 +113,7 @@ export default function NewPasswordPageWrapper({
             >
               <PasswordInput
                 error={errors.password_confirmation?.message}
+                maxLength={72}
                 {...register("password_confirmation")}
               >
                 {t("placeholders.confirm")}

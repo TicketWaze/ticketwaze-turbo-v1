@@ -153,6 +153,22 @@ const nextAuthResult = NextAuth({
     error: "/auth/login",
   },
 
+  events: {
+    // Best-effort: revoke the admin's API token too, never blocks signing out.
+    async signOut(message) {
+      const token = "token" in message ? message.token : null;
+      const accessToken = token?.accessToken;
+      if (typeof accessToken !== "string" || !accessToken) return;
+      try {
+        await fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/auth/logout`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${accessToken}` },
+          signal: AbortSignal.timeout(3000),
+        });
+      } catch {}
+    },
+  },
+
   callbacks: {
     /**
      * SIGN-IN CALLBACK

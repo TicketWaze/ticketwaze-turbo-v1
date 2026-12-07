@@ -8,6 +8,7 @@ import {
   assertVerified,
   needsRefresh,
   refreshApiTokens,
+  revokeApiSession,
   sanitizeSessionUpdate,
   sharedSessionCookies,
   verifyMfaLogin,
@@ -125,6 +126,12 @@ const nextAuthResult = NextAuth({
     error: "/auth/login",
   },
 
+  events: {
+    // Best-effort: revoke the API token too, never blocks signing out.
+    async signOut(message) {
+      await revokeApiSession("/auth/logout", "GET", "token" in message ? message.token : null);
+    },
+  },
   callbacks: {
     async signIn({ user, account }) {
       if (account?.provider === "google") {
