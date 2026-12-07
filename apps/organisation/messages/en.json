@@ -1087,7 +1087,8 @@
       "success_title": "Withdrawal Initiated Successfully",
       "success_description": "Your withdrawal request is on its way. Our team processes payouts within 1–3 business days, and you’ll get a confirmation once the money is sent.",
       "opening": "Opening finance page…",
-      "no_pin": "Create your withdrawal PIN first."
+      "no_pin": "Create your withdrawal PIN first.",
+      "pin_locked": "Too many incorrect PINs. Withdrawals are locked for 30 minutes."
     },
     "pay": {
       "title": "Ticketwaze Pay",

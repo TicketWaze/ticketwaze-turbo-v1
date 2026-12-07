@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
+import { sanitizeRichHtml } from "@ticketwaze/ui/sanitize";
 import { Restaurant } from "@ticketwaze/typescript-config";
 import {
   DrawerContent,
@@ -87,7 +88,7 @@ export default function RestaurantDrawerContent({
             <Section title={t("description")}>
               <div
                 className="rich-text text-[1.5rem] leading-8 text-neutral-700"
-                dangerouslySetInnerHTML={{ __html: restaurant.description }}
+                dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(restaurant.description) }}
               />
             </Section>
 

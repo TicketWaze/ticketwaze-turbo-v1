@@ -1,6 +1,24 @@
 import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import Google from "next-auth/providers/google";
+import { headers } from "next/headers";
+
+/**
+ * The visitor's address for the API's per-address limits: this app signs admins
+ * in from its own server, so without it every admin shares one address. Inert
+ * unless the API is configured to trust the proxy (TRUST_PROXY).
+ */
+async function clientIpHeaders(): Promise<Record<string, string>> {
+  try {
+    const incoming = await headers();
+    const ip =
+      incoming.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      incoming.get("x-real-ip")?.trim();
+    return ip && ip.length <= 64 ? { "X-Forwarded-For": ip } : {};
+  } catch {
+    return {};
+  }
+}
 
 /**
  * A refusal from the API, surfaced to the page as `result.code` (e.g.
@@ -22,7 +40,10 @@ class AdminAuthError extends CredentialsSignin {
 async function adminSession(path: string, body: Record<string, unknown>) {
   const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}${path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      ...(await clientIpHeaders()),
+    },
     body: JSON.stringify(body),
   }).catch(() => null);
   if (response?.status === 429) throw new AdminAuthError("TOO_MANY_ATTEMPTS");
@@ -144,7 +165,10 @@ const nextAuthResult = NextAuth({
           `${process.env.NEXT_PUBLIC_API_URL}/auth/admin/login/google`,
           {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              ...(await clientIpHeaders()),
+            },
             body: JSON.stringify({ idToken: account.id_token }),
           },
         );

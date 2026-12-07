@@ -39,6 +39,7 @@
     "@ticketwaze/client-logging": "*",
     "@ticketwaze/pricing": "*",
     "@ticketwaze/security-headers": "*",
+    "@ticketwaze/ui": "*",
     "@types/node": "^20",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19",

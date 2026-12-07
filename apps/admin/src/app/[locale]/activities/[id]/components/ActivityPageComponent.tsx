@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeRichHtml } from "@ticketwaze/ui/sanitize";
 import { useState } from "react";
 import BackButton from "@/components/shared/BackButton";
 import { ButtonNeutral } from "@/components/shared/buttons";
@@ -432,7 +433,7 @@ export default function ActivityPageComponent({ event }: { event: Event }) {
             </span>
             <div
               className="rich-text text-[1.5rem] leading-[3rem] text-neutral-700"
-              dangerouslySetInnerHTML={{ __html: event.eventDescription }}
+              dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(event.eventDescription) }}
             />
           </div>
           <div className="h-[2px] w-full shrink-0 bg-neutral-100" />

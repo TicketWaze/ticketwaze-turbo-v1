@@ -1,3 +1,4 @@
+import { sanitizeRichHtml } from "@ticketwaze/ui/sanitize";
 import AttendeeLayout from "@/components/Layouts/AttendeeLayout";
 import MoreInfoDialog from "@/components/activity/MoreInfoDialog";
 import ContactInfo from "@/components/activity/ContactInfo";
@@ -228,7 +229,7 @@ export default async function UpcomingEventPage({
                 </span>
                 <div
                   className="rich-text text-[1.6rem] font-sans leading-10 text-neutral-700"
-                  dangerouslySetInnerHTML={{ __html: event.eventDescription }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(event.eventDescription) }}
                 />
               </div>
               <Separator />

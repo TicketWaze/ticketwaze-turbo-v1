@@ -1086,7 +1086,8 @@
       "success_title": "Retrait initié avec succès",
       "success_description": "Votre demande de retrait est en route. Notre équipe traite les paiements sous 1 à 3 jours ouvrables et vous recevrez une confirmation dès l’envoi des fonds.",
       "opening": "Ouverture de la page Finance…",
-      "no_pin": "Créez d’abord votre code de retrait."
+      "no_pin": "Créez d’abord votre code de retrait.",
+      "pin_locked": "Trop de codes incorrects. Les retraits sont bloqués pendant 30 minutes."
     },
     "pay": {
       "title": "Ticketwaze Pay",

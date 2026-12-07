@@ -225,6 +225,9 @@ export async function readSharedSession(
   return null;
 }
 
+// The visitor's address, forwarded on server-to-server sign-in calls.
+export { clientIpHeaders } from "./client-ip";
+
 // Email 2FA (server side). The browser-safe half is "@ticketwaze/auth/mfa".
 export {
   MfaRequiredError,

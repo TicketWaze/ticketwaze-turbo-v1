@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeRichHtml } from "@ticketwaze/ui/sanitize";
 import { slugify } from "@/lib/Slugify";
 import { Raffle } from "@ticketwaze/typescript-config";
 import {
@@ -56,7 +57,7 @@ export default function RaffleDrawerContent({ raffle }: { raffle: Raffle }) {
               </span>
               <div
                 className="rich-text text-[1.5rem] leading-8 text-neutral-700"
-                dangerouslySetInnerHTML={{ __html: raffle.description }}
+                dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(raffle.description) }}
               />
             </div>
             <div className={"w-full flex flex-col gap-[1.5rem] justify-start"}>

@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { sanitizeRichHtml } from "@ticketwaze/ui/sanitize";
 import AttendeeLayout from "@/components/Layouts/AttendeeLayout";
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -86,7 +87,7 @@ export default async function MyRafflePage({
               </span>
               <div
                 className="rich-text text-[1.6rem] font-sans leading-10 text-neutral-700"
-                dangerouslySetInnerHTML={{ __html: raffle.description }}
+                dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(raffle.description) }}
               />
             </div>
             <Separator />

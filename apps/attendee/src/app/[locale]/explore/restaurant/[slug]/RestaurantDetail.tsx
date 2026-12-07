@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeRichHtml } from "@ticketwaze/ui/sanitize";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
@@ -276,7 +277,7 @@ export default function RestaurantDetail({
               </span>
               <div
                 className="rich-text text-[1.6rem] font-sans leading-10 text-neutral-700"
-                dangerouslySetInnerHTML={{ __html: restaurant.description }}
+                dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(restaurant.description) }}
               />
             </div>
           </>

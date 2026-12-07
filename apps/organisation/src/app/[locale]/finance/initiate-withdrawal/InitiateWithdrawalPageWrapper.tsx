@@ -216,6 +216,7 @@ export default function InitiateWithdrawalPageWrapper({
       const messages: Record<string, string> = {
         pin: t("errors.incorrectPin"),
         no_pin: ti("no_pin"),
+        pin_locked: ti("pin_locked"),
         Unauthorized: t("errors.Unauthorized"),
         insufficient: t("errors.insufficient"),
         pending_exists: t("errors.pending_exists"),

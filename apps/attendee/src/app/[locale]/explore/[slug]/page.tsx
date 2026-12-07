@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { sanitizeRichHtml } from "@ticketwaze/ui/sanitize";
 import TrackActivityView from "@/components/activity/TrackActivityView";
 import AttendeeLayout from "@/components/Layouts/AttendeeLayout";
 import Image from "next/image";
@@ -539,7 +540,7 @@ export default async function EventPage({
                 </span>
                 <div
                   className="rich-text text-[1.6rem] font-sans leading-10 text-neutral-700"
-                  dangerouslySetInnerHTML={{ __html: event.eventDescription }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(event.eventDescription) }}
                 />
               </div>
               {eventPerformers.length > 0 && (

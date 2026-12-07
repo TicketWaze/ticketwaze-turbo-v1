@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeRichHtml } from "@ticketwaze/ui/sanitize";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Calendar2, Clock, Location, Call } from "iconsax-reactjs";
@@ -78,7 +79,7 @@ export default function ActivityDetailShell({
             </span>
             <div
               className="rich-text text-[1.5rem] leading-[3rem] text-neutral-700"
-              dangerouslySetInnerHTML={{ __html: aboutHtml }}
+              dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(aboutHtml) }}
             />
           </div>
           {divider}

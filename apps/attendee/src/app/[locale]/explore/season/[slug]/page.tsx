@@ -1,3 +1,4 @@
+import { sanitizeRichHtml } from "@ticketwaze/ui/sanitize";
 import TrackActivityView from "@/components/activity/TrackActivityView";
 import AttendeeLayout from "@/components/Layouts/AttendeeLayout";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -376,7 +377,7 @@ export default async function SeasonPage({
                 </span>
                 <div
                   className="rich-text text-[1.6rem] font-sans leading-10 text-neutral-700"
-                  dangerouslySetInnerHTML={{ __html: season.description }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(season.description) }}
                 />
               </div>
               <div className="lg:hidden flex flex-col gap-8">

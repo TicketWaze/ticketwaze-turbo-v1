@@ -7,6 +7,7 @@ import { GOOGLE_SIGNUP_COOKIE } from "./googleSignupIntent";
 import {
   assertNoMfa,
   assertVerified,
+  clientIpHeaders,
   verifyMfaLogin,
   needsRefresh,
   readJsonBody,
@@ -141,7 +142,10 @@ const nextAuthResult = NextAuth({
             `${process.env.NEXT_PUBLIC_API_URL}/auth/login/google`,
             {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: {
+                "Content-Type": "application/json",
+                ...(await clientIpHeaders()),
+              },
               body: JSON.stringify({
                 idToken: credentials.googleIdToken as string,
                 // Same as the redirect flow below: new Google users get an account.
@@ -164,7 +168,10 @@ const nextAuthResult = NextAuth({
           `${process.env.NEXT_PUBLIC_API_URL}/auth/login`,
           {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              ...(await clientIpHeaders()),
+            },
             body: JSON.stringify({
               email: credentials.email,
               password: credentials.password,
@@ -208,7 +215,10 @@ const nextAuthResult = NextAuth({
             `${process.env.NEXT_PUBLIC_API_URL}/auth/login/google`,
             {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: {
+                "Content-Type": "application/json",
+                ...(await clientIpHeaders()),
+              },
               body: JSON.stringify({
                 idToken: account.id_token,
                 noCreate: false,

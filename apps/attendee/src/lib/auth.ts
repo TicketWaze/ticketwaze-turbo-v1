@@ -4,6 +4,7 @@ import Google from "next-auth/providers/google";
 import { cookies } from "next/headers";
 import {
   assertNoMfa,
+  clientIpHeaders,
   assertVerified,
   needsRefresh,
   refreshApiTokens,
@@ -65,7 +66,10 @@ const nextAuthResult = NextAuth({
             `${process.env.NEXT_PUBLIC_API_URL}/auth/login/google`,
             {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: {
+                "Content-Type": "application/json",
+                ...(await clientIpHeaders()),
+              },
               body: JSON.stringify(body),
             },
           );
@@ -87,7 +91,10 @@ const nextAuthResult = NextAuth({
           `${process.env.NEXT_PUBLIC_API_URL}/auth/login`,
           {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              ...(await clientIpHeaders()),
+            },
             body: JSON.stringify({
               email: credentials.email,
               password: credentials.password,
@@ -132,7 +139,10 @@ const nextAuthResult = NextAuth({
           `${process.env.NEXT_PUBLIC_API_URL}/auth/login/google`,
           {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              ...(await clientIpHeaders()),
+            },
             body: JSON.stringify({
               idToken: account.id_token,
               ...(referralCode ? { referralCode } : {}),
