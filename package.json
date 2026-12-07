@@ -19,7 +19,8 @@
   },
   "resolutions": {
     "ws": "^8.21.0",
-    "next-intl": "^4.9.2"
+    "next-intl": "^4.9.2",
+    "@auth/core": "^0.41.3"
   },
   "optionalDependencies": {
     "@parcel/watcher-linux-x64-glibc": "2.5.1"
