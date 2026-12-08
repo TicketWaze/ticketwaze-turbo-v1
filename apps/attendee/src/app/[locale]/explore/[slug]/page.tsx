@@ -204,7 +204,7 @@ export default async function EventPage({
   /*
    * Favourite state, for signed-in visitors only.
    *
-   * GUARDED ON THE TOKEN, matching the raffle, sale and restaurant pages.
+   * GUARDED ON THE TOKEN, matching the sale page.
    * Without the guard the header was built as `Bearer ${session?.user...}`,
    * which stringifies to the literal "Bearer undefined" when nobody is signed
    * in: a guaranteed 401 on every anonymous view of every event page, and one
@@ -540,7 +540,9 @@ export default async function EventPage({
                 </span>
                 <div
                   className="rich-text text-[1.6rem] font-sans leading-10 text-neutral-700"
-                  dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(event.eventDescription) }}
+                  dangerouslySetInnerHTML={{
+                    __html: sanitizeRichHtml(event.eventDescription),
+                  }}
                 />
               </div>
               {eventPerformers.length > 0 && (

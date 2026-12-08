@@ -153,7 +153,7 @@ function eachGroup<T>(make: (group: FeeGroup) => T): Record<FeeGroup, T> {
  * every route and would tell an admin nothing.
  *
  * Rendered as a sibling of the actions menu on the event page (`hideTrigger`),
- * and with its own trigger button on the raffle, product and venue pages.
+ * and with its own trigger button on the product page.
  */
 export default function FeesHandlerDialog({
   kind,

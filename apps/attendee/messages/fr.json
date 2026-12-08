@@ -652,84 +652,6 @@
       "pending": "Connectez-vous pour reprendre les achats commencés mais non terminés."
     }
   },
-  "Raffle": {
-    "back": "Retour",
-    "tag": "Tirage",
-    "entryPrice": "Prix d'entrée",
-    "perEntry": "par entrée",
-    "drawDate": "Date du tirage",
-    "entriesLeft": "Entrées restantes",
-    "unlimited": "Illimité",
-    "soldOut": "Épuisé",
-    "about": "À propos de ce tirage",
-    "prizes": "Prix",
-    "followers": "Abonnés",
-    "direction": "Itinéraire",
-    "openMaps": "Ouvrir dans Maps",
-    "noDescription": "Aucune description",
-    "buyEntries": "Acheter des entrées",
-    "checkout": {
-      "title": "Acheter des entrées",
-      "quantity": "Quantité",
-      "subtotal": "Sous-total",
-      "fees": "Frais",
-      "total": "Total",
-      "walletBalance": "Solde du portefeuille",
-      "payWithWallet": "Payer avec le portefeuille",
-      "insufficient": "Solde du portefeuille insuffisant",
-      "loginRequired": "Veuillez vous connecter pour acheter des entrées.",
-      "login": "Se connecter",
-      "success": "Entrées achetées",
-      "max": "Seulement {count} entrées restantes",
-      "guest": {
-        "title": "Vos informations",
-        "firstName": "Prénom",
-        "lastName": "Nom",
-        "email": "Courriel",
-        "required": "Veuillez saisir votre nom et votre courriel."
-      }
-    },
-    "myEntries": {
-      "title": "Vos participations",
-      "count": "{count, plural, one {# numéro} other {# numéros}} dans ce tirage",
-      "awaitingDraw": "Les gagnants sont annoncés après le tirage. Si l'un de vos numéros est tiré au sort, nous vous contacterons par e-mail.",
-      "organiser": "Organisé par"
-    },
-    "drawComplete": "Tirage effectué",
-    "cancelled": "Annulé",
-    "results": {
-      "title": "Résultats",
-      "anonymous": "Gagnant",
-      "fairness": "Les gagnants ont été tirés avec un générateur aléatoire sécurisé et le tirage a été enregistré, afin que son résultat puisse être vérifié de manière indépendante.",
-      "watch": "Regarder le tirage"
-    },
-    "myEntriesDrawn": {
-      "won": "Vous avez gagné ! L'organisateur vous contactera pour la remise de votre lot.",
-      "lost": "Le tirage a eu lieu et vos numéros n'ont pas été tirés cette fois.",
-      "cancelled": "Ce tirage a été annulé et vos participations ont été remboursées sur votre portefeuille."
-    },
-    "draw": {
-      "eyebrow": "Le tirage",
-      "notYet": "Ce tirage n'a pas encore eu lieu",
-      "entriesSoFar": "{count, plural, one {# participation à ce jour} other {# participations à ce jour}}",
-      "cancelled": "Ce tirage a été annulé et n'a pas eu lieu. Toutes les participations vendues ont été remboursées.",
-      "entriesInDraw": "{count, plural, one {# participation dans ce tirage} other {# participations dans ce tirage}}",
-      "drawingRank": "Tirage du lot n°{rank}",
-      "anonymous": "Gagnant",
-      "replay": "Revoir le tirage",
-      "skip": "Passer aux résultats",
-      "noWinners": "Aucune participation vendue, aucun lot n'a été attribué.",
-      "verify": {
-        "title": "Vérifier ce tirage",
-        "explainer": "Les gagnants ont été tirés avec un générateur aléatoire sécurisé. La graine ci-dessous, combinée à la liste ordonnée des participations, reproduit exactement ce résultat : pour chaque rang, HMAC-SHA256 de la graine avec le message « rank:N », lu comme un entier 64 bits big-endian modulo la taille du tirage, donne la position gagnante.",
-        "algorithm": "Algorithme",
-        "seed": "Graine du tirage",
-        "entriesHash": "Empreinte de la liste (SHA-256)"
-      }
-    },
-    "salesEnd": "Fin des entrées",
-    "salesClosed": "Entrées fermées"
-  },
   "Explore": {
     "title": "Explorer les activités",
     "subtitle": "Bon retour ",
@@ -756,8 +678,6 @@
       "sport": "Sport",
       "allSports": "Tous les sports"
     },
-    "raffles": "Tirages",
-    "restaurants": "Bar & Restaurant",
     "sales": "Produits numériques",
     "categories": {
       "conference": "Conférence",
@@ -924,9 +844,7 @@
       "days": "{count, plural, one {# jour} other {# jours}} <muted>restant(s)</muted>",
       "hours": "{count, plural, one {# heure} other {# heures}} <muted>restante(s)</muted>",
       "minutes": "{count, plural, one {# minute} other {# minutes}} <muted>restante(s)</muted>",
-      "soon": "<muted>Commence bientôt</muted>",
-      "awaitingDraw": "En attente du tirage",
-      "drawn": "Tirage effectué"
+      "soon": "<muted>Commence bientôt</muted>"
     },
     "entries": "participations",
     "tickets": "{count, plural, one {billet} other {billets}}",
@@ -1070,105 +988,6 @@
       "back": "Retour",
       "online_note": "Les activités en ligne nécessitent un compte, afin de vous ajouter à l’invitation et de vous permettre de rejoindre l’appel.",
       "or": "Ou"
-    },
-    "raffleCard": {
-      "tag": "Tirage",
-      "draw": "Tirage :",
-      "entries": "billets",
-      "unlimited": "Billets illimités",
-      "entry": "billet"
-    },
-    "restaurantCard": {
-      "tag": "Bar & Restaurant",
-      "open": "Ouvert",
-      "always_open": "Ouvert 24h/24",
-      "closed_today": "Fermé aujourd'hui"
-    },
-    "restaurantDetail": {
-      "open": "Ouvert",
-      "closed": "Fermé",
-      "today": "Aujourd'hui",
-      "closed_today": "Fermé aujourd'hui",
-      "always_open": "Ouvert 24h/24",
-      "call": "Appeler",
-      "directions": "Itinéraire",
-      "menu": "Menu",
-      "unavailable": "Épuisé",
-      "hours": "Heures d'ouverture",
-      "days": {
-        "0": "Dimanche",
-        "1": "Lundi",
-        "2": "Mardi",
-        "3": "Mercredi",
-        "4": "Jeudi",
-        "5": "Vendredi",
-        "6": "Samedi"
-      },
-      "details": "Détails",
-      "about": "À propos",
-      "delivery_available": "Livraison disponible",
-      "back": "Retour",
-      "reserve": "Réserver",
-      "no_location": "Cet établissement n'a pas encore ajouté sa position sur la carte."
-    },
-    "reserve": {
-      "page_title": "Réserver une table",
-      "checkout_title": "Confirmez votre réservation",
-      "confirmation_title": "Votre réservation",
-      "back": "Retour",
-      "title": "Réserver une table chez {name}",
-      "fee_notice": "Des frais de réservation non remboursables de {fee} confirment votre table. Vous avez {minutes} minutes pour payer après avoir choisi une heure.",
-      "no_fee_notice": "Choisissez une heure pour réserver votre table.",
-      "party_size": "Combien êtes-vous ?",
-      "guests": "{count, plural, one {# personne} other {# personnes}}",
-      "date": "Quel jour ?",
-      "time": "À quelle heure ?",
-      "no_slots": "Aucune table disponible ce jour-là. Essayez une autre date ou un plus petit groupe.",
-      "slot_full": "Complet",
-      "your_details": "Vos coordonnées",
-      "details_hint": "Le restaurant les utilise pour garder votre table et vous joindre en cas de changement.",
-      "name": "Nom complet",
-      "email": "E-mail",
-      "phone": "Numéro de téléphone",
-      "note": "Quelque chose à signaler ? (facultatif)",
-      "continue": "Continuer vers le paiement",
-      "pay_now": "Payer et confirmer",
-      "hold_countdown": "Table gardée pendant",
-      "hold_expired": "Votre réservation temporaire a expiré. La table a été libérée.",
-      "pick_again": "Choisir une autre heure",
-      "non_refundable": "Ces frais de réservation ne sont pas remboursés en cas d’annulation ou d’absence.",
-      "insufficient": "Le solde de votre portefeuille ne couvre pas ce montant.",
-      "already_confirmed": "Cette réservation est déjà confirmée.",
-      "code_is": "Votre code est {code}.",
-      "confirmed_heading": "Votre table est réservée",
-      "code_label": "Code",
-      "restaurant_label": "Restaurant",
-      "when_label": "Quand",
-      "party_label": "Groupe",
-      "name_label": "Au nom de",
-      "fee_label": "Frais de réservation",
-      "status_label": "Statut",
-      "show_code_hint": "Présentez ce code à votre arrivée. Conservez cette page ou faites une capture d’écran.",
-      "status": {
-        "pending": "En attente de paiement",
-        "confirmed": "Confirmée",
-        "seated": "Installée",
-        "cancelled": "Annulée",
-        "no_show": "Absence"
-      },
-      "errors": {
-        "slot": "Choisissez une heure.",
-        "name": "Entrez votre nom.",
-        "email": "Entrez votre e-mail.",
-        "generic": "Impossible de garder cette table. Réessayez."
-      },
-      "closed_day": "Le restaurant est fermé ce jour-là",
-      "step_time": "Date et heure",
-      "step_details": "Vos coordonnées",
-      "step_summary": "Récapitulatif",
-      "max_party": "{count, plural, one {Ce restaurant accueille une personne par créneau} other {Ce restaurant accueille jusqu’à # personnes par créneau}}.",
-      "all_slots_full": "{count, plural, one {Aucune table pour une personne ce jour-là} other {Aucune table pour # personnes ce jour-là}}. Essayez une autre date ou un plus petit groupe.",
-      "download_ticket": "Télécharger ma réservation"
     },
     "changeRefundWindowNotice": "L'organisateur a modifié cette activité après votre achat. Vous pouvez retourner vos billets et être remboursé intégralement pendant une courte période, même s'ils ne sont normalement pas remboursables.",
     "saleCard": {
@@ -1343,20 +1162,10 @@
       "nothing_to_apply": "Vos jetons ne peuvent pas être appliqués à cette commande."
     },
     "success": {
-      "raffle": {
-        "title": "Participations confirmées",
-        "text": "Bonne chance pour le tirage ! Vos participations sont enregistrées et une copie arrive dans votre e-mail.",
-        "cta": "Ouverture de vos participations..."
-      },
       "sale": {
         "title": "Achat terminé",
         "text": "Votre achat est confirmé ! Vos fichiers sont prêts à être téléchargés dans Achats.",
         "cta": "Ouverture de vos achats..."
-      },
-      "reservation": {
-        "title": "Réservation confirmée",
-        "text": "Votre réservation est confirmée ! Vous trouverez les détails ici et dans votre e-mail.",
-        "cta": "Ouverture de votre réservation..."
       },
       "checking": "Confirmation de votre paiement..."
     }
@@ -1750,10 +1559,6 @@
       "title": "Activité modifiée",
       "body": "« {activity} » a changé : {changes}. Consultez les nouveaux détails."
     },
-    "raffle_changed": {
-      "title": "Tirage modifié",
-      "body": "« {activity} » a changé : {changes}."
-    },
     "activity_deletion_scheduled": {
       "title": "Activité peut-être annulée",
       "body": "L'organisateur prévoit d'annuler « {activity} ». Si c'est le cas, vous serez remboursé."
@@ -1786,14 +1591,6 @@
       "title": "Billet retourné",
       "body": "Votre retour pour « {activity} » a bien été effectué."
     },
-    "raffle_entry_confirmed": {
-      "title": "Vous participez au tirage",
-      "body": "{count, plural, one {Votre participation} other {Vos # participations}} pour « {activity} » {count, plural, one {est confirmée} other {sont confirmées}}. Bonne chance !"
-    },
-    "reservation_confirmed": {
-      "title": "Table réservée",
-      "body": "Votre réservation chez {activity} est confirmée."
-    },
     "sale_confirmed": {
       "title": "Achat confirmé",
       "body": "Vous avez acheté « {activity} ». Il est dans vos achats."
@@ -1805,18 +1602,6 @@
     "invitation_revoked": {
       "title": "Invitation retirée",
       "body": "L'organisateur a retiré votre invitation à « {activity} »."
-    },
-    "raffle_won": {
-      "title": "Vous avez gagné !",
-      "body": "Vous avez gagné « {prize} » au tirage « {activity} »."
-    },
-    "raffle_result": {
-      "title": "Résultats du tirage",
-      "body": "Le tirage « {activity} » a eu lieu. Voir les résultats."
-    },
-    "raffle_cancelled": {
-      "title": "Tirage annulé",
-      "body": "« {activity} » a été annulé. Vos participations ont été remboursées sur votre portefeuille."
     },
     "wallet_credited": {
       "title": "Portefeuille crédité",

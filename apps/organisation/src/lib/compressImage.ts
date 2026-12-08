@@ -9,8 +9,8 @@
  * also saves upload time on a mobile connection.
  *
  * A single fixed-quality pass was not enough: one 1920px encode at q=0.82 still
- * lands in the megabytes for a detailed photo, and a raffle sends a cover plus
- * one picture per prize in ONE request. So this compresses to a byte BUDGET —
+ * lands in the megabytes for a detailed photo, and a form can send a cover plus
+ * several pictures in ONE request. So this compresses to a byte BUDGET —
  * dropping quality first, then dimensions — until the result fits or it runs out
  * of room. Nothing downstream reports an oversized body as a normal error (Next
  * rejects the action call outright), so staying under the limit is the only way
@@ -32,7 +32,7 @@ const MAX_DIMENSION = 1920;
 const QUALITY = 0.82;
 /**
  * Comfortably under any single-request body limit once a few of these ride
- * together. Calibrated against what demonstrably works: the raffle that did go
+ * together. Calibrated against what demonstrably works: the submit that did go
  * through carried a ~99KB cover, while the submits that hung were sending
  * uncompressed photos.
  */

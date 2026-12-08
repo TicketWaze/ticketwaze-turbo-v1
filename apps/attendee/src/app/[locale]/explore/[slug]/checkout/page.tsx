@@ -44,7 +44,7 @@ export default async function CheckoutPage({
    * with "Cannot read properties of undefined".
    *
    * `notFound()` rather than an error view: an event scheduled for deletion is
-   * genuinely not there, and this matches the raffle checkout beside it.
+   * genuinely not there,.
    */
   if (!eventRequest.ok || !eventResponse?.event) notFound();
 

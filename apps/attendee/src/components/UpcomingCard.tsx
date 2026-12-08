@@ -11,29 +11,18 @@ import { eventWindows } from "@/lib/eventSchedule";
 type Countdown =
   | { kind: "ongoing" }
   | { kind: "past" }
-  | { kind: "awaitingDraw" }
-  | { kind: "drawn" }
   | { kind: "days"; count: number }
   | { kind: "hours"; count: number }
   | { kind: "minutes"; count: number }
   | { kind: "soon" };
 
-// A raffle has no start/end window, just the instant it is drawn. Unlike event
-// days (naive wall-clock dates), `drawAt` is already a correct UTC instant.
-function computeCountdownTo(instant: string, draw?: DrawState): Countdown {
-  // Already drawn — the result is what matters now, not any countdown.
-  if (draw?.drawnAt) return { kind: "drawn" };
-
+// A season has no start/end window here, just the instant of its next match.
+// Unlike event days (naive wall-clock dates), it is already a correct UTC instant.
+function computeCountdownTo(instant: string): Countdown {
   const target = new Date(instant);
   const diffMs = target.getTime() - Date.now();
   if (Number.isNaN(diffMs) || diffMs <= 0) {
-    // The moment has passed with no draw recorded. An automatic raffle is
-    // genuinely mid-draw (the sweep runs hourly), but a manual one is waiting on
-    // the organiser and can sit here for days — calling that "Ongoing" tells the
-    // buyer a draw is happening when nothing is.
-    return draw?.drawMode === "manual"
-      ? { kind: "awaitingDraw" }
-      : { kind: "ongoing" };
+    return { kind: "ongoing" };
   }
 
   const totalMinutes = Math.floor(diffMs / 60_000);
@@ -45,9 +34,6 @@ function computeCountdownTo(instant: string, draw?: DrawState): Countdown {
   if (totalMinutes >= 1) return { kind: "minutes", count: totalMinutes };
   return { kind: "soon" };
 }
-
-/** Raffle draw state, so the card can tell "being drawn" from "not drawn yet". */
-type DrawState = { drawnAt?: string | null; drawMode?: "automatic" | "manual" };
 
 function computeCountdown(eventDays: EventDay[]): Countdown {
   const now = DateTime.now();
@@ -102,49 +88,39 @@ function UpcomingCard({
   tickets,
   countdownTo,
   unitLabel,
-  draw,
 }: {
   image: StaticImageData | string;
   name: string;
   href: string;
   eventDays: EventDay[];
   tickets: number;
-  /** ISO instant to count down to instead of `eventDays` (raffle draw date). */
+  /** ISO instant to count down to instead of `eventDays` (a season's next match). */
   countdownTo?: string;
-  /** Word after the count. Defaults to "tickets"; raffles pass "entries". */
+  /** Word after the count. Defaults to "tickets". */
   unitLabel?: string;
-  /** Raffles only: distinguishes a draw in progress from one not yet run. */
-  draw?: DrawState;
 }) {
   const t = useTranslations("Upcoming.countdown");
   const tUpcoming = useTranslations("Upcoming");
 
   // Compute after mount (and tick) to avoid a server/client time mismatch.
   const [countdown, setCountdown] = useState<Countdown | null>(null);
-  const drawnAt = draw?.drawnAt;
-  const drawMode = draw?.drawMode;
   useEffect(() => {
     const update = () =>
       setCountdown(
         countdownTo
-          ? computeCountdownTo(countdownTo, { drawnAt, drawMode })
+          ? computeCountdownTo(countdownTo)
           : computeCountdown(eventDays),
       );
     update();
     const interval = setInterval(update, 30_000);
     return () => clearInterval(interval);
-    // Depend on the primitives, not the object: a fresh `draw` literal on every
-    // parent render would restart the interval each time.
-  }, [eventDays, countdownTo, drawnAt, drawMode]);
+  }, [eventDays, countdownTo]);
 
   const muted = (chunks: React.ReactNode) => (
     <span className="text-neutral-600">{chunks}</span>
   );
 
   const isOngoing = countdown?.kind === "ongoing";
-  // Amber matches the organiser's "waiting for you to draw" notice, so both
-  // sides of the same raffle read the same way.
-  const isAwaitingDraw = countdown?.kind === "awaitingDraw";
   // Finished events are stated plainly and greyed: the card stays on the list
   // until midnight, and green "Ongoing" was telling buyers to go and join a
   // call that had already ended.
@@ -154,23 +130,13 @@ function UpcomingCard({
     label = t("ongoing");
   } else if (countdown?.kind === "past") {
     label = t("past");
-  } else if (countdown?.kind === "awaitingDraw") {
-    label = t("awaitingDraw");
-  } else if (countdown?.kind === "drawn") {
-    label = t("drawn");
   } else if (countdown?.kind === "soon") {
     label = t.rich("soon", { muted });
   } else if (countdown) {
     label = t.rich(countdown.kind, { count: countdown.count, muted });
   }
 
-  const accent = isOngoing
-    ? "#16A34A"
-    : isAwaitingDraw
-      ? "#F59E0B"
-      : isPast
-        ? "#737c8a"
-        : "#2e3237";
+  const accent = isOngoing ? "#16A34A" : isPast ? "#737c8a" : "#2e3237";
 
   return (
     <Link
@@ -212,11 +178,9 @@ function UpcomingCard({
               className={`font-medium text-[1rem] leading-6 ${
                 isOngoing
                   ? "text-[#16A34A]"
-                  : isAwaitingDraw
-                    ? "text-[#F59E0B]"
-                    : isPast
-                      ? "text-neutral-600"
-                      : "text-deep-100"
+                  : isPast
+                    ? "text-neutral-600"
+                    : "text-deep-100"
               }`}
             >
               {label}

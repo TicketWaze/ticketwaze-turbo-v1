@@ -157,7 +157,7 @@ export default function CreateSaleForm() {
     },
   });
 
-  // Free-form tags, same UX as the event and raffle forms.
+  // Free-form tags, same UX as the event forms.
   const [tags, setTags] = useState<string[]>([]);
   // Checked live per keystroke. The API re-checks on submit against the
   // unique index, so this only decides whether the button is usable — it is

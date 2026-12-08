@@ -12,8 +12,8 @@ const pill =
   "h-[3.5rem] px-4 sm:px-8 rounded-[10rem] inline-flex items-center justify-center whitespace-nowrap font-medium cursor-pointer transition-colors flex-1 lg:flex-none min-w-0";
 
 /**
- * The activity page header's right side, shared by the event, raffle, sale
- * and restaurant pages: Figma's "Suspend" (or "Reactivate") and "Edit", then
+ * The activity page header's right side, shared by the event, sale
+ * and season pages: Figma's "Suspend" (or "Reactivate") and "Edit", then
  * whatever the page adds after them (`children`: the scanner, the ⋯ menu).
  *
  * Suspend needs activity.edit; Edit needs activity.manage, like the old menu

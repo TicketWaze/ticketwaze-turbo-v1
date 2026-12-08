@@ -29,8 +29,7 @@ import { PERIODS, type Period } from "../../analytics/periods";
 /**
  * A ticket's price in its own activity's currency. Tickets carry both columns,
  * so reading the HTG one and labelling it with the activity's currency
- * misreported every ticket sold in USD. Read off the normalized `activity` —
- * `ticket.event` is null for a raffle entry.
+ * misreported every ticket sold in USD. Read off the normalized `activity`.
  */
 export function formatTicketPrice(ticket: Ticket, locale: string): string {
   const currency = ticket.activity?.currency ?? "HTG";

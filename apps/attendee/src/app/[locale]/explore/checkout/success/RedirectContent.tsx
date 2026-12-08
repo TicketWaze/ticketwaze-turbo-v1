@@ -22,9 +22,7 @@ export default function RedirectContent({
   transactionId: string;
   user?: User;
 }) {
-  const [done, setDone] = useState<{ url: string; raffle: boolean } | null>(
-    null,
-  );
+  const [done, setDone] = useState<{ url: string } | null>(null);
 
   useEffect(function () {
     const fallbackUrl = `${process.env.NEXT_PUBLIC_ATTENDEE_URL}/explore`;
@@ -46,10 +44,7 @@ export default function RedirectContent({
       .then((res) => res.json())
       .then((res) => {
         if (res.status === "success") {
-          setDone({
-            url: res.redirectUrl ?? fallbackUrl,
-            raffle: Boolean(res.raffle),
-          });
+          setDone({ url: res.redirectUrl ?? fallbackUrl });
           return;
         }
         toast.error("Failed to retrieve payment");
@@ -64,10 +59,7 @@ export default function RedirectContent({
   }, []);
 
   return done ? (
-    <PurchaseSuccess
-      kind={done.raffle ? "raffle" : "ticket"}
-      redirectTo={done.url}
-    />
+    <PurchaseSuccess kind="ticket" redirectTo={done.url} />
   ) : (
     <PurchaseChecking />
   );

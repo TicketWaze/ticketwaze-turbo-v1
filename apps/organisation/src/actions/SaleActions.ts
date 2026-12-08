@@ -11,7 +11,7 @@ import { auth } from "@/lib/auth";
  * (and so is the API's multipart parser), which no digital product can be
  * expected to fit inside — so the browser PUTs straight to S3 with a presigned
  * URL these actions only fetch and hand back. Everything else follows the same
- * shape as the raffle and restaurant actions.
+ * shape as the event actions.
  *
  * Unlike those, every result carries a `status` discriminant: the upload is a
  * three-step sequence and each step has to know whether to continue, so

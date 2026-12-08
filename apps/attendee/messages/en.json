@@ -608,84 +608,6 @@
       "pending": "Log in to pick up purchases you started but didn’t finish."
     }
   },
-  "Raffle": {
-    "back": "Back",
-    "tag": "Raffle",
-    "entryPrice": "Entry price",
-    "perEntry": "per entry",
-    "drawDate": "Draw date",
-    "entriesLeft": "Entries left",
-    "unlimited": "Unlimited",
-    "soldOut": "Sold out",
-    "about": "About this raffle",
-    "prizes": "Prizes",
-    "followers": "Followers",
-    "direction": "Direction",
-    "openMaps": "Open in Maps",
-    "noDescription": "No description",
-    "buyEntries": "Buy entries",
-    "checkout": {
-      "title": "Buy entries",
-      "quantity": "Quantity",
-      "subtotal": "Subtotal",
-      "fees": "Fees",
-      "total": "Total",
-      "walletBalance": "Wallet balance",
-      "payWithWallet": "Pay with wallet",
-      "insufficient": "Insufficient wallet balance",
-      "loginRequired": "Please log in to buy entries.",
-      "login": "Log in",
-      "success": "Entries purchased",
-      "max": "Only {count} entries left",
-      "guest": {
-        "title": "Your details",
-        "firstName": "First name",
-        "lastName": "Last name",
-        "email": "Email",
-        "required": "Please enter your name and email."
-      }
-    },
-    "myEntries": {
-      "title": "Your entries",
-      "count": "{count, plural, one {# entry number} other {# entry numbers}} in this draw",
-      "awaitingDraw": "Winners are announced after the draw. If one of your numbers is drawn, we will contact you by email.",
-      "organiser": "Organised by"
-    },
-    "drawComplete": "Draw complete",
-    "cancelled": "Cancelled",
-    "results": {
-      "title": "Results",
-      "anonymous": "Winner",
-      "fairness": "Winners were picked with a secure random generator and the draw was recorded, so its result can be verified independently.",
-      "watch": "Watch the draw"
-    },
-    "myEntriesDrawn": {
-      "won": "You won! The organiser will contact you to arrange handover of your prize.",
-      "lost": "The draw has taken place and your numbers were not drawn this time.",
-      "cancelled": "This raffle was cancelled and your entries were refunded to your wallet."
-    },
-    "draw": {
-      "eyebrow": "The draw",
-      "notYet": "This draw has not taken place yet",
-      "entriesSoFar": "{count, plural, one {# entry so far} other {# entries so far}}",
-      "cancelled": "This raffle was cancelled and no draw took place. Any entries that were sold have been refunded.",
-      "entriesInDraw": "{count, plural, one {# entry in this draw} other {# entries in this draw}}",
-      "drawingRank": "Drawing prize #{rank}",
-      "anonymous": "Winner",
-      "replay": "Watch again",
-      "skip": "Skip to results",
-      "noWinners": "No entries were sold, so no prize was awarded.",
-      "verify": {
-        "title": "Verify this draw",
-        "explainer": "Winners were picked with a secure random generator. The seed below, combined with the ordered list of entries, reproduces exactly this result: for each prize rank, HMAC-SHA256 of the seed with the message \"rank:N\", read as a 64-bit big-endian integer modulo the pool size, gives the winning position.",
-        "algorithm": "Algorithm",
-        "seed": "Draw seed",
-        "entriesHash": "Entry list hash (SHA-256)"
-      }
-    },
-    "salesEnd": "Entries close",
-    "salesClosed": "Entries closed"
-  },
   "Explore": {
     "title": "Explore Activities",
     "subtitle": "Welcome Back ",
@@ -712,8 +634,6 @@
       "sport": "Sport",
       "allSports": "All sports"
     },
-    "raffles": "Raffles",
-    "restaurants": "Bar & Restaurant",
     "sales": "Digital products",
     "categories": {
       "conference": "Conference",
@@ -880,9 +800,7 @@
       "days": "{count, plural, one {# day} other {# days}} <muted>to go</muted>",
       "hours": "{count, plural, one {# hour} other {# hours}} <muted>to go</muted>",
       "minutes": "{count, plural, one {# minute} other {# minutes}} <muted>to go</muted>",
-      "soon": "<muted>Starting soon</muted>",
-      "awaitingDraw": "Awaiting draw",
-      "drawn": "Draw complete"
+      "soon": "<muted>Starting soon</muted>"
     },
     "entries": "entries",
     "tickets": "{count, plural, one {ticket} other {tickets}}",
@@ -1026,105 +944,6 @@
       "back": "Back",
       "online_note": "Online activities require an account, so you can be added to the invite and join the call.",
       "or": "Or"
-    },
-    "raffleCard": {
-      "tag": "Raffle",
-      "draw": "Draw:",
-      "entries": "entries",
-      "unlimited": "Unlimited entries",
-      "entry": "entry"
-    },
-    "restaurantCard": {
-      "tag": "Bar & Restaurant",
-      "open": "Open",
-      "always_open": "Open 24/7",
-      "closed_today": "Closed today"
-    },
-    "restaurantDetail": {
-      "open": "Open now",
-      "closed": "Closed",
-      "today": "Today",
-      "closed_today": "Closed today",
-      "always_open": "Open 24/7",
-      "call": "Call",
-      "directions": "Directions",
-      "menu": "Menu",
-      "unavailable": "Sold out",
-      "hours": "Opening hours",
-      "days": {
-        "0": "Sunday",
-        "1": "Monday",
-        "2": "Tuesday",
-        "3": "Wednesday",
-        "4": "Thursday",
-        "5": "Friday",
-        "6": "Saturday"
-      },
-      "details": "Details",
-      "about": "About",
-      "delivery_available": "Delivery available",
-      "back": "Back",
-      "reserve": "Reserve a table",
-      "no_location": "This venue has not added a map location yet."
-    },
-    "reserve": {
-      "page_title": "Reserve a table",
-      "checkout_title": "Confirm your reservation",
-      "confirmation_title": "Your reservation",
-      "back": "Back",
-      "title": "Reserve a table at {name}",
-      "fee_notice": "A non-refundable booking fee of {fee} confirms your table. You have {minutes} minutes to pay once you pick a time.",
-      "no_fee_notice": "Pick a time to reserve your table.",
-      "party_size": "How many of you?",
-      "guests": "{count, plural, one {# guest} other {# guests}}",
-      "date": "Which day?",
-      "time": "What time?",
-      "no_slots": "No tables available that day. Try another date or a smaller party.",
-      "slot_full": "Fully booked",
-      "your_details": "Your details",
-      "details_hint": "The restaurant uses these to hold your table and reach you if anything changes.",
-      "name": "Full name",
-      "email": "Email",
-      "phone": "Phone number",
-      "note": "Anything they should know? (optional)",
-      "continue": "Continue to payment",
-      "pay_now": "Pay and confirm",
-      "hold_countdown": "Table held for",
-      "hold_expired": "Your hold has expired. The table was released.",
-      "pick_again": "Pick another time",
-      "non_refundable": "This booking fee is not refunded if you cancel or do not show up.",
-      "insufficient": "Your wallet balance does not cover this.",
-      "already_confirmed": "This reservation is already confirmed.",
-      "code_is": "Your code is {code}.",
-      "confirmed_heading": "Your table is booked",
-      "code_label": "Code",
-      "restaurant_label": "Restaurant",
-      "when_label": "When",
-      "party_label": "Party",
-      "name_label": "Booked for",
-      "fee_label": "Booking fee",
-      "status_label": "Status",
-      "show_code_hint": "Show this code when you arrive. Keep this page or take a screenshot.",
-      "status": {
-        "pending": "Awaiting payment",
-        "confirmed": "Confirmed",
-        "seated": "Seated",
-        "cancelled": "Cancelled",
-        "no_show": "No show"
-      },
-      "errors": {
-        "slot": "Pick a time.",
-        "name": "Enter your name.",
-        "email": "Enter your email.",
-        "generic": "Could not hold that table. Please try again."
-      },
-      "closed_day": "The restaurant is closed this day",
-      "step_time": "Date and time",
-      "step_details": "Your details",
-      "step_summary": "Summary",
-      "max_party": "{count, plural, one {This restaurant seats one guest per time slot} other {This restaurant seats up to # guests per time slot}}.",
-      "all_slots_full": "{count, plural, one {No table for one is free on this day} other {No table for # is free on this day}}. Try another date or a smaller party.",
-      "download_ticket": "Download my reservation"
     },
     "changeRefundWindowNotice": "The organiser changed this activity after you bought. You can return your tickets for a full refund for a short time, even if they are normally non-refundable.",
     "saleCard": {
@@ -1299,20 +1118,10 @@
       "nothing_to_apply": "Your tokens cannot be applied to this order."
     },
     "success": {
-      "raffle": {
-        "title": "Entries confirmed",
-        "text": "Good luck in the draw! Your entries are saved and a copy is on its way to your email.",
-        "cta": "Opening your entries..."
-      },
       "sale": {
         "title": "Purchase complete",
         "text": "Your purchase is confirmed! Your files are ready to download in Purchases.",
         "cta": "Opening your purchases..."
-      },
-      "reservation": {
-        "title": "Reservation confirmed",
-        "text": "Your reservation is confirmed! You’ll find the details here and in your email.",
-        "cta": "Opening your reservation..."
       },
       "checking": "Confirming your payment..."
     }
@@ -1706,10 +1515,6 @@
       "title": "Activity updated",
       "body": "“{activity}” changed: {changes}. Check the new details."
     },
-    "raffle_changed": {
-      "title": "Raffle updated",
-      "body": "“{activity}” changed: {changes}."
-    },
     "activity_deletion_scheduled": {
       "title": "Activity may be cancelled",
       "body": "The organiser plans to cancel “{activity}”. If it is, you'll be refunded."
@@ -1742,14 +1547,6 @@
       "title": "Ticket returned",
       "body": "Your return for “{activity}” went through."
     },
-    "raffle_entry_confirmed": {
-      "title": "You're in the draw",
-      "body": "{count, plural, one {Your entry} other {Your # entries}} for “{activity}” {count, plural, one {is} other {are}} confirmed. Good luck!"
-    },
-    "reservation_confirmed": {
-      "title": "Table reserved",
-      "body": "Your reservation at {activity} is confirmed."
-    },
     "sale_confirmed": {
       "title": "Purchase confirmed",
       "body": "You bought “{activity}”. It's in your purchases."
@@ -1761,18 +1558,6 @@
     "invitation_revoked": {
       "title": "Invitation withdrawn",
       "body": "Your invitation to “{activity}” was withdrawn by the organiser."
-    },
-    "raffle_won": {
-      "title": "You won!",
-      "body": "You won “{prize}” in “{activity}”."
-    },
-    "raffle_result": {
-      "title": "Draw results",
-      "body": "The draw for “{activity}” took place. See the results."
-    },
-    "raffle_cancelled": {
-      "title": "Raffle cancelled",
-      "body": "“{activity}” was cancelled. Your entries were refunded to your wallet."
     },
     "wallet_credited": {
       "title": "Wallet credited",

@@ -34,7 +34,7 @@ function FieldBone() {
 }
 
 /**
- * The checkout flows (event, raffle, sale, restaurant table): back + title,
+ * The checkout flows (event, sale): back + title,
  * the step on the left and the summary ticket on the right, the step footer
  * pinned under them. `form` swaps the ticket cards for form fields (the
  * reservation request); `footer={false}` for flows without the step bar.
@@ -51,7 +51,11 @@ export default function CheckoutSkeleton({
       <div className="h-full min-h-0 flex flex-col">
         <div className="shrink-0 flex flex-col gap-4">
           <BackBone />
-          <TextBone line="h-12 mb-4" className="h-[2.6rem] w-[24rem] max-w-full" strong />
+          <TextBone
+            line="h-12 mb-4"
+            className="h-[2.6rem] w-[24rem] max-w-full"
+            strong
+          />
         </div>
         <div className="flex-1 min-h-0 w-full flex flex-col overflow-hidden lg:grid lg:grid-cols-[29fr_23fr] lg:grid-rows-1 gap-8">
           {variant === "tickets" ? (
@@ -104,7 +108,11 @@ export function ReceiptSkeleton({ rows = 5 }: { rows?: number }) {
       <div className="flex flex-col gap-10 py-8 w-full max-w-[520px] mx-auto">
         <div className="flex flex-col items-center gap-6 py-8">
           <Bone round className="w-28 h-28" strong />
-          <TextBone line="h-12" className="h-[2.6rem] w-[24rem] max-w-full" strong />
+          <TextBone
+            line="h-12"
+            className="h-[2.6rem] w-[24rem] max-w-full"
+            strong
+          />
           <TextBone className="w-[30rem] max-w-full" />
         </div>
         <div className="p-8 rounded-[15px] border border-neutral-100 flex flex-col gap-6">
@@ -132,14 +140,21 @@ export function ResultSkeleton({ status }: { status?: string }) {
       <div className="flex-1 flex flex-col items-center justify-center gap-16 text-center px-6 py-16 min-h-[60vh]">
         <Bone round className="w-[150px] h-[150px]" />
         <div className="flex flex-col items-center gap-6 w-full max-w-[45rem]">
-          <TextBone line="h-14" className="h-[3.2rem] w-[28rem] max-w-full" strong />
+          <TextBone
+            line="h-14"
+            className="h-[3.2rem] w-[28rem] max-w-full"
+            strong
+          />
           <div className="flex flex-col items-center w-full">
             <TextBone line="h-10" className="h-[1.6rem] w-full" />
             <TextBone line="h-10" className="h-[1.6rem] w-2/3" />
           </div>
         </div>
         {status ? (
-          <p aria-live="polite" className="text-[1.6rem] leading-10 text-neutral-600">
+          <p
+            aria-live="polite"
+            className="text-[1.6rem] leading-10 text-neutral-600"
+          >
             {status}
           </p>
         ) : (

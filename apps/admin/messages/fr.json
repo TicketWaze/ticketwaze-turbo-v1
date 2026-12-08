@@ -182,20 +182,14 @@
       },
       "all": {
         "events": "Tous les événements",
-        "raffles": "Toutes les tombolas",
-        "restaurants": "Tous les établissements",
         "sales": "Tous les produits"
       },
       "search": {
         "events": "Rechercher un événement",
-        "raffles": "Rechercher une tombola",
-        "restaurants": "Rechercher un établissement",
         "sales": "Rechercher un produit"
       },
       "type": {
         "events": "Événements",
-        "raffles": "Tombolas",
-        "restaurants": "Bar & Restaurant",
         "sales": "Produits"
       }
     },
@@ -410,20 +404,11 @@
         "venue": "Lieu",
         "date": "Premier jour",
         "image": "Affiche",
-        "prizes": "Lots",
-        "sales_window": "Période de vente",
-        "draw_date": "Date du tirage",
-        "sales_close": "Fin des ventes"
+        "sales_window": "Période de vente"
       },
       "events_heading": "Événements",
-      "raffles_heading": "Tirages",
       "reason_label": "Motif",
-      "filter_label": "Type d'activité",
-      "filter_all": "Toutes ({count})",
-      "filter_events": "Événements ({count})",
-      "filter_raffles": "Tombolas ({count})",
-      "type_event": "Événement",
-      "type_raffle": "Tombola"
+      "type_event": "Événement"
     },
     "edit": {
       "back": "Retour à l'activité",
@@ -520,150 +505,6 @@
         "tier_description": "La description de « {name} » doit contenir au moins 20 caractères.",
         "tier_quantity": "La capacité de « {name} » doit être un nombre positif.",
         "tier_below_sold": "La capacité de « {name} » ne peut pas être inférieure aux {sold} déjà vendus."
-      },
-      "raffle": {
-        "title": "Modifier le tirage",
-        "frozen": "Des participations ont déjà été vendues : le prix, la devise ({currency}) et le nombre total sont verrouillés.",
-        "prizes_hint": "L’ordre ici est le rang des lots — le lot 1 est celui que les participants visent en premier. Déplacer un lot compte comme une modification.",
-        "notice": {
-          "no_sales": "Aucune participation vendue, personne n’est concerné. L’organisateur sera tout de même prévenu par email.",
-          "with_sales": "{count} participation(s) vendue(s). Les participants sont prévenus si le nom, la date du tirage ou les lots changent — mais un tirage ne permet aucun remboursement, ils ne peuvent donc pas se retirer."
-        },
-        "sections": {
-          "entries": "Participations",
-          "schedule": "Vente et tirage",
-          "prizes": "Lots"
-        },
-        "fields": {
-          "title": "Titre du tirage",
-          "cover": "Image de couverture",
-          "price": "Prix de la participation ({currency})",
-          "currency": "Devise",
-          "absorb_fees": "L'organisateur absorbe les frais",
-          "unlimited": "Participations illimitées",
-          "total_tickets": "Nombre total de participations",
-          "sales_start": "Ouverture des ventes",
-          "sales_end": "Clôture des ventes",
-          "draw_at": "Date du tirage",
-          "timezone_hint": "Laissez vide pour conserver le fuseau actuel du tirage.",
-          "draw_mode": "Mode de tirage",
-          "draw_automatic": "Automatique",
-          "draw_manual": "Manuel",
-          "prize": "Lot {number}",
-          "prize_title": "Nom du lot",
-          "prize_description": "Description du lot",
-          "prize_image": "Photo du lot",
-          "prize_image_keep": "Laissez vide pour conserver la photo actuelle.",
-          "prize_image_required": "Ce lot doit avoir une photo."
-        },
-        "changes": {
-          "draw_date": "la date du tirage"
-        },
-        "actions": {
-          "add_prize": "+ Ajouter un lot"
-        },
-        "confirm": {
-          "entrants": "{count} participant(s) recevront un email. Les tirages ne permettent aucun remboursement : cela les informe, sans leur offrir de porte de sortie."
-        },
-        "errors": {
-          "title": "Le titre du tirage doit contenir au moins 10 caractères.",
-          "dates": "L'ouverture des ventes, la clôture et la date du tirage sont toutes obligatoires.",
-          "sales_after_draw": "Les ventes doivent se clôturer au plus tard à la date du tirage.",
-          "prizes": "Un tirage doit comporter au moins un lot.",
-          "total_tickets": "Le nombre total de participations doit être un nombre positif.",
-          "total_below_prizes": "Le nombre total de participations ne peut pas être inférieur au nombre de lots.",
-          "prize_title": "Le lot {number} doit avoir un nom.",
-          "prize_image": "Le lot {number} doit avoir une photo."
-        }
-      },
-      "venue": {
-        "title": "Modifier l'établissement",
-        "notice": {
-          "body": "Les modifications sont appliquées immédiatement. L'URL publique ne change jamais — les QR codes imprimés et les chevalets de table l'encodent — renommer l'établissement est donc sans risque."
-        },
-        "sections": {
-          "contact": "Contact",
-          "services": "Services",
-          "reservations": "Politique de réservation",
-          "hours": "Heures d'ouverture",
-          "extras": "Équipements et détails"
-        },
-        "establishment": {
-          "restaurant": "Restaurant",
-          "bar": "Bar",
-          "cafe": "Café",
-          "lounge": "Lounge",
-          "club": "Club",
-          "bakery": "Boulangerie",
-          "food_truck": "Food truck"
-        },
-        "days": {
-          "sunday": "Dimanche",
-          "monday": "Lundi",
-          "tuesday": "Mardi",
-          "wednesday": "Mercredi",
-          "thursday": "Jeudi",
-          "friday": "Vendredi",
-          "saturday": "Samedi"
-        },
-        "fields": {
-          "name": "Nom de l'établissement",
-          "name_hint": "Renommer ne modifie pas l'URL publique.",
-          "establishment_type": "Type",
-          "price_range": "Gamme de prix",
-          "cuisine_types": "Cuisines",
-          "cuisine_placeholder": "créole, fruits de mer, grillades",
-          "cover": "Image de couverture",
-          "gallery": "Galerie",
-          "gallery_keep": "Laissez vide pour conserver la galerie actuelle.",
-          "gallery_replace": "{count} fichier(s) sélectionné(s) — cela remplace toute la galerie. Entre 3 et 5.",
-          "location_notes": "Indications",
-          "location_notes_hint": "Ce qu'un point sur la carte ne peut pas dire — étage, repère, portail.",
-          "phone": "Téléphone",
-          "whatsapp": "WhatsApp",
-          "email": "Email",
-          "website": "Site web",
-          "accepts_reservations": "Accepte les réservations",
-          "accepts_online_payment": "Accepte le paiement en ligne",
-          "offers_delivery": "Propose la livraison",
-          "offers_takeout": "Propose la vente à emporter",
-          "serves_alcohol": "Sert de l'alcool",
-          "absorb_fees": "L'établissement absorbe les frais",
-          "delivery_phone": "Téléphone livraison",
-          "delivery_fee": "Frais de livraison",
-          "minimum_order": "Commande minimum",
-          "delivery_minutes": "Livraison estimée (minutes)",
-          "delivery_zones": "Zones de livraison",
-          "reservation_fee": "Frais de réservation",
-          "reservation_fee_currency": "Devise des frais",
-          "min_party": "Taille de groupe minimum",
-          "max_party": "Taille de groupe maximum",
-          "slot_interval": "Intervalle des créneaux (minutes)",
-          "default_duration": "Durée par défaut (minutes)",
-          "lead_time": "Délai de prévenance (minutes)",
-          "max_advance_days": "Réservable jusqu'à (jours à l'avance)",
-          "max_covers": "Couverts max par créneau",
-          "hold_minutes": "Durée de blocage (minutes)",
-          "always_open": "Ouvert 24h/24",
-          "opens_at": "Ouvre",
-          "closes_at": "Ferme",
-          "amenities": "Équipements",
-          "dietary_options": "Options alimentaires",
-          "languages": "Langues parlées",
-          "payment_methods": "Moyens de paiement sur place",
-          "dress_code": "Code vestimentaire",
-          "seating_capacity": "Capacité"
-        },
-        "confirm": {
-          "gallery": "Les {count} image(s) sélectionnée(s) remplaceront toute la galerie. Les images actuelles seront supprimées."
-        },
-        "errors": {
-          "name": "Le nom de l'établissement doit contenir au moins 2 caractères.",
-          "party_size": "La taille de groupe minimum ne peut pas dépasser le maximum.",
-          "reservation_fee": "Définissez des frais de réservation avant de les accepter.",
-          "hours": "Indiquez une heure d'ouverture et de fermeture pour {day}.",
-          "gallery": "Une galerie de remplacement doit contenir entre 3 et 5 images."
-        }
       },
       "sale": {
         "title": "Modifier le produit",
@@ -1130,9 +971,7 @@
     },
     "types": {
       "event": "Événement",
-      "raffle": "Tombola",
       "sale": "Vente numérique",
-      "restaurant": "Restaurant",
       "season": "Saison"
     },
     "drawer": {
@@ -1249,10 +1088,8 @@
       "check_status": "Statut d'enregistrement",
       "check_time": "Heure d'enregistrement",
       "close": "Fermer",
-      "draw_date": "Date du tirage",
       "activity_type": "Type d’activité",
-      "type_event": "Événement",
-      "type_raffle": "Tirage"
+      "type_event": "Événement"
     }
   },
   "Tickets": {
@@ -1269,8 +1106,7 @@
       "ticket_class": "Tous les classes",
       "search": "Rechercher un nom ou un ID",
       "activity_type": "Toutes les activités",
-      "activity_event": "Événements",
-      "activity_raffle": "Tirages"
+      "activity_event": "Événements"
     },
     "tickets_list": {
       "title": "Liste des billets",
@@ -1306,10 +1142,8 @@
       "check_time": "Heure d'enregistrement",
       "close": "Fermer",
       "resend": "Renvoyer le billet",
-      "draw_date": "Date du tirage",
       "activity_type": "Type d’activité",
-      "type_event": "Événement",
-      "type_raffle": "Tirage"
+      "type_event": "Événement"
     }
   },
   "Organisations": {
@@ -1351,7 +1185,7 @@
       },
       "status_hint": "Actif = a vendu un billet dans les 90 derniers jours.",
       "revenue_hint": "Montant payé par les acheteurs sur les ventes réglées.",
-      "event_count_hint": "Toutes les activités : événements, tombolas, ventes et restaurants.",
+      "event_count_hint": "Toutes les activités : événements et ventes.",
       "no_history": "Dès que des organisations s’inscrivent et créent des activités, elles apparaîtront ici.",
       "no_results": "Aucun organisateur ne correspond à ces filtres.",
       "menu": {
@@ -1419,9 +1253,7 @@
         "free": "Gratuit",
         "types": {
           "event": "Événement",
-          "raffle": "Tombola",
           "sale": "Vente",
-          "restaurant": "Restaurant",
           "season": "Saison"
         }
       },
@@ -1638,10 +1470,8 @@
           "transaction_status": "Statut de la transaction",
           "check_status": "Statut d'enregistrement",
           "check_time": "Heure d'enregistrement",
-          "draw_date": "Date du tirage",
           "activity_type": "Type d’activité",
-          "type_event": "Événement",
-          "type_raffle": "Tirage"
+          "type_event": "Événement"
         },
         "cta": {
           "close": "Fermer",
@@ -2346,9 +2176,7 @@
       "type": "Tous les types",
       "types": {
         "event": "Événements",
-        "raffle": "Tombolas",
         "sale": "Ventes",
-        "restaurant": "Restaurants",
         "season": "Saisons"
       },
       "status_label": "Statut",
@@ -2397,9 +2225,7 @@
         "actions": "Actions"
       },
       "type_badge": {
-        "raffle": "Tombola",
         "sale": "Vente",
-        "restaurant": "Restaurant",
         "season": "Saison"
       },
       "no_history": "Dès que des organisations publient des activités, elles apparaîtront ici pour examen et suivi.",
@@ -2484,9 +2310,7 @@
         "actions": "Actions"
       },
       "type_badge": {
-        "raffle": "Tombola",
         "sale": "Vente",
-        "restaurant": "Restaurant",
         "season": "Saison"
       },
       "no_history": "Tous les billets des participants apparaîtront ici dès que les activités commenceront à vendre.",
@@ -2536,9 +2360,7 @@
         "actions": "Actions"
       },
       "type_badge": {
-        "raffle": "Tombola",
         "sale": "Vente",
-        "restaurant": "Restaurant",
         "season": "Saison"
       },
       "no_history": "Dès que vous recevrez des paiements, ils apparaîtront tous ici.",

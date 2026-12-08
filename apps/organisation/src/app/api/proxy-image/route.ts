@@ -1,6 +1,6 @@
 /**
  * Same-origin copy of an activity image, so canvases that draw it (the share
- * modal's poster, the restaurant menu QR card) are not tainted and can be
+ * modal's poster) are not tainted and can be
  * downloaded, and the edit forms can reload the current cover as a File.
  *
  * It only fetches from our own image CDN: an open "fetch any URL" endpoint

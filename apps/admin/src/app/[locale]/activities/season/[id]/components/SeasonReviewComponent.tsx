@@ -121,7 +121,7 @@ function Crest({ name, logoUrl }: { name: string; logoUrl: string | null }) {
 
 /**
  * The season page on the shared Figma activity layout (ActivityDetailShell),
- * like the raffle and sale pages: Suspend in the header, status and printing
+ * like the sale page: Suspend in the header, status and printing
  * in the ⋯ menu, Edit for the season's own fields. Each match has its own
  * admin page (its own review, dates, venue and tickets) behind its row.
  */

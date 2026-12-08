@@ -12,8 +12,8 @@ import { ticketOrganisationAmount } from "@/lib/ticketEarnings";
  *             where the buyer carries the fees on top.
  * - Balance / pending — the ledger's available and pending balances.
  *
- * Returned tickets count in none of them. Restaurant and counter sales issue no
- * tickets, so they are not in revenue or profit, but they are in the balance.
+ * Returned tickets count in none of them. Sales that issue no
+ * tickets are not in revenue or profit, but they are in the balance.
  *
  * Ticketwaze Pay counts: what customers paid its hooks is revenue (gross) and
  * what the organisation was credited after the fee is profit (net). Both screens

@@ -84,8 +84,8 @@ export default function SaleDrawerContent({ sale }: { sale: Sale }) {
               </span>
               <div
                 className="rich-text text-[1.5rem] leading-8 text-neutral-700"
-                // The seller's own rich text, rendered the way the event and
-                // raffle drawers render theirs.
+                // The seller's own rich text, rendered the way the event
+                // drawers render theirs.
                 dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(sale.description) }}
               />
             </div>

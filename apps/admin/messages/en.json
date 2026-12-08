@@ -327,20 +327,14 @@
       },
       "all": {
         "events": "All events",
-        "raffles": "All raffles",
-        "restaurants": "All venues",
         "sales": "All products"
       },
       "search": {
         "events": "Search events",
-        "raffles": "Search raffles",
-        "restaurants": "Search venues",
         "sales": "Search products"
       },
       "type": {
         "events": "Events",
-        "raffles": "Raffles",
-        "restaurants": "Bar & Restaurant",
         "sales": "Products"
       }
     },
@@ -562,20 +556,11 @@
         "venue": "Venue",
         "date": "First day",
         "image": "Poster",
-        "prizes": "Prizes",
-        "sales_window": "Sales window",
-        "draw_date": "Draw date",
-        "sales_close": "Sales close"
+        "sales_window": "Sales window"
       },
       "events_heading": "Events",
-      "raffles_heading": "Raffles",
       "reason_label": "Reason",
-      "filter_label": "Activity type",
-      "filter_all": "All ({count})",
-      "filter_events": "Events ({count})",
-      "filter_raffles": "Raffles ({count})",
-      "type_event": "Event",
-      "type_raffle": "Raffle"
+      "type_event": "Event"
     },
     "edit": {
       "back": "Back to activity",
@@ -672,150 +657,6 @@
         "tier_description": "The description for \"{name}\" needs at least 20 characters.",
         "tier_quantity": "The capacity for \"{name}\" must be a positive number.",
         "tier_below_sold": "The capacity for \"{name}\" cannot be below the {sold} already sold."
-      },
-      "raffle": {
-        "title": "Edit raffle",
-        "frozen": "Entries have already sold, so the price, currency ({currency}) and supply are locked.",
-        "prizes_hint": "The order here is the prize rank — prize 1 is what entrants are playing for first. Moving one counts as a change.",
-        "notice": {
-          "no_sales": "No entries sold yet, so nobody is affected. The organiser will still be emailed about the change.",
-          "with_sales": "{count} entr(y/ies) sold. Entrants are emailed when the name, draw date or prizes change — but a raffle has no entry refund, so they cannot opt out."
-        },
-        "sections": {
-          "entries": "Entries",
-          "schedule": "Sales and draw",
-          "prizes": "Prizes"
-        },
-        "fields": {
-          "title": "Raffle title",
-          "cover": "Cover image",
-          "price": "Entry price ({currency})",
-          "currency": "Currency",
-          "absorb_fees": "Organiser absorbs the fees",
-          "unlimited": "Unlimited entries",
-          "total_tickets": "Total entries",
-          "sales_start": "Sales open",
-          "sales_end": "Sales close",
-          "draw_at": "Draw date",
-          "timezone_hint": "Leave empty to keep the raffle’s current zone.",
-          "draw_mode": "Draw mode",
-          "draw_automatic": "Automatic",
-          "draw_manual": "Manual",
-          "prize": "Prize {number}",
-          "prize_title": "Prize name",
-          "prize_description": "Prize description",
-          "prize_image": "Prize picture",
-          "prize_image_keep": "Leave empty to keep the current picture.",
-          "prize_image_required": "This prize needs a picture."
-        },
-        "changes": {
-          "draw_date": "the draw date"
-        },
-        "actions": {
-          "add_prize": "+ Add a prize"
-        },
-        "confirm": {
-          "entrants": "{count} entrant(s) will be emailed. Raffles have no entry refund, so this tells them — it does not give them a way out."
-        },
-        "errors": {
-          "title": "The raffle title must be at least 10 characters.",
-          "dates": "Sales open, sales close and the draw date are all required.",
-          "sales_after_draw": "Sales must close on or before the draw date.",
-          "prizes": "A raffle needs at least one prize.",
-          "total_tickets": "Total entries must be a positive number.",
-          "total_below_prizes": "Total entries cannot be fewer than the number of prizes.",
-          "prize_title": "Prize {number} needs a name.",
-          "prize_image": "Prize {number} needs a picture."
-        }
-      },
-      "venue": {
-        "title": "Edit venue",
-        "notice": {
-          "body": "Changes are live immediately. The public URL never changes — printed QR codes and table tents encode it — so renaming the venue is safe."
-        },
-        "sections": {
-          "contact": "Contact",
-          "services": "Services",
-          "reservations": "Reservation policy",
-          "hours": "Opening hours",
-          "extras": "Amenities and details"
-        },
-        "establishment": {
-          "restaurant": "Restaurant",
-          "bar": "Bar",
-          "cafe": "Café",
-          "lounge": "Lounge",
-          "club": "Club",
-          "bakery": "Bakery",
-          "food_truck": "Food truck"
-        },
-        "days": {
-          "sunday": "Sunday",
-          "monday": "Monday",
-          "tuesday": "Tuesday",
-          "wednesday": "Wednesday",
-          "thursday": "Thursday",
-          "friday": "Friday",
-          "saturday": "Saturday"
-        },
-        "fields": {
-          "name": "Venue name",
-          "name_hint": "Renaming does not move the public URL.",
-          "establishment_type": "Type",
-          "price_range": "Price range",
-          "cuisine_types": "Cuisines",
-          "cuisine_placeholder": "creole, seafood, grill",
-          "cover": "Cover image",
-          "gallery": "Gallery",
-          "gallery_keep": "Leave empty to keep the current gallery.",
-          "gallery_replace": "{count} file(s) selected — this replaces the whole gallery. Between 3 and 5.",
-          "location_notes": "Directions",
-          "location_notes_hint": "Anything a map pin cannot say — floor, landmark, gate.",
-          "phone": "Phone",
-          "whatsapp": "WhatsApp",
-          "email": "Email",
-          "website": "Website",
-          "accepts_reservations": "Accepts reservations",
-          "accepts_online_payment": "Accepts online payment",
-          "offers_delivery": "Offers delivery",
-          "offers_takeout": "Offers takeout",
-          "serves_alcohol": "Serves alcohol",
-          "absorb_fees": "Venue absorbs the fees",
-          "delivery_phone": "Delivery phone",
-          "delivery_fee": "Delivery fee",
-          "minimum_order": "Minimum order",
-          "delivery_minutes": "Estimated delivery (minutes)",
-          "delivery_zones": "Delivery zones",
-          "reservation_fee": "Reservation fee",
-          "reservation_fee_currency": "Fee currency",
-          "min_party": "Minimum party size",
-          "max_party": "Maximum party size",
-          "slot_interval": "Slot interval (minutes)",
-          "default_duration": "Default duration (minutes)",
-          "lead_time": "Lead time (minutes)",
-          "max_advance_days": "Bookable up to (days ahead)",
-          "max_covers": "Max covers per slot",
-          "hold_minutes": "Hold time (minutes)",
-          "always_open": "Open 24/7",
-          "opens_at": "Opens",
-          "closes_at": "Closes",
-          "amenities": "Amenities",
-          "dietary_options": "Dietary options",
-          "languages": "Languages spoken",
-          "payment_methods": "In-person payment methods",
-          "dress_code": "Dress code",
-          "seating_capacity": "Seating capacity"
-        },
-        "confirm": {
-          "gallery": "The {count} selected image(s) will replace the entire gallery. The current images are deleted."
-        },
-        "errors": {
-          "name": "The venue name must be at least 2 characters.",
-          "party_size": "Minimum party size cannot exceed the maximum.",
-          "reservation_fee": "Set a reservation fee before accepting reservations.",
-          "hours": "Set both an opening and a closing time for {day}.",
-          "gallery": "A replacement gallery needs between 3 and 5 images."
-        }
       },
       "sale": {
         "title": "Edit product",
@@ -1137,9 +978,7 @@
     },
     "types": {
       "event": "Event",
-      "raffle": "Raffle",
       "sale": "Digital sale",
-      "restaurant": "Restaurant",
       "season": "Season"
     },
     "drawer": {
@@ -1256,10 +1095,8 @@
       "check_status": "Checked-In Status",
       "check_time": "Check-In Time",
       "close": "Close",
-      "draw_date": "Draw Date",
       "activity_type": "Activity Type",
-      "type_event": "Event",
-      "type_raffle": "Raffle"
+      "type_event": "Event"
     }
   },
   "Tickets": {
@@ -1276,8 +1113,7 @@
       "ticket_class": "All classes",
       "search": "Search name or ticket ID",
       "activity_type": "All activities",
-      "activity_event": "Events",
-      "activity_raffle": "Raffles"
+      "activity_event": "Events"
     },
     "tickets_list": {
       "title": "Tickets list",
@@ -1313,10 +1149,8 @@
       "check_time": "Check-In Time",
       "close": "Close",
       "resend": "Resend ticket",
-      "draw_date": "Draw Date",
       "activity_type": "Activity Type",
-      "type_event": "Event",
-      "type_raffle": "Raffle"
+      "type_event": "Event"
     }
   },
   "Organisations": {
@@ -1358,7 +1192,7 @@
       },
       "status_hint": "Active = sold a ticket in the last 90 days.",
       "revenue_hint": "What buyers paid on settled sales.",
-      "event_count_hint": "Every activity: events, raffles, sales and restaurants.",
+      "event_count_hint": "Every activity: events and sales.",
       "no_history": "Once organisations sign up and create activities, they'll appear here.",
       "no_results": "No organizers match these filters.",
       "menu": {
@@ -1426,9 +1260,7 @@
         "free": "Free",
         "types": {
           "event": "Event",
-          "raffle": "Raffle",
           "sale": "Sale",
-          "restaurant": "Restaurant",
           "season": "Season"
         }
       },
@@ -1645,10 +1477,8 @@
           "transaction_status": "Transaction Status",
           "check_status": "Checked-In Status",
           "check_time": "Check-In Time",
-          "draw_date": "Draw Date",
           "activity_type": "Activity Type",
-          "type_event": "Event",
-          "type_raffle": "Raffle"
+          "type_event": "Event"
         },
         "cta": {
           "close": "Close",
@@ -2353,9 +2183,7 @@
       "type": "All types",
       "types": {
         "event": "Events",
-        "raffle": "Raffles",
         "sale": "Sales",
-        "restaurant": "Restaurants",
         "season": "Seasons"
       },
       "status_label": "Status",
@@ -2404,9 +2232,7 @@
         "actions": "Actions"
       },
       "type_badge": {
-        "raffle": "Raffle",
         "sale": "Sale",
-        "restaurant": "Restaurant",
         "season": "Season"
       },
       "no_history": "Once activities are published by organisations, they will appear here for review and tracking.",
@@ -2491,9 +2317,7 @@
         "actions": "Actions"
       },
       "type_badge": {
-        "raffle": "Raffle",
         "sale": "Sale",
-        "restaurant": "Restaurant",
         "season": "Season"
       },
       "no_history": "You’ll see all attendee ticket records here once activities begin selling.",
@@ -2543,9 +2367,7 @@
         "actions": "Actions"
       },
       "type_badge": {
-        "raffle": "Raffle",
         "sale": "Sale",
-        "restaurant": "Restaurant",
         "season": "Season"
       },
       "no_history": "Once you start receiving payments, you’ll see them all here.",

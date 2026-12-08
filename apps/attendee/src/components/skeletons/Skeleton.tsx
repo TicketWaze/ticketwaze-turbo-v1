@@ -68,15 +68,19 @@ export function SkeletonPage({
   children: React.ReactNode;
 }) {
   return (
-    <div role="status" aria-busy="true" aria-label={label} className={cn("contents", className)}>
+    <div
+      role="status"
+      aria-busy="true"
+      aria-label={label}
+      className={cn("contents", className)}
+    >
       {children}
     </div>
   );
 }
 
 /**
- * The activity card of the Explore lists (EventCard, RaffleCard, SaleCard,
- * RestaurantCard all share this frame): image left on phones, on top on
+ * The activity card of the Explore lists (EventCard and SaleCard share this frame): image left on phones, on top on
  * desktop, then tags, title, date + place, price.
  */
 export function ActivityCardSkeleton({ aside = false }: { aside?: boolean }) {
@@ -120,7 +124,10 @@ export function TitleBone({ className }: { className?: string }) {
     <TextBone
       line="h-10 lg:h-12"
       strong
-      className={cn("h-[1.8rem] lg:h-[2.6rem] w-[16rem] lg:w-[22rem]", className)}
+      className={cn(
+        "h-[1.8rem] lg:h-[2.6rem] w-[16rem] lg:w-[22rem]",
+        className,
+      )}
     />
   );
 }

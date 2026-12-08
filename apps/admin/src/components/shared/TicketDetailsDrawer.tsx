@@ -36,7 +36,7 @@ export type TicketDetailsData = {
   activity: {
     name: string;
     currency: string;
-    /** "YYYY-MM-DD" for an event day, an ISO instant for a raffle draw. */
+    /** "YYYY-MM-DD" for an event day. */
     date: string | null;
     startTime: string | null;
     endTime: string | null;

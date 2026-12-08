@@ -448,8 +448,8 @@ export default function ActivityPageComponent({ event }: { event: Event }) {
                   href={`/organisations/${event.organisationId}`}
                   className="flex items-center gap-4"
                 >
-                  {/* The initial is the FALLBACK, not the default — the raffle,
-                      venue and product pages have shown the real logo all
+                  {/* The initial is the FALLBACK, not the default — the
+                      product page has shown the real logo all
                       along, and this was the one activity page that did not. */}
                   {event.organisation.profileImageUrl ? (
                     <Image

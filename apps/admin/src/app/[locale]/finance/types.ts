@@ -14,7 +14,7 @@ export const FINANCE_PERIODS: FinancePeriod[] = [
   "this_year",
 ];
 
-export type ActivityType = "event" | "raffle" | "sale" | "restaurant";
+export type ActivityType = "event" | "sale";
 
 type ChannelTotals = { gross: Money; net: Money };
 

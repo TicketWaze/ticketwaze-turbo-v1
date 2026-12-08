@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 export type ActivityCardData = {
   activityId: string;
-  type: "event" | "raffle" | "sale" | "restaurant";
+  type: "event" | "sale";
   name: string;
   imageUrl: string | null;
   date: string | null;
@@ -25,9 +25,7 @@ export type ActivityCardData = {
 
 const HREF: Record<ActivityCardData["type"], (id: string) => string> = {
   event: (id) => `/activities/${id}`,
-  raffle: (id) => `/activities/raffle/${id}`,
   sale: (id) => `/activities/sale/${id}`,
-  restaurant: (id) => `/activities/restaurant/${id}`,
 };
 
 /**

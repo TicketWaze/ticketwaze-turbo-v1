@@ -20,11 +20,9 @@ export default function TicketDetails({ ticket }: { ticket: Ticket }) {
 
   const activity = ticket.activity;
   const order = ticket.order;
-  const isRaffle = activity?.activityType === "raffle";
-  // The normalized summary, not `ticket.event` — a raffle entry has no `events`
-  // row, so that path left this drawer blank.
+  // The normalized summary, not `ticket.event`, which not every activity has.
   const hasEventSchedule = Boolean(
-    !isRaffle && activity?.eventDate && activity?.startTime && activity?.endTime,
+    activity?.eventDate && activity?.startTime && activity?.endTime,
   );
   const location = [activity?.address, activity?.city, activity?.country]
     .filter(Boolean)
@@ -93,30 +91,7 @@ export default function TicketDetails({ ticket }: { ticket: Ticket }) {
                 >
                   {t("Ticket.details.activity_type")}
                   <span className={"text-deep-100 font-medium leading-8"}>
-                    {isRaffle
-                      ? t("Ticket.details.type_raffle")
-                      : t("Ticket.details.type_event")}
-                  </span>
-                </p>
-              )}
-              {/* A draw is a single moment in the raffle's own zone, so it gets
-                  one row instead of the event's date + start/end pair. */}
-              {isRaffle && activity?.drawAt && (
-                <p
-                  className={
-                    "flex justify-between items-center text-[1.4rem] leading-8 text-neutral-600"
-                  }
-                >
-                  {t("Ticket.details.draw_date")}
-                  <span className={"text-deep-100 font-medium leading-8"}>
-                    {new Date(activity.drawAt).toLocaleString(locale, {
-                      day: "numeric",
-                      month: "long",
-                      year: "numeric",
-                      hour: "numeric",
-                      minute: "2-digit",
-                      timeZone: activity.timezone ?? "UTC",
-                    })}
+                    {t("Ticket.details.type_event")}
                   </span>
                 </p>
               )}
@@ -156,23 +131,20 @@ export default function TicketDetails({ ticket }: { ticket: Ticket }) {
                   </li>
                 </ul>
               )}
-              {/* A raffle has no venue — its optional location is a map pin. */}
-              {!isRaffle && (
-                <p
+              <p
+                className={
+                  "flex justify-between items-start text-[1.4rem] leading-8 text-neutral-600"
+                }
+              >
+                {t("Ticket.details.location")}
+                <span
                   className={
-                    "flex justify-between items-start text-[1.4rem] leading-8 text-neutral-600"
+                    "text-deep-100 font-medium leading-8 max-w-[39.9rem] text-right"
                   }
                 >
-                  {t("Ticket.details.location")}
-                  <span
-                    className={
-                      "text-deep-100 font-medium leading-8 max-w-[39.9rem] text-right"
-                    }
-                  >
-                    {location || "—"}
-                  </span>
-                </p>
-              )}
+                  {location || "—"}
+                </span>
+              </p>
             </div>
             <Separator />
             <div className={"w-full flex flex-col gap-8 py-6"}>

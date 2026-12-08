@@ -14,7 +14,6 @@ export type Namespace =
   | "Events"
   | "Finance"
   | "Layout"
-  | "Raffles"
   | "Sales"
   | "Settings"
   | "WelcomeModal";

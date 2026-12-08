@@ -18,7 +18,7 @@ async function sessionToken(): Promise<string> {
  * DISCOUNT CODES, AGAINST THE ACTIVITY-SCOPED API.
  *
  * Moved out of `EventActions` when codes moved off events and onto the
- * activity core, so raffles and digital products can carry them on the same
+ * activity core, so digital products can carry them on the same
  * terms. The endpoints changed shape at the same time and for good reasons:
  *
  *   - Activating and deactivating are a PATCH. They were GETs that mutated
@@ -26,7 +26,7 @@ async function sessionToken(): Promise<string> {
  *   - Listing is authorized. The old route was behind auth and nothing else,
  *     so any signed-in account could read any organisation's codes.
  *
- * `activityId` is an event id, a raffle id or a sale id — they are the same
+ * `activityId` is an event id or a sale id — they are the same
  * identifier by construction.
  */
 

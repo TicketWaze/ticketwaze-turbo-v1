@@ -7,10 +7,10 @@
  * size before the call turns that silent failure into a message.
  *
  * Deliberately far below serverActions.bodySizeLimit (10mb). Something between
- * the browser and the app rejects raffle submits well before that ceiling — the
+ * the browser and the app rejects large submits well before that ceiling — the
  * creates that succeed carry a few hundred KB of images, the ones that hung
  * carried uncompressed photos. Since compressImage now holds every picture to a
- * budget, a genuine raffle lands nowhere near this number; crossing it means an
+ * budget, a genuine submit lands nowhere near this number; crossing it means an
  * image did not compress at all (an undecodable format such as HEIC passes
  * through untouched), which is exactly the case worth stopping here with a
  * message instead of letting it hang.

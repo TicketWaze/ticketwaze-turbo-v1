@@ -10,6 +10,6 @@
 /**
  * NatCash is hidden from the subscription upgrade page. Set to `true` to offer
  * it again — and flip the matching flag in the attendee app, which covers event
- * and raffle checkout.
+ * checkout.
  */
 export const NATCASH_ENABLED = false;

@@ -42,7 +42,7 @@ export default function RefundActivityDialog({
   disabledReason,
   className,
 }: {
-  activityKind: "event" | "raffle";
+  activityKind: "event";
   activityId: string;
   activityName: string;
   ticketsSold: number;
@@ -68,7 +68,7 @@ export default function RefundActivityDialog({
   const { data: session } = useSession();
   const locale = useLocale();
 
-  const noun = activityKind === "raffle" ? "raffle" : "event";
+  const noun = "event";
 
   function handleOpenChange(next: boolean) {
     setOpenState(next);

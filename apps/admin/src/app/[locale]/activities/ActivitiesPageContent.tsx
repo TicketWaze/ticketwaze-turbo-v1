@@ -55,9 +55,7 @@ export type ActivitiesData = {
 
 export const ACTIVITY_HREF: Record<ActivityKind, (id: string) => string> = {
   event: (id) => `/activities/${id}`,
-  raffle: (id) => `/activities/raffle/${id}`,
   sale: (id) => `/activities/sale/${id}`,
-  restaurant: (id) => `/activities/restaurant/${id}`,
   season: (id) => `/activities/season/${id}`,
 };
 
@@ -92,11 +90,11 @@ const STATUS_FILTER = [
 ] as const;
 
 // No seasons since 2026-11-09: matches are reviewed as events.
-const TYPES: ActivityKind[] = ["event", "raffle", "sale", "restaurant"];
+const TYPES: ActivityKind[] = ["event", "sale"];
 
 /**
  * Figma "Admin" → Events (4264:77180 empty / 4264:82176 data), worded
- * "Activities" and covering all four activity types (user decision): the
+ * "Activities" and covering every activity type: the
  * overview tiles under a period pill, then the list with type, status,
  * created and search filters, a row ⋯ menu and numbered pages. Every filter
  * lives in the URL. See the API's services/admin_activities.ts for what the

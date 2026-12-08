@@ -1,9 +1,6 @@
 import { auth } from "@/lib/auth";
 import AdminLayout from "@/components/Layouts/AdminLayout";
-import {
-  EventRevision,
-  RaffleRevision,
-} from "@ticketwaze/typescript-config";
+import { EventRevision } from "@ticketwaze/typescript-config";
 import RevisionsPageContent from "./RevisionsPageContent";
 
 async function fetchRevisions<T>(
@@ -27,17 +24,14 @@ export default async function RevisionsPage() {
   const session = await auth();
   const accessToken = session?.user.accessToken;
 
-  const [events, raffles] = await Promise.all([
-    fetchRevisions<EventRevision>("/admin/event-revisions", accessToken),
-    fetchRevisions<RaffleRevision>("/admin/raffle-revisions", accessToken),
-  ]);
+  const events = await fetchRevisions<EventRevision>(
+    "/admin/event-revisions",
+    accessToken,
+  );
 
   return (
     <AdminLayout>
-      <RevisionsPageContent
-        revisions={events.revisions ?? []}
-        raffleRevisions={raffles.revisions ?? []}
-      />
+      <RevisionsPageContent revisions={events.revisions ?? []} />
     </AdminLayout>
   );
 }

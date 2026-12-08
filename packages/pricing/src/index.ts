@@ -341,7 +341,7 @@ export function getUnitPriceBreakdown(
  * `absorb` reverses it. The price the organiser typed IS the price the buyer
  * pays — no fee lines, no surcharge — and the same fees are taken OUT of it
  * before the organisation is credited. The activity carries the choice
- * (`absorbFees` on events/raffles/restaurants/sales).
+ * (`absorbFees` on events/sales).
  *
  * Mirrors `FeeMode` in the API's `utils/pricing.ts`, which is what actually
  * charges the buyer.
@@ -541,10 +541,7 @@ export function getOrganiserNetRange(
  */
 export function getAbsorbedSaleNet(currency: string, price: number): number {
   const listed = Number.isFinite(price) && price > 0 ? price : 0;
-  const surcharge = Math.max(
-    getSaleFeeFloor(currency),
-    SALE_FEE_RATE * listed,
-  );
+  const surcharge = Math.max(getSaleFeeFloor(currency), SALE_FEE_RATE * listed);
   return round2(listed - surcharge);
 }
 
@@ -664,8 +661,8 @@ export interface DiscountQuote {
 /**
  * What a cart comes to once a discount and some tokens are applied.
  *
- * `feesFor` is the caller's own fee function — events, raffles, sales and
- * reservations each have their own schedule, and passing it in is what keeps
+ * `feesFor` is the caller's own fee function — events and sales
+ * each have their own schedule, and passing it in is what keeps
  * this from having to know which is which. It is only ever called with the
  * FACE subtotal; its fees are then added to the discounted one.
  */
@@ -682,7 +679,10 @@ export function quoteWithReductions(options: {
   const rate = options.htgExchangeRate ?? FALLBACK_HTG_EXCHANGE_RATE;
 
   // A discount can zero a cart but never invert it.
-  const discount = Math.min(subtotal, Math.max(0, Number(options.discount) || 0));
+  const discount = Math.min(
+    subtotal,
+    Math.max(0, Number(options.discount) || 0),
+  );
   const discountedSubtotal = round2(subtotal - discount);
 
   // Fees are taken on the FACE subtotal and never re-quoted on the discounted
@@ -720,8 +720,7 @@ export function quoteWithReductions(options: {
  *
  * Mirrors `app/controllers/utils/fee_override.ts` in the API, which is what
  * charges. An override replaces whichever schedule the activity kind normally
- * uses (event bands, raffle flats, the sale surcharge, the reservation
- * percentage) with one formula per payment route:
+ * uses (event bands, the sale surcharge) with one formula per payment route:
  *
  *   fees      = serviceRate × price + flatFee
  *   processor = processorRate × (price + fees)
@@ -730,14 +729,22 @@ export function quoteWithReductions(options: {
  * `cancelled` zeroes all of it. Never applied when the organiser absorbs the
  * fees — there is no buyer-side fee to override.
  */
-export type { FeeOverride, RouteFeeComponents } from "@ticketwaze/typescript-config";
+export type {
+  FeeOverride,
+  RouteFeeComponents,
+} from "@ticketwaze/typescript-config";
 import type {
   FeeOverride,
   RouteFeeComponents,
 } from "@ticketwaze/typescript-config";
 
 /** Every route an override is stored against. */
-export const FEE_ROUTES: PaymentRoute[] = ["moncash", "natcash", "card", "wallet"];
+export const FEE_ROUTES: PaymentRoute[] = [
+  "moncash",
+  "natcash",
+  "card",
+  "wallet",
+];
 
 /**
  * WHAT AN ADMIN ACTUALLY SETS — three schedules, not four routes.
@@ -801,7 +808,10 @@ export function getActiveFeeOverride(activity: {
 }): FeeOverride | null {
   if (activity.absorbFees === true) return null;
   const override = activity.feeOverride;
-  if (!override || (override.mode !== "cancelled" && override.mode !== "custom")) {
+  if (
+    !override ||
+    (override.mode !== "cancelled" && override.mode !== "custom")
+  ) {
     return null;
   }
   return override;
@@ -852,7 +862,7 @@ export function getOverrideUnitFees(
 
 /**
  * The fee on one unit in BOTH currencies, for surfaces that display a route in
- * a currency other than the activity's (a card payment on an HTG raffle is
+ * a currency other than the activity's (a card payment on an HTG event is
  * shown in USD). Computed in the activity's own currency — the one the flat
  * fee was typed in — and converted at the day's rate. Mirrors
  * `overrideUnitMargin` in the API.
@@ -869,9 +879,12 @@ export function getOverrideUnitMargin(
 ): { htg: number; usd: number } {
   const isUsd = input.currency === "USD";
   const face = Math.max(0, Number(isUsd ? input.faceUsd : input.faceHtg) || 0);
-  const margin = getOverrideUnitFees(override, input.route, face).total - round2(face);
+  const margin =
+    getOverrideUnitFees(override, input.route, face).total - round2(face);
   const rate =
-    input.htgExchangeRate > 0 ? input.htgExchangeRate : FALLBACK_HTG_EXCHANGE_RATE;
+    input.htgExchangeRate > 0
+      ? input.htgExchangeRate
+      : FALLBACK_HTG_EXCHANGE_RATE;
   return isUsd
     ? { htg: margin * rate, usd: margin }
     : { htg: margin, usd: margin / rate };

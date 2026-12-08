@@ -14,7 +14,7 @@ import { ButtonBlack } from "@/components/shared/buttons";
  * not showing a door that will be shut in the admin's face.
  *
  * `disabled` covers the cases where the activity itself is closed to editing
- * (a drawn raffle, a cancelled event): the reason is worth showing rather than
+ * (a cancelled event): the reason is worth showing rather than
  * hiding the button and leaving the admin wondering where it went.
  */
 export default function EditActivityLink({
