@@ -20,6 +20,7 @@ export {
   getPerTicketFee,
   calculateMoncashTotalHTG,
   calculateNatcashTotalHTG,
+  natcashChargeAmount,
   calculateStripeTotalHTG,
   calculateStripeTotalUSD,
   // Discount codes and Ticketwaze tokens — the browser"s copy of the rules

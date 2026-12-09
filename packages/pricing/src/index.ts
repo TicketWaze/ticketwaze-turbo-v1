@@ -130,6 +130,17 @@ export function calculateNatcashTotalHTG(
 }
 
 /**
+ * What NatCash really collects for an HTG amount: rounded UP to the next quarter
+ * gourde. The PlopPlop gateway only accepts whole gourdes and .25/.50/.75, so
+ * the API charges the quarter above the order total (never less). Mirrors the
+ * API's `natcashChargeAmount`, so the total quoted here is the one charged.
+ */
+export function natcashChargeAmount(amount: number): number {
+  const cents = Math.round(amount * 100);
+  return Math.ceil(cents / 25) / 4;
+}
+
+/**
  * All-in Stripe price for one HTG ticket — the API's `calculateStripeTotalHTG`.
  *
  *   (price + 3% service + flat per-ticket fee) × 1.03
