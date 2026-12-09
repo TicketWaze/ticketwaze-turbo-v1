@@ -153,7 +153,8 @@
         "kyc": "KYC",
         "organizers": "Organizers",
         "events": "Events",
-        "partners": "Partners"
+        "partners": "Partners",
+        "print_orders": "Orders"
       },
       "badge": "Admin",
       "settings": "Settings"
@@ -1046,7 +1047,13 @@
         "tokens": "incl. {amount} tokens"
       }
     },
-    "period_label": "Period"
+    "period_label": "Period",
+    "printing": {
+      "title": "Printed tickets",
+      "collected": "Collected from organisations",
+      "cost": "Printing cost",
+      "profit": "Printing profit"
+    }
   },
   "Payments": {
     "title": "Payments",
@@ -2368,7 +2375,8 @@
       },
       "type_badge": {
         "sale": "Sale",
-        "season": "Season"
+        "season": "Season",
+        "print": "Print"
       },
       "no_history": "Once you start receiving payments, you’ll see them all here.",
       "no_results": "No transactions match these filters.",
@@ -2632,5 +2640,131 @@
     },
     "owner": "Organisation: {name}",
     "after_fees": "Credited after fees: {owed}. Still pending: {held}."
+  },
+  "PrintOrders": {
+    "title": "Orders",
+    "tiles": {
+      "total": "Total Orders",
+      "revenue": "Orders Revenue",
+      "attention": "Needs Attention"
+    },
+    "hints": {
+      "total": "Every printed-tickets order placed by an organisation.",
+      "revenue": "Paid orders that were not cancelled.",
+      "attention": "Custom orders waiting for a quote, plus paid orders still to print."
+    },
+    "status": {
+      "quote_requested": "Quote requested",
+      "awaiting_payment": "Awaiting payment",
+      "paid": "Paid",
+      "printing": "Printing",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "kind": {
+      "basic": "Basic",
+      "custom": "Custom"
+    },
+    "filters": {
+      "status": "Status",
+      "status_label": "Filter by status",
+      "search": "Search orders"
+    },
+    "list": {
+      "title": "Printed tickets",
+      "table": {
+        "id": "Order",
+        "activity": "Activity",
+        "tickets": "Tickets",
+        "amount": "Amount",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "no_results": "No orders match your search.",
+      "no_history": "No printed tickets have been ordered yet. Orders placed by organisations will appear here.",
+      "load_error": "The orders could not be loaded.",
+      "prev": "Previous",
+      "next": "Next"
+    },
+    "detail": {
+      "back": "Back",
+      "title": "Order {id}",
+      "not_found": "Order not found.",
+      "no_price": "Not priced yet",
+      "quote": "Send quote",
+      "download_pdf": "Download PDF",
+      "mark": {
+        "printing": "Mark as printing",
+        "delivered": "Mark as delivered"
+      },
+      "cancel": "Cancel order",
+      "kind": {
+        "basic": "Basic ticket",
+        "custom": "Custom design"
+      },
+      "payment": {
+        "balance": "Organisation balance",
+        "moncash": "MonCash",
+        "stripe": "Card"
+      },
+      "cards": {
+        "organisation": "Organisation",
+        "activity": "Activity",
+        "order": "Order",
+        "delivery": "Delivery",
+        "brief": "Design brief",
+        "note": "Admin note"
+      },
+      "fields": {
+        "organisation": "Organisation",
+        "email": "Email",
+        "requested_by": "Requested by",
+        "activity": "Activity",
+        "ticket_type": "Ticket type",
+        "quantity": "Quantity",
+        "type": "Type",
+        "unit_price": "Price per ticket",
+        "total": "Total",
+        "payment_method": "Paid with",
+        "paid_at": "Paid on",
+        "created": "Ordered on",
+        "reference": "Reference",
+        "recipient": "Recipient",
+        "address": "Address",
+        "whatsapp": "WhatsApp",
+        "print_cost": "Printing cost",
+        "margin": "Platform margin",
+        "design_images": "Design examples (click to open)"
+      },
+      "quote_dialog": {
+        "title": "Send a quote",
+        "description": "Set the price per ticket for this custom design. The organisation is notified and can then pay.",
+        "price_label": "Price per ticket (HTG)",
+        "total": "{quantity} tickets: {total} HTG",
+        "cancel": "Cancel",
+        "confirm": "Send quote"
+      },
+      "cancel_dialog": {
+        "title": "Cancel this order?",
+        "description": "The organisation will see the order as cancelled.",
+        "note_label": "Note (optional)",
+        "paid_warning": "This order is paid. Cancelling voids its unscanned tickets and flags a manual refund; no money moves automatically.",
+        "keep": "Keep order",
+        "confirm": "Cancel order"
+      },
+      "toasts": {
+        "saved": "Saved.",
+        "error": "Something went wrong."
+      },
+      "printing_dialog": {
+        "title": "Start printing",
+        "description": "Enter what printing this order costs Ticketwaze. The difference with what the organisation paid is recorded as the platform's margin in Finance.",
+        "cost_label": "Printing cost (HTG)",
+        "margin": "Order total {total}. Margin: {margin}.",
+        "loss": "Order total {total}. This is a loss of {margin}.",
+        "cancel": "Cancel",
+        "confirm": "Start printing"
+      }
+    }
   }
 }

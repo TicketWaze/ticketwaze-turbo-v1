@@ -17,6 +17,8 @@ import type { TicketDetailsData } from "./TicketDetailsDrawer";
 /** One paid order as the Payments page receives it (services/admin_payments.ts). */
 export type TransactionDetailsData = {
   orderId: string;
+  /** Set when the payment is for a printed-tickets order: the row opens that order. */
+  printOrderId?: string | null;
   orderName: string;
   provider: string;
   status: string;

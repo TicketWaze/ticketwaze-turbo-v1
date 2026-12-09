@@ -153,7 +153,8 @@
         "kyc": "KYC",
         "organizers": "Organisateurs",
         "events": "Événements",
-        "partners": "Partenaires"
+        "partners": "Partenaires",
+        "print_orders": "Commandes"
       },
       "badge": "Admin",
       "settings": "Paramètres"
@@ -1039,7 +1040,13 @@
         "tokens": "dont {amount} en jetons"
       }
     },
-    "period_label": "Période"
+    "period_label": "Période",
+    "printing": {
+      "title": "Billets imprimés",
+      "collected": "Encaissé auprès des organisations",
+      "cost": "Coût d'impression",
+      "profit": "Bénéfice d'impression"
+    }
   },
   "Payments": {
     "title": "Paiements",
@@ -2361,7 +2368,8 @@
       },
       "type_badge": {
         "sale": "Vente",
-        "season": "Saison"
+        "season": "Saison",
+        "print": "Impression"
       },
       "no_history": "Dès que vous recevrez des paiements, ils apparaîtront tous ici.",
       "no_results": "Aucune transaction ne correspond à ces filtres.",
@@ -2625,5 +2633,131 @@
     },
     "owner": "Organisation : {name}",
     "after_fees": "Crédité après frais : {owed}. Encore en attente : {held}."
+  },
+  "PrintOrders": {
+    "title": "Commandes",
+    "tiles": {
+      "total": "Total des commandes",
+      "revenue": "Revenus des commandes",
+      "attention": "À traiter"
+    },
+    "hints": {
+      "total": "Toutes les commandes de billets imprimés passées par les organisations.",
+      "revenue": "Commandes payées et non annulées.",
+      "attention": "Commandes personnalisées en attente de devis, plus commandes payées à imprimer."
+    },
+    "status": {
+      "quote_requested": "Devis demandé",
+      "awaiting_payment": "En attente de paiement",
+      "paid": "Payée",
+      "printing": "En impression",
+      "delivered": "Livrée",
+      "cancelled": "Annulée"
+    },
+    "kind": {
+      "basic": "Standard",
+      "custom": "Personnalisé"
+    },
+    "filters": {
+      "status": "Statut",
+      "status_label": "Filtrer par statut",
+      "search": "Rechercher une commande"
+    },
+    "list": {
+      "title": "Billets imprimés",
+      "table": {
+        "id": "Commande",
+        "activity": "Activité",
+        "tickets": "Billets",
+        "amount": "Montant",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "no_results": "Aucune commande ne correspond à votre recherche.",
+      "no_history": "Aucun billet imprimé n'a encore été commandé. Les commandes des organisations apparaîtront ici.",
+      "load_error": "Impossible de charger les commandes.",
+      "prev": "Précédent",
+      "next": "Suivant"
+    },
+    "detail": {
+      "back": "Retour",
+      "title": "Commande {id}",
+      "not_found": "Commande introuvable.",
+      "no_price": "Pas encore chiffrée",
+      "quote": "Envoyer le devis",
+      "download_pdf": "Télécharger le PDF",
+      "mark": {
+        "printing": "Passer en impression",
+        "delivered": "Marquer comme livrée"
+      },
+      "cancel": "Annuler la commande",
+      "kind": {
+        "basic": "Billet standard",
+        "custom": "Design personnalisé"
+      },
+      "payment": {
+        "balance": "Solde de l'organisation",
+        "moncash": "MonCash",
+        "stripe": "Carte"
+      },
+      "cards": {
+        "organisation": "Organisation",
+        "activity": "Activité",
+        "order": "Commande",
+        "delivery": "Livraison",
+        "brief": "Description du design",
+        "note": "Note interne"
+      },
+      "fields": {
+        "organisation": "Organisation",
+        "email": "E-mail",
+        "requested_by": "Demandée par",
+        "activity": "Activité",
+        "ticket_type": "Type de billet",
+        "quantity": "Quantité",
+        "type": "Type",
+        "unit_price": "Prix par billet",
+        "total": "Total",
+        "payment_method": "Payée avec",
+        "paid_at": "Payée le",
+        "created": "Commandée le",
+        "reference": "Référence",
+        "recipient": "Destinataire",
+        "address": "Adresse",
+        "whatsapp": "WhatsApp",
+        "print_cost": "Coût d'impression",
+        "margin": "Marge de la plateforme",
+        "design_images": "Exemples de design (cliquer pour ouvrir)"
+      },
+      "quote_dialog": {
+        "title": "Envoyer un devis",
+        "description": "Fixez le prix par billet pour ce design personnalisé. L'organisation est prévenue et pourra ensuite payer.",
+        "price_label": "Prix par billet (HTG)",
+        "total": "{quantity} billets : {total} HTG",
+        "cancel": "Annuler",
+        "confirm": "Envoyer le devis"
+      },
+      "cancel_dialog": {
+        "title": "Annuler cette commande ?",
+        "description": "L'organisation verra la commande comme annulée.",
+        "note_label": "Note (facultatif)",
+        "paid_warning": "Cette commande est payée. L'annuler invalide ses billets non scannés et signale un remboursement manuel ; aucun argent n'est déplacé automatiquement.",
+        "keep": "Garder la commande",
+        "confirm": "Annuler la commande"
+      },
+      "toasts": {
+        "saved": "Enregistré.",
+        "error": "Une erreur est survenue."
+      },
+      "printing_dialog": {
+        "title": "Lancer l'impression",
+        "description": "Saisissez ce que l'impression de cette commande coûte à Ticketwaze. La différence avec ce que l'organisation a payé est enregistrée comme marge de la plateforme dans Finance.",
+        "cost_label": "Coût d'impression (HTG)",
+        "margin": "Total de la commande : {total}. Marge : {margin}.",
+        "loss": "Total de la commande : {total}. C'est une perte de {margin}.",
+        "cancel": "Annuler",
+        "confirm": "Lancer l'impression"
+      }
+    }
   }
 }

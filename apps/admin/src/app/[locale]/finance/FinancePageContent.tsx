@@ -108,6 +108,21 @@ export default function FinancePageContent({
     { key: "stripe_net", label: t("summary.stripe_net"), value: summary.channels.stripe.net },
   ];
 
+  const { printedTickets, printCost } = summary.breakdown;
+  const showPrinting = printedTickets.htg > 0 || printCost.htg > 0;
+  const printTiles: { key: string; label: string; value: MoneyAmount }[] = [
+    { key: "collected", label: t("printing.collected"), value: printedTickets },
+    { key: "cost", label: t("printing.cost"), value: printCost },
+    {
+      key: "profit",
+      label: t("printing.profit"),
+      value: {
+        htg: printedTickets.htg - printCost.htg,
+        usd: printedTickets.usd - printCost.usd,
+      },
+    },
+  ];
+
   const rows = activities.data;
   const { meta } = activities;
 
@@ -162,6 +177,38 @@ export default function FinancePageContent({
           </div>
         ))}
       </Reveal>
+
+      {/* Printed tickets: what organisations paid us, what printing cost us, what is left. */}
+      {showPrinting && (
+        <Reveal
+          delay={0.03}
+          className={cn("flex flex-col gap-2 pt-12 transition-opacity", pending && "opacity-60")}
+        >
+          <h4 className="font-primary font-medium text-[1.8rem] leading-10 text-black">
+            {t("printing.title")}
+          </h4>
+          <div className="grid grid-cols-2 lg:grid-cols-3 border-b border-neutral-100">
+            {printTiles.map((tile, i) => (
+              <div
+                key={tile.key}
+                className={cn(
+                  "py-6 pr-6 border-neutral-100",
+                  i === 1 && "pl-6 lg:pl-10 border-l",
+                  i === 2 &&
+                    "col-span-2 lg:col-span-1 border-t lg:border-t-0 lg:pl-10 lg:border-l",
+                )}
+              >
+                <Metric label={tile.label} note={`${formatAmount(tile.value.htg)} HTG`}>
+                  <span className={tile.value.usd < 0 ? "text-failure" : undefined}>
+                    {formatAmount(tile.value.usd)}
+                  </span>{" "}
+                  <Unit>USD</Unit>
+                </Metric>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      )}
 
       <Reveal delay={0.05} className="flex flex-col gap-6 pt-12">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">

@@ -33,6 +33,8 @@ export type FinanceSummary = {
   breakdown: {
     activityFees: Money;
     subscriptions: Money;
+    printedTickets: Money;
+    printCost: Money;
     processing: Money;
     tokens: Money;
     giveaways: Money;
