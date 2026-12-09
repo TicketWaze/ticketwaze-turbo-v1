@@ -12,4 +12,4 @@
  * it again — and flip the matching flag in the attendee app, which covers event
  * checkout.
  */
-export const NATCASH_ENABLED = false;
+export const NATCASH_ENABLED = true;

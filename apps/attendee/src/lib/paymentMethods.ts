@@ -9,10 +9,10 @@
  */
 
 /**
- * NatCash is hidden from checkout. Set to `true` to offer it again.
+ * NatCash is offered at checkout (collected through PlopPlop). Set to `false` to hide it.
  *
  * Note the organisation app carries its own copy of this flag for the
  * subscription upgrade page; the two apps ship separately, so a single shared
  * constant would not spare a deploy. Flip both together.
  */
-export const NATCASH_ENABLED = false;
+export const NATCASH_ENABLED = true;

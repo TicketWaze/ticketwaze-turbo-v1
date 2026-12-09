@@ -13,7 +13,7 @@
 export const SERVICE_FEE_RATE = 0.03; // 3% Ticketwaze service fee
 export const STRIPE_TX_FEE_RATE = 0.03; // 3% Stripe transaction fee
 export const MONCASH_TX_FEE_RATE = 0.025; // 2.5% MonCash transaction fee
-export const NATCASH_TX_FEE_RATE = 0.025; // 2.5% NatCash transaction fee
+export const NATCASH_TX_FEE_RATE = 0.04; // 4% NatCash transaction fee (PlopPlop gateway)
 export const PER_TICKET_FEE_USD = 1.49; // flat fee per ticket in USD
 
 /**
@@ -747,47 +747,46 @@ export const FEE_ROUTES: PaymentRoute[] = [
 ];
 
 /**
- * WHAT AN ADMIN ACTUALLY SETS — three schedules, not four routes.
+ * WHAT AN ADMIN ACTUALLY SETS — one schedule per provider.
  *
- * MonCash and NatCash are one mobile-money schedule: the same 2.5% cut, the
- * same flow, priced identically by every kind's ordinary schedule, so they are
- * set together rather than typed twice. The wallet moves a balance that is
- * already inside Ticketwaze, so no processor takes a cut of it — it carries a
- * service fee and a flat fee, never a processor rate.
+ * MonCash (2.5% ordinary processor rate), NatCash (4%), card and wallet are each
+ * priced from their own components. The wallet moves a balance that is already
+ * inside Ticketwaze, so no processor takes a cut of it — it carries a service
+ * fee and a flat fee, never a processor rate.
  *
- * Storage stays four routes, since every pricing path looks a route up by
- * name; `normalizeFeeRoutes` expands the three groups back out.
+ * MonCash and NatCash used to be one "mobile" group. An override saved back then
+ * holds NatCash components equal to MonCash's, so it keeps pricing as it did.
  *
  * Mirrors `FEE_GROUPS` in the API's `utils/fee_override.ts`.
  */
-export const FEE_GROUPS = ["mobile", "card", "wallet"] as const;
+export const FEE_GROUPS = ["moncash", "natcash", "card", "wallet"] as const;
 
 export type FeeGroup = (typeof FEE_GROUPS)[number];
 
 /** The schedule a route is priced by. */
 export function getRouteFeeGroup(route: PaymentRoute): FeeGroup {
-  if (route === "card") return "card";
-  if (route === "wallet") return "wallet";
-  return "mobile";
+  return route;
 }
 
 /** The route whose stored components ARE the group's. */
 export const FEE_GROUP_ROUTE: Record<FeeGroup, PaymentRoute> = {
-  mobile: "moncash",
+  moncash: "moncash",
+  natcash: "natcash",
   card: "card",
   wallet: "wallet",
 };
 
 /** Which routes a group sets. */
 export const FEE_GROUP_ROUTES: Record<FeeGroup, PaymentRoute[]> = {
-  mobile: ["moncash", "natcash"],
+  moncash: ["moncash"],
+  natcash: ["natcash"],
   card: ["card"],
   wallet: ["wallet"],
 };
 
 /**
- * The four stored routes as the groups require them: NatCash carries MonCash's
- * components, and the wallet carries no processor rate. Mirrors
+ * The four stored routes as the schedules require them: the wallet carries no
+ * processor rate, every other route keeps what was typed. Mirrors
  * `normalizeFeeRoutes` in the API, which normalizes on both read and write.
  */
 export function normalizeFeeRoutes(
@@ -795,7 +794,7 @@ export function normalizeFeeRoutes(
 ): Record<PaymentRoute, RouteFeeComponents> {
   return {
     moncash: { ...routes.moncash },
-    natcash: { ...routes.moncash },
+    natcash: { ...routes.natcash },
     card: { ...routes.card },
     wallet: { ...routes.wallet, processorRate: 0 },
   };

@@ -43,7 +43,7 @@ export interface PayHook {
 export interface PayOverview {
   kycStatus: "unverified" | "pending" | "approved" | "rejected";
   /** What is taken out of each payment, by provider (0.025 = 2.5%). */
-  rates: Record<"moncash" | "stripe", number>;
+  rates: Record<"moncash" | "natcash" | "stripe", number>;
   holdDays: number;
   hooks: PayHook[];
   totals: PayStats & { hooks: number; activeHooks: number };

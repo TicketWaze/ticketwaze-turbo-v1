@@ -288,7 +288,7 @@
     "pay": {
       "title": "Accept payments on your own website or app",
       "first": {
-        "1": "MonCash and card payments",
+        "1": "MonCash, NatCash and card payments",
         "2": "One hook per website or app",
         "3": "Secure checkout page for your customers",
         "4": "Webhook confirmation as soon as they pay",
@@ -303,7 +303,7 @@
       },
       "third": {
         "1": "Money lands in your Ticketwaze balance",
-        "2": "2.5% on MonCash, 3.5% on card",
+        "2": "2.5% on MonCash, 4% on NatCash, 3.5% on card",
         "3": "Available to withdraw 3 days after each payment",
         "4": "Gross and net tracked for every hook",
         "title": "Get Paid"

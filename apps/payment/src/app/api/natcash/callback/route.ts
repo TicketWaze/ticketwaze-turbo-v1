@@ -1,15 +1,17 @@
 /**
- * NatCash callback gateway.
+ * NatCash return gateway.
  *
- * This is the single callback URL registered in the NatCash merchant dashboard —
- * NatCash only accepts one, so it must serve every kind of NatCash purchase and
- * carry no per-transaction information in its path. Everything needed comes back
- * in the callback's own parameters (orderNumber, code, transId, signature).
+ * NatCash is collected through PlopPlop. This is the single return URL
+ * (`lien_retour`) set on our PlopPlop merchant account — it accepts only one, so
+ * it must serve every kind of NatCash purchase and carry no per-transaction
+ * information in its path. Everything needed comes back in the redirect's own
+ * parameters (statut, id_transaction, refference_id). They are unsigned: the API
+ * only uses them to know which payment to verify with PlopPlop.
  *
  * It lives under /api rather than in `[locale]` for two reasons: a route handler
- * can answer both GET and POST — the spec never says which NatCash sends — and
- * the i18n middleware skips /api, so the URL in their dashboard stays stable
- * instead of bouncing through a locale redirect.
+ * can answer both GET and POST, and the i18n middleware skips /api, so the URL
+ * registered with PlopPlop stays stable instead of bouncing through a locale
+ * redirect.
  *
  * The work itself belongs to the API, which holds the signing secrets and the
  * orders: this only relays the parameters and follows the `redirectUrl` it gets

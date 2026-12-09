@@ -70,7 +70,7 @@ export function getTransactionFeeRate(paymentType: PaymentType): number {
  *   serviceFee    = 3% × price
  *   platformFee   = getPerTicketFee(price)
  *   transactionFee = txRate × (price + serviceFee + platformFee)
- *                    (3% Stripe | 2.5% MonCash | 2.5% NatCash | 0% Wallet)
+ *                    (3% Stripe | 2.5% MonCash | 4% NatCash | 0% Wallet)
  *   line total    = (price + serviceFee + platformFee) × (1 + txRate)
  *
  * TWO WAYS THE TOTAL COLLAPSES TO THE SUBTOTAL, and they are not the same

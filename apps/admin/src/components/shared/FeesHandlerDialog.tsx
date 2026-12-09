@@ -45,22 +45,23 @@ type Mode = "standard" | "cancelled" | "custom";
 type ComponentInputs = { service: string; flat: string; processor: string };
 
 /**
- * THREE SCHEDULES, NOT FOUR PROVIDERS.
+ * ONE SCHEDULE PER PROVIDER.
  *
- * MonCash and NatCash charge the same 2.5% through the same flow and are
- * priced identically by every ordinary schedule, so the handler sets them as
- * one mobile-money group instead of asking for the same three numbers twice.
- * The wallet is its own group because it has no processor fee at all — see
+ * MonCash and NatCash are set separately: their ordinary processor rates differ
+ * (2.5% and 4%), so one shared set would misprice one of them. The wallet is
+ * its own group because it has no processor fee at all — see
  * `GROUPS_WITH_PROCESSOR`.
  */
 const GROUP_LABELS: Record<FeeGroup, string> = {
-  mobile: "MonCash / NatCash",
+  moncash: "MonCash",
+  natcash: "NatCash",
   card: "Card",
   wallet: "Wallet",
 };
 
 const GROUP_HINTS: Record<FeeGroup, string> = {
-  mobile: "Both mobile-money providers charge these values.",
+  moncash: "MonCash mobile-money payments.",
+  natcash: "NatCash mobile-money payments.",
   card: "Stripe card payments.",
   wallet:
     "A wallet payment moves a Ticketwaze balance, so no processor takes a cut.",
@@ -75,7 +76,8 @@ const GROUP_HINTS: Record<FeeGroup, string> = {
  * including when one set of values is shared across every provider.
  */
 const GROUPS_WITH_PROCESSOR: Record<FeeGroup, boolean> = {
-  mobile: true,
+  moncash: true,
+  natcash: true,
   card: true,
   wallet: false,
 };
@@ -136,9 +138,9 @@ function eachGroup<T>(make: (group: FeeGroup) => T): Record<FeeGroup, T> {
  *   custom    — a service %, a flat fee and a processor % per provider, or one
  *               set for every provider when the toggle is on
  *
- * Providers are handled in the three groups that actually price differently:
- * mobile money (MonCash and NatCash together), card, and wallet — which has no
- * processor fee to set. See `GROUP_LABELS` and `GROUPS_WITH_PROCESSOR`.
+ * Each provider is priced separately — MonCash, NatCash, card and wallet,
+ * which has no processor fee to set. See `GROUP_LABELS` and
+ * `GROUPS_WITH_PROCESSOR`.
  *
  * The preview below the form is computed with the same function the attendee
  * checkout quotes with, so what the admin sees before saving is what buyers
@@ -209,7 +211,7 @@ export default function FeesHandlerDialog({
     setMode(saved?.mode ?? "standard");
     const source = saved?.mode === "custom" ? saved.routes : fees.suggested;
     setSameForAll(saved ? saved.sameForAllProviders : true);
-    setAllInputs(toInputs(source[FEE_GROUP_ROUTE.mobile]));
+    setAllInputs(toInputs(source[FEE_GROUP_ROUTE.moncash]));
     setGroupInputs(
       eachGroup((group) => toInputs(source[FEE_GROUP_ROUTE[group]])),
     );
@@ -252,8 +254,8 @@ export default function FeesHandlerDialog({
       // Splitting: every group starts from the shared set.
       setGroupInputs(eachGroup(() => ({ ...allInputs })));
     } else {
-      // Merging: mobile money's values become everyone's.
-      setAllInputs({ ...groupInputs.mobile });
+      // Merging: MonCash's values become everyone's.
+      setAllInputs({ ...groupInputs.moncash });
     }
     setSameForAll(!sameForAll);
   }
@@ -261,9 +263,8 @@ export default function FeesHandlerDialog({
   /**
    * The components that would be saved, or null while any field is invalid.
    *
-   * Typed per group and expanded to the four routes the API stores against —
-   * NatCash takes MonCash's values, and the wallet's processor rate stays zero
-   * even when one set is shared across every provider.
+   * Typed per provider, and the wallet's processor rate stays zero even when
+   * one set is shared across every provider.
    */
   const draftRoutes = useMemo(() => {
     const byGroup = {} as Record<FeeGroup, RouteFeeComponents>;
@@ -276,8 +277,8 @@ export default function FeesHandlerDialog({
       byGroup[group] = parsed;
     }
     return normalizeFeeRoutes({
-      moncash: byGroup.mobile,
-      natcash: byGroup.mobile,
+      moncash: byGroup.moncash,
+      natcash: byGroup.natcash,
       card: byGroup.card,
       wallet: byGroup.wallet,
     });
@@ -482,7 +483,7 @@ export default function FeesHandlerDialog({
                       </span>
                       <span className="text-[1.25rem] text-neutral-500">
                         {sameForAll
-                          ? "Mobile money, card and wallet all charge the values below."
+                          ? "MonCash, NatCash, card and wallet all charge the values below."
                           : "Each payment method has its own values."}
                       </span>
                     </span>
@@ -730,11 +731,10 @@ function PricingTable({
     );
   }
 
-  // One column per group: MonCash and NatCash are always quoted the same, so a
-  // NatCash column beside MonCash would only ever repeat it.
+  // One column per provider.
   return (
     <div className="overflow-x-auto rounded-[12px] border border-neutral-200">
-      <table className="w-full min-w-[48rem] text-[1.3rem]">
+      <table className="w-full min-w-[60rem] text-[1.3rem]">
         <thead>
           <tr className="bg-neutral-100 text-neutral-600">
             <th className="px-4 py-3 text-left font-medium">Item</th>
