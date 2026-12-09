@@ -18,8 +18,12 @@
     "luxon": "^3.6.1"
   },
   "resolutions": {
-    "ws": "^8.21.0",
-    "next-intl": "^4.9.2"
+    "ws": "^8.23.1",
+    "socket.io-parser": "^4.2.7",
+    "dompurify": "^3.5.1",
+    "prosemirror-view": "^1.42.3",
+    "next-intl": "^4.9.2",
+    "@auth/core": "^0.41.3"
   },
   "optionalDependencies": {
     "@parcel/watcher-linux-x64-glibc": "2.5.1"

@@ -15,7 +15,7 @@ import { ease } from "@/components/shared/motion";
  * The pieces every create flow is built from, sized to Figma (Organizers +
  * Mobile › Events, Create Event rows): the Back + title + stepper header, the
  * white section cards, the Continue / Back footer (a "1/3" pill bar on phones)
- * and the "Created successfully" screen. Events, raffles, teasers, venues and
+ * and the "Created successfully" screen. Events, teasers and
  * digital products all use them, so every create flow reads as one product.
  */
 

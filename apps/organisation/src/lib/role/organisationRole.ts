@@ -51,16 +51,16 @@ export const Permission = {
   "webhooks.manage": iota(),
   "settings.manage": iota(),
   "branding.manage": iota(),
-  // Restaurant module. APPEND ONLY, and keep in the same order as the API's
-  // app/roles/organisation_roles.ts — these are bit positions, so any divergence
-  // between the two files silently re-maps every permission.
-  "restaurants.view": iota(),
-  "restaurants.create": iota(),
-  "restaurants.edit": iota(),
-  "restaurants.delete": iota(),
-  "menu.manage": iota(),
-  "pos.charge": iota(),
-  "pos.refund": iota(),
+  // Retired module (seven slots). These are bit positions in the same order as
+  // the API's app/roles/organisation_roles.ts, so the slots stay reserved: removing
+  // them would silently re-map every permission after them. Granted to no role.
+  "retired.1": iota(),
+  "retired.2": iota(),
+  "retired.3": iota(),
+  "retired.4": iota(),
+  "retired.5": iota(),
+  "retired.6": iota(),
+  "retired.7": iota(),
 
   // Sale module. APPEND ONLY, for the same reason as the block above.
   "sales.view": iota(),
@@ -82,11 +82,7 @@ const StaffPermission =
   P["tickets.view"] |
   P["attendees.view"] |
   P["checkin.perform"] |
-  P["scanner.use"] |
-  // A restaurant cashier is Staff, so taking counter payments is a default.
-  // Refunding is not — pos.refund stays with finance/admin.
-  P["restaurants.view"] |
-  P["pos.charge"];
+  P["scanner.use"];
 
 const FinanceManagerPermission =
   P["billing.view"] |
@@ -99,8 +95,6 @@ const FinanceManagerPermission =
   P["tickets.refund"] |
   P["tickets.cancel"] |
   P["attendees.view"] |
-  P["restaurants.view"] |
-  P["pos.refund"] |
   P["sales.view"];
 
 const EventManagerPermission =
@@ -119,14 +113,7 @@ const EventManagerPermission =
   P["reservations.manage"] |
   P["checkin.perform"] |
   P["scanner.use"] |
-  // The activity-manager role: runs restaurants day to day, but cannot delete
-  // one or move money back out.
-  P["restaurants.view"] |
-  P["restaurants.create"] |
-  P["restaurants.edit"] |
-  P["menu.manage"] |
-  P["pos.charge"] |
-  // Same shape as restaurants: runs sales day to day, cannot delete one.
+  // Runs sales day to day, cannot delete one.
   P["sales.view"] |
   P["sales.create"] |
   P["sales.edit"];
@@ -170,13 +157,6 @@ const OwnerPermission =
   P["webhooks.manage"] |
   P["settings.manage"] |
   P["branding.manage"] |
-  P["restaurants.view"] |
-  P["restaurants.create"] |
-  P["restaurants.edit"] |
-  P["restaurants.delete"] |
-  P["menu.manage"] |
-  P["pos.charge"] |
-  P["pos.refund"] |
   P["sales.view"] |
   P["sales.create"] |
   P["sales.edit"] |

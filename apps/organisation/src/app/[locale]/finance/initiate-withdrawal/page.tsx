@@ -45,6 +45,7 @@ export default async function InitiateWithdrawalPage() {
       <InitiateWithdrawalPageWrapper
         organisation={organisation}
         orders={orders}
+        pay={response.pay ?? null}
       />
     </OrganizerLayout>
   );

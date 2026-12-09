@@ -3,8 +3,6 @@ import NoAuthDialog from "@/components/Layouts/NoAuthDialog";
 import NotificationBell from "@/components/NotificationBell";
 import PendingCartButton from "@/components/PendingCartButton";
 import EventCard from "@/components/shared/EventCard";
-import RaffleCard from "@/components/shared/RaffleCard";
-import RestaurantCard from "@/components/shared/RestaurantCard";
 import SaleCard from "@/components/shared/SaleCard";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import {
@@ -13,12 +11,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Link } from "@/i18n/navigation";
-import {
-  Event,
-  PublicSale,
-  Raffle,
-  Restaurant,
-} from "@ticketwaze/typescript-config";
+import { Event, PublicSale } from "@ticketwaze/typescript-config";
 import {
   ArchiveMinus,
   CloseCircle,
@@ -61,14 +54,10 @@ function cardMotion(index: number) {
 export default function ExplorePageContent({
   events,
   pastEvents = [],
-  raffles = [],
-  restaurants = [],
   sales = [],
 }: {
   events: ListedEvent[];
   pastEvents?: ListedEvent[];
-  raffles?: Raffle[];
-  restaurants?: Restaurant[];
   sales?: PublicSale[];
   wallet: null;
 }) {
@@ -127,29 +116,17 @@ export default function ExplorePageContent({
     pastEvents.filter((e) => matches(e.eventName)),
     filters,
   );
-  // Raffles, sales and restaurants have no topic, date or view count, so they
+  // Sales have no topic, date or view count, so they
   // step aside while any filter is on and only answer to the search box.
-  const filteredRaffles = filtersActive
-    ? []
-    : raffles.filter((raffle) => matches(raffle.title));
   const filteredSales = filtersActive
     ? []
     : sales.filter((sale) => matches(sale.title));
-  const filteredRestaurants = filtersActive
-    ? []
-    : restaurants.filter((restaurant) => matches(restaurant.name));
 
   const hasAnyEvents =
-    events.length > 0 ||
-    pastEvents.length > 0 ||
-    raffles.length > 0 ||
-    restaurants.length > 0 ||
-    sales.length > 0;
+    events.length > 0 || pastEvents.length > 0 || sales.length > 0;
   const noResults =
     filteredEvents.length === 0 &&
     filteredPastEvents.length === 0 &&
-    filteredRaffles.length === 0 &&
-    filteredRestaurants.length === 0 &&
     filteredSales.length === 0;
   // "Similar activities" for an empty search: the most viewed upcoming ones.
   const suggestions = noResults
@@ -382,22 +359,6 @@ export default function ExplorePageContent({
               </AnimatePresence>
             </motion.ul>
           )}
-          {filteredRaffles.length > 0 && (
-            <section className="flex flex-col gap-6">
-              <span className="font-primary font-medium text-[1.8rem] lg:text-[2.2rem] leading-8 text-black lg:px-4">
-                {t("raffles")}
-              </span>
-              <div className="-mx-4">
-                <ul className="list pt-4 px-4 pb-8 lg:pb-0">
-                  {filteredRaffles.map((raffle, index) => (
-                    <motion.li key={raffle.raffleId} {...cardMotion(index)}>
-                      <RaffleCard raffle={raffle} />
-                    </motion.li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-          )}
           {filteredSales.length > 0 && (
             <section className="flex flex-col gap-6">
               <span className="font-primary font-medium text-[1.8rem] lg:text-[2.2rem] leading-8 text-black lg:px-4">
@@ -412,23 +373,6 @@ export default function ExplorePageContent({
                   ))}
                 </ul>
               </div>
-            </section>
-          )}
-          {filteredRestaurants.length > 0 && (
-            <section className="flex flex-col gap-6">
-              <span className="font-primary font-medium text-[1.8rem] lg:text-[2.2rem] leading-8 text-black px-4">
-                {t("restaurants")}
-              </span>
-              <ul className="list pt-4 px-4 pb-8 lg:pb-0">
-                {filteredRestaurants.map((restaurant, index) => (
-                  <motion.li
-                    key={restaurant.restaurantId}
-                    {...cardMotion(index)}
-                  >
-                    <RestaurantCard restaurant={restaurant} />
-                  </motion.li>
-                ))}
-              </ul>
             </section>
           )}
           {filteredPastEvents.length > 0 && (

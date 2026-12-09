@@ -3,8 +3,6 @@ import type {
   Event,
   ExploreSeason,
   PublicSale,
-  Raffle,
-  Restaurant,
 } from "@ticketwaze/typescript-config";
 import { slugify } from "@/lib/Slugify";
 import { routing } from "@/i18n/routing";
@@ -43,7 +41,7 @@ function entry(
 
 /**
  * Every public page a search engine should know about: the explore feed and
- * each public event, season, raffle, sale and restaurant. Organiser pages are linked
+ * each public event, season and sale. Organiser pages are linked
  * from every event page, so crawlers reach them from there.
  *
  * Upcoming events get the highest priority — they are what people search for,
@@ -51,17 +49,14 @@ function entry(
  * low priority: their pages still answer searches for the event's name.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [eventsRes, rafflesRes, salesRes, restaurantsRes, seasonsRes] =
-    await Promise.all([
-      getJson<{ events?: Event[]; pastEvents?: Event[]; comingSoon?: Event[] }>(
-        "/events",
-      ),
-      getJson<{ raffles?: Raffle[] }>("/explore/raffles"),
-      getJson<{ sales?: PublicSale[] }>("/explore/sales"),
-      getJson<{ restaurants?: Restaurant[] }>("/explore/restaurants"),
-      // No public season list since 2026-11-09.
-      Promise.resolve(null as { seasons?: ExploreSeason[] } | null),
-    ]);
+  const [eventsRes, salesRes, seasonsRes] = await Promise.all([
+    getJson<{ events?: Event[]; pastEvents?: Event[]; comingSoon?: Event[] }>(
+      "/events",
+    ),
+    getJson<{ sales?: PublicSale[] }>("/explore/sales"),
+    // No public season list since 2026-11-09.
+    Promise.resolve(null as { seasons?: ExploreSeason[] } | null),
+  ]);
 
   const isPublic = (event: Event) => !event.isPrivate;
   const eventPath = (event: Event) =>
@@ -98,25 +93,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.8,
       }),
     ),
-    ...(rafflesRes?.raffles ?? []).flatMap((raffle) =>
-      entry(`/explore/raffle/${slugify(raffle.title, raffle.raffleId)}`, {
-        lastModified: new Date(),
-        changeFrequency: "daily",
-        priority: 0.7,
-      }),
-    ),
     ...(salesRes?.sales ?? []).flatMap((sale) =>
       entry(`/explore/sale/${slugify(sale.title, sale.saleId)}`, {
         lastModified: new Date(),
         changeFrequency: "daily",
         priority: 0.7,
-      }),
-    ),
-    ...(restaurantsRes?.restaurants ?? []).flatMap((restaurant) =>
-      entry(`/explore/restaurant/${restaurant.slug}`, {
-        lastModified: new Date(),
-        changeFrequency: "weekly",
-        priority: 0.6,
       }),
     ),
   ];

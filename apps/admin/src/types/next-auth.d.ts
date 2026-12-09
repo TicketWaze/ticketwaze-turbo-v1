@@ -2,6 +2,7 @@ import NextAuth from "next-auth";
 
 export interface AdminUser {
   accessToken: string;
+  refreshToken?: string;
   adminId: string;
   email: string;
   role: number;

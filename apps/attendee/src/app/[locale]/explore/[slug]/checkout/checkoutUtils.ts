@@ -27,6 +27,7 @@ import {
   round2,
   maxSpendableTokens,
   tokenValue,
+  natcashChargeAmount,
 } from "@/lib/pricing";
 
 /**
@@ -70,7 +71,7 @@ export function getTransactionFeeRate(paymentType: PaymentType): number {
  *   serviceFee    = 3% × price
  *   platformFee   = getPerTicketFee(price)
  *   transactionFee = txRate × (price + serviceFee + platformFee)
- *                    (3% Stripe | 2.5% MonCash | 2.5% NatCash | 0% Wallet)
+ *                    (3% Stripe | 2.5% MonCash | 4% NatCash | 0% Wallet)
  *   line total    = (price + serviceFee + platformFee) × (1 + txRate)
  *
  * TWO WAYS THE TOTAL COLLAPSES TO THE SUBTOTAL, and they are not the same
@@ -227,10 +228,25 @@ export function calculateFeeBreakdown(
    * 300 would cover would quietly destroy the difference. `maxSpendableTokens`
    * is the same clamp the API applies.
    */
+  /**
+   * NatCash collects whole gourdes and quarters only, so the API charges the
+   * quarter above the order total. Quoting that figure keeps the total on screen
+   * equal to what NatCash asks for. Only an HTG cart paid with NatCash: a USD
+   * activity is converted to gourdes on the server and never shown in HTG.
+   */
+  const chargedAs = (amount: number) =>
+    paymentType === "natcash" && currency === "HTG"
+      ? natcashChargeAmount(amount)
+      : amount;
+
   const applyTokens = (billTotal: number) => {
     const spendable = maxSpendableTokens(tokens, billTotal, currency, rate);
     const value = tokenValue(spendable, currency, rate);
-    return { spendable, value, total: Math.max(0, round2(billTotal - value)) };
+    return {
+      spendable,
+      value,
+      total: chargedAs(Math.max(0, round2(billTotal - value))),
+    };
   };
 
   // The organiser is paying these, so as far as this buyer is concerned they do
@@ -284,7 +300,7 @@ export function calculateFeeBreakdown(
         0,
         feeOverride,
       ).total
-    : beforeTokens;
+    : chargedAs(beforeTokens);
 
   return {
     subtotal,

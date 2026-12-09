@@ -9,7 +9,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         "Events",
         "Finance",
         "Layout",
-        "Raffles",
         "Sales",
         "Settings",
         "WelcomeModal",

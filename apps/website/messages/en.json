@@ -285,6 +285,30 @@
         "title": "AI-Powered Tools"
       }
     },
+    "pay": {
+      "title": "Accept payments on your own website or app",
+      "first": {
+        "1": "MonCash, NatCash and card payments",
+        "2": "One hook per website or app",
+        "3": "Secure checkout page for your customers",
+        "4": "Webhook confirmation as soon as they pay",
+        "title": "Accept Payments"
+      },
+      "second": {
+        "1": "Simple REST API",
+        "2": "Signed webhooks",
+        "3": "Examples in Node.js, PHP and Python",
+        "4": "Full developer guide in English and French",
+        "title": "Integrate"
+      },
+      "third": {
+        "1": "Money lands in your Ticketwaze balance",
+        "2": "2.5% on MonCash, 4% on NatCash, 3.5% on card",
+        "3": "Available to withdraw 3 days after each payment",
+        "4": "Gross and net tracked for every hook",
+        "title": "Get Paid"
+      }
+    },
     "pricing": {
       "title-1": "Choose a plan that fits your ",
       "title-2": "Growth",

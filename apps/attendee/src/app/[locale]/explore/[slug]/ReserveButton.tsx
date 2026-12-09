@@ -30,7 +30,7 @@ export default function ReserveButton({
   initialHasReserved: boolean;
   initialCount: number;
 }) {
-  // Not "Event.reserve" — that namespace is already the restaurant table
+  // Its own namespace
   // booking flow, and a second block under the same key silently replaces one
   // of the two depending on file order.
   const t = useTranslations("Event.reserve_place");

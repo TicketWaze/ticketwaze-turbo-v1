@@ -50,7 +50,7 @@ function Details() {
 }
 
 /**
- * The activity pages (event, raffle, sale, restaurant): back, title, then the
+ * The activity pages (event, sale): back, title, then the
  * two columns — image, share/save + the buy button, About — and the Details
  * rail (organiser, dates, place, map). On phones the rail follows About.
  */
@@ -59,7 +59,11 @@ export default function ActivityDetailSkeleton() {
     <SkeletonPage>
       <div className="flex flex-col gap-8 h-full min-h-0">
         <BackBone />
-        <TextBone line="h-12 mb-4" className="h-[2.6rem] w-[26rem] max-w-full" strong />
+        <TextBone
+          line="h-12 mb-4"
+          className="h-[2.6rem] w-[26rem] max-w-full"
+          strong
+        />
         <div className="flex flex-col gap-12 lg:min-h-0 lg:overflow-hidden lg:h-full -mx-4 px-4">
           <div className="w-full gap-8 lg:gap-16 flex flex-col lg:grid lg:grid-cols-[29fr_23fr] lg:items-start">
             <div className="flex flex-col gap-8">

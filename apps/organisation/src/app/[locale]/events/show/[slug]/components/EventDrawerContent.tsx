@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeRichHtml } from "@ticketwaze/ui/sanitize";
 import { slugify } from "@/lib/Slugify";
 import { Event } from "@ticketwaze/typescript-config";
 import {
@@ -95,7 +96,7 @@ export default function EventDrawerContent({
               />
               <div
                 className="rich-text text-[1.5rem] leading-[3rem] text-neutral-700"
-                dangerouslySetInnerHTML={{ __html: event.eventDescription }}
+                dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(event.eventDescription) }}
               />
             </section>
             {organisation &&

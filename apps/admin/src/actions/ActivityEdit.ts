@@ -82,10 +82,10 @@ export async function UpdateEventAsAdminAction({
 }
 
 /**
- * Raffle, venue and product edits.
+ * Product edits.
  *
- * One shape, because the three differ only in the path they PUT to and the
- * cache paths to revalidate. The API answers all four activity kinds with the
+ * One shape, because the kinds differ only in the path they PUT to and the
+ * cache paths to revalidate. The API answers every activity kind with the
  * same envelope (changedFields / refundWindowOpened / calendarSyncFailed /
  * supersededRevisions) precisely so the dashboard needs one result type.
  */
@@ -138,32 +138,6 @@ async function putActivity({
     error: response.message ?? "Failed to update this activity",
     fieldErrors: Object.keys(fieldErrors).length ? fieldErrors : undefined,
   };
-}
-
-export async function UpdateRaffleAsAdminAction(args: {
-  raffleId: string;
-  formData: FormData;
-  accessToken: string;
-  locale: string;
-}): Promise<UpdateEventResult> {
-  return putActivity({
-    path: `/admin/raffle/${args.raffleId}`,
-    detailRoute: "/[locale]/activities/raffle/[id]",
-    ...args,
-  });
-}
-
-export async function UpdateRestaurantAsAdminAction(args: {
-  restaurantId: string;
-  formData: FormData;
-  accessToken: string;
-  locale: string;
-}): Promise<UpdateEventResult> {
-  return putActivity({
-    path: `/admin/restaurant/${args.restaurantId}`,
-    detailRoute: "/[locale]/activities/restaurant/[id]",
-    ...args,
-  });
 }
 
 export async function UpdateSaleAsAdminAction(args: {

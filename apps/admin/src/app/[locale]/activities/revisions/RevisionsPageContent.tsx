@@ -7,10 +7,7 @@ import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 import Image from "next/image";
 import { ArrowRight2, Edit2 } from "iconsax-reactjs";
-import {
-  EventRevision,
-  RaffleRevision,
-} from "@ticketwaze/typescript-config";
+import { EventRevision } from "@ticketwaze/typescript-config";
 import {
   Dialog,
   DialogContent,
@@ -21,7 +18,6 @@ import { ButtonNeutral, ButtonRed } from "@/components/shared/buttons";
 import LoadingCircleSmall from "@/components/shared/LoadingCircleSmall";
 import { PAGE_SCROLLER } from "@/components/shared/PageTitle";
 import SettingsHeader from "@/components/shared/SettingsHeader";
-import FilterPill from "@/components/shared/FilterPill";
 import { Reveal } from "@/components/shared/motion";
 import {
   Badge,
@@ -30,10 +26,7 @@ import {
   HEADER_PILL,
   PILL_TONE,
 } from "@/components/shared/DataTable";
-import {
-  ReviewEventRevisionAction,
-  ReviewRaffleRevisionAction,
-} from "@/actions/Activity";
+import { ReviewEventRevisionAction } from "@/actions/Activity";
 import { Link } from "@/i18n/navigation";
 import formatDate from "@/lib/FormatDate";
 import { cn } from "@/lib/utils";
@@ -82,27 +75,6 @@ function FieldDiff({
   );
 }
 
-/**
- * Prizes ranked in order, because rank is what an entrant was playing for —
- * the same set reordered is a different draw.
- */
-function PrizeList({
-  prizes,
-}: {
-  prizes?: { title: string; description?: string | null }[] | null;
-}) {
-  if (!prizes?.length) return null;
-  return (
-    <ol className="flex flex-col gap-1">
-      {prizes.map((prize, index) => (
-        <li key={`${prize.title}-${index}`}>
-          {index + 1}. {prize.title}
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 function DiffImage({ src, alt }: { src?: string | null; alt: string }) {
   if (!src) return null;
   return (
@@ -125,8 +97,8 @@ function toPlainText(value: string | undefined) {
     .trim();
 }
 
-/** Which queue a pending edit belongs to. The two have different endpoints. */
-type RevisionRef = { kind: "event" | "raffle"; revisionId: string };
+/** Which pending edit a decision applies to. */
+type RevisionRef = { kind: "event"; revisionId: string };
 
 /**
  * One pending edit: the activity, who submitted it and when, the changed
@@ -216,16 +188,13 @@ function RevisionCard({
 }
 
 /**
- * Settings → Pending Edits: changes organisers made to live events and
- * raffles, held until an admin approves them. Oldest first, as the API sends
- * them; the type pill narrows to one kind.
+ * Settings → Pending Edits: changes organisers made to live events,
+ * held until an admin approves them. Oldest first, as the API sends them.
  */
 export default function RevisionsPageContent({
   revisions,
-  raffleRevisions = [],
 }: {
   revisions: EventRevision[];
-  raffleRevisions?: RaffleRevision[];
 }) {
   const t = useTranslations("Activities.revisions");
   const locale = useLocale();
@@ -235,7 +204,6 @@ export default function RevisionsPageContent({
   const [isLoading, setIsLoading] = useState(false);
   const [rejecting, setRejecting] = useState<RevisionRef | null>(null);
   const [reason, setReason] = useState("");
-  const [kind, setKind] = useState<"all" | "event" | "raffle">("all");
 
   function handleRejectOpenChange(open: boolean) {
     if (!open) {
@@ -250,11 +218,7 @@ export default function RevisionsPageContent({
     rejectionReason?: string,
   ) {
     setIsLoading(true);
-    const review =
-      ref.kind === "event"
-        ? ReviewEventRevisionAction
-        : ReviewRaffleRevisionAction;
-    const result = await review(
+    const result = await ReviewEventRevisionAction(
       ref.revisionId,
       decision,
       session?.user.accessToken ?? "",
@@ -270,7 +234,6 @@ export default function RevisionsPageContent({
     toast.success(
       decision === "approve" ? t("approved_toast") : t("rejected_toast"),
     );
-    // Only the event endpoint reports this; raffles have no calendar entry.
     if ("calendarSyncFailed" in result && result.calendarSyncFailed) {
       toast.warning(t("calendar_warning"));
     }
@@ -283,10 +246,7 @@ export default function RevisionsPageContent({
     decide(target, "approve");
   }
 
-  const total = revisions.length + raffleRevisions.length;
-  const showEvents = kind !== "raffle";
-  const showRaffles = kind !== "event";
-  const shown = (showEvents ? revisions.length : 0) + (showRaffles ? raffleRevisions.length : 0);
+  const shown = revisions.length;
   let index = 0;
   const nextDelay = () => Math.min(index++ * 0.05, 0.3);
 
@@ -295,29 +255,12 @@ export default function RevisionsPageContent({
       <SettingsHeader
         title={t("title")}
         description={t("subtitle")}
-        actions={
-          total > 0 && (
-            <FilterPill
-              label={t("filter_label")}
-              value={kind}
-              defaultValue="all"
-              placeholder={t("filter_all", { count: total })}
-              options={[
-                { value: "all", label: t("filter_all", { count: total }) },
-                { value: "event", label: t("filter_events", { count: revisions.length }) },
-                { value: "raffle", label: t("filter_raffles", { count: raffleRevisions.length }) },
-              ]}
-              onChange={(v) => setKind(v as typeof kind)}
-            />
-          )
-        }
       />
 
       {shown === 0 && <EmptyState Icon={Edit2} text={t("empty")} />}
 
       <div className="flex flex-col gap-8 pb-10">
-        {showEvents &&
-          revisions.map((revision) => {
+        {revisions.map((revision) => {
             const event = revision.event;
             const changed = revision.changedFields ?? [];
             const liveFirstDay = event?.eventDays?.find((d) => d.dayNumber === 1);
@@ -384,80 +327,6 @@ export default function RevisionsPageContent({
             );
           })}
 
-        {showRaffles &&
-          raffleRevisions.map((revision) => {
-            const raffle = revision.raffle;
-            const changed = revision.changedFields ?? [];
-
-            return (
-              <RevisionCard
-                key={revision.revisionId}
-                target={{ kind: "raffle", revisionId: revision.revisionId }}
-                title={raffle?.title}
-                subtitle={`${t("submitted")} ${formatDate(revision.createdAt, locale, "local")}`}
-                href={`/activities/raffle/${revision.raffleId}`}
-                typeLabel={t("type_raffle")}
-                changed={changed}
-                isLoading={isLoading}
-                onApprove={approve}
-                onReject={setRejecting}
-                delay={nextDelay()}
-              >
-                {changed.includes("name") && (
-                  <FieldDiff
-                    label={t("fields.name")}
-                    before={raffle?.title}
-                    after={revision.payload?.title}
-                  />
-                )}
-                {changed.includes("description") && (
-                  <FieldDiff
-                    label={t("fields.description")}
-                    before={toPlainText(raffle?.description)}
-                    after={toPlainText(revision.payload?.description)}
-                  />
-                )}
-                {changed.includes("prizes") && (
-                  <FieldDiff
-                    label={t("fields.prizes")}
-                    before={<PrizeList prizes={raffle?.prizes} />}
-                    after={<PrizeList prizes={revision.payload?.prizes} />}
-                  />
-                )}
-                {changed.includes("date") && (
-                  <FieldDiff
-                    label={t("fields.draw_date")}
-                    before={raffle?.drawAt && formatDate(raffle.drawAt, locale, "local")}
-                    after={
-                      revision.payload?.drawAt &&
-                      formatDate(revision.payload.drawAt, locale, "local")
-                    }
-                  />
-                )}
-                {changed.includes("sales_window") && (
-                  <FieldDiff
-                    label={t("fields.sales_close")}
-                    before={
-                      raffle?.salesEndAt && formatDate(raffle.salesEndAt, locale, "local")
-                    }
-                    after={
-                      revision.payload?.salesEndAt &&
-                      formatDate(revision.payload.salesEndAt, locale, "local")
-                    }
-                  />
-                )}
-                {changed.includes("image") && (
-                  <FieldDiff
-                    label={t("fields.image")}
-                    before={<DiffImage src={raffle?.coverImageUrl} alt={t("currently_live")} />}
-                    after={
-                      <DiffImage src={revision.payload?.coverImageUrl} alt={t("proposed")} />
-                    }
-                  />
-                )}
-              </RevisionCard>
-            );
-          })}
       </div>
 
       {/* Rejection takes a reason, the same way every other consequential admin

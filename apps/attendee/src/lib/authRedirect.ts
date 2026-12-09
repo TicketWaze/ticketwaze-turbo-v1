@@ -5,6 +5,16 @@
 export function safeCallbackPath(value: string | null | undefined) {
   if (!value) return undefined;
   if (!value.startsWith("/") || value.startsWith("//")) return undefined;
+  // Backslashes ("/\evil.com" is read as "//evil.com" by browsers), schemes,
+  // control characters/whitespace and encoded slashes/backslashes are dropped.
+  if (
+    value.includes("\\") ||
+    value.includes("://") ||
+    /[\s\u0000-\u001f]/.test(value) ||
+    /%(2f|5c)/i.test(value)
+  ) {
+    return undefined;
+  }
   return value;
 }
 

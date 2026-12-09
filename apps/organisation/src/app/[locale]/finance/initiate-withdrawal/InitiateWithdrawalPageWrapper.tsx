@@ -20,6 +20,7 @@ import CreatePinDialog from "@/components/shared/CreatePinDialog";
 import { useRouter } from "@/i18n/navigation";
 import { financeFigures, formatMoney } from "@/lib/financeFigures";
 import { cn } from "@/lib/utils";
+import type { FinancePay } from "@/lib/pay";
 import moncashIcon from "@/assets/images/moncash-icon.svg";
 import natcashIcon from "@/assets/images/natcash.png";
 import {
@@ -46,9 +47,12 @@ type Method = "bank" | "moncash" | "natcash" | "cash";
 export default function InitiateWithdrawalPageWrapper({
   organisation,
   orders,
+  pay,
 }: {
   organisation: Organisation;
   orders: Order[];
+  /** Ticketwaze Pay's totals, so the breakdown matches the Finance tiles. */
+  pay?: FinancePay | null;
 }) {
   const t = useTranslations("Finance");
   const ti = useTranslations("Finance.initiate");
@@ -56,7 +60,7 @@ export default function InitiateWithdrawalPageWrapper({
   const router = useRouter();
 
   const currency = organisation.currency ?? "HTG";
-  const figures = financeFigures(orders, organisation, currency);
+  const figures = financeFigures(orders, organisation, currency, pay);
 
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -212,6 +216,7 @@ export default function InitiateWithdrawalPageWrapper({
       const messages: Record<string, string> = {
         pin: t("errors.incorrectPin"),
         no_pin: ti("no_pin"),
+        pin_locked: ti("pin_locked"),
         Unauthorized: t("errors.Unauthorized"),
         insufficient: t("errors.insufficient"),
         pending_exists: t("errors.pending_exists"),

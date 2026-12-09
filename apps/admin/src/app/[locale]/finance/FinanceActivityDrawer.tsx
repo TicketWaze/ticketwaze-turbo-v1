@@ -133,8 +133,7 @@ function Details({
         <Row label={t("drawer.fee_override")}>
           {activity.hasFeeOverride ? t("drawer.yes") : t("drawer.no")}
         </Row>
-        {(activity.activityType === "event" ||
-          activity.activityType === "raffle") && (
+        {activity.activityType === "event" && (
           <Row label={t("drawer.balance_released")}>
             {activity.balanceReleasedAt
               ? date(activity.balanceReleasedAt)

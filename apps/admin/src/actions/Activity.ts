@@ -93,89 +93,6 @@ export async function ReviewEventRevisionAction(
   }
 }
 
-/** Rule on an edit held back from a draw that is already selling entries. */
-export async function ReviewRaffleRevisionAction(
-  revisionId: string,
-  decision: "approve" | "reject",
-  accessToken: string,
-  locale: string,
-  rejectionReason?: string,
-) {
-  try {
-    const request = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/admin/raffle-revision/${revisionId}`,
-      {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${accessToken}`,
-          "Accept-Language": locale,
-          origin: process.env.NEXT_PUBLIC_ADMIN_URL!,
-        },
-        body: JSON.stringify({
-          decision,
-          ...(decision === "reject" && rejectionReason
-            ? { rejectionReason }
-            : {}),
-        }),
-      },
-    );
-    const data = await request.json();
-    if (data.status === "success") {
-      revalidatePath("/activities/revisions");
-      return { status: "success" };
-    } else {
-      throw new Error(data.message);
-    }
-  } catch (error: unknown) {
-    return {
-      error:
-        error instanceof Error ? error.message : "An unknown error occurred",
-    };
-  }
-}
-
-export async function UpdateRaffleStatusAction(
-  raffleId: string,
-  adminStatus: string,
-  accessToken: string,
-  locale: string,
-  rejectionReason?: string,
-) {
-  try {
-    const request = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/admin/raffle/${raffleId}/status`,
-      {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${accessToken}`,
-          "Accept-Language": locale,
-          origin: process.env.NEXT_PUBLIC_ADMIN_URL!,
-        },
-        body: JSON.stringify({
-          status: adminStatus,
-          ...(adminStatus === "rejected" && rejectionReason
-            ? { rejectionReason }
-            : {}),
-        }),
-      },
-    );
-    const data = await request.json();
-    if (data.status === "success") {
-      revalidatePath(`/activities/raffle/${raffleId}`);
-      return { status: "success" };
-    } else {
-      throw new Error(data.message);
-    }
-  } catch (error: unknown) {
-    return {
-      error:
-        error instanceof Error ? error.message : "An unknown error occurred",
-    };
-  }
-}
-
 export async function ResendTicketAction(
   ticketId: string,
   accessToken: string,
@@ -213,91 +130,6 @@ export async function ResendTicketAction(
   }
 }
 
-export async function UpdateRestaurantStatusAction(
-  restaurantId: string,
-  adminStatus: string,
-  accessToken: string,
-  locale: string,
-  rejectionReason?: string,
-) {
-  try {
-    const request = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/admin/restaurant/${restaurantId}/status`,
-      {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${accessToken}`,
-          "Accept-Language": locale,
-          origin: process.env.NEXT_PUBLIC_ADMIN_URL!,
-        },
-        body: JSON.stringify({
-          status: adminStatus,
-          ...(adminStatus === "rejected" && rejectionReason
-            ? { rejectionReason }
-            : {}),
-        }),
-      },
-    );
-    const data = await request.json();
-    if (data.status === "success") {
-      revalidatePath(`/activities/restaurant/${restaurantId}`);
-      return { status: "success" };
-    } else {
-      throw new Error(data.message);
-    }
-  } catch (error: unknown) {
-    return {
-      error:
-        error instanceof Error ? error.message : "An unknown error occurred",
-    };
-  }
-}
-
-/**
- * Suspension is a separate axis from adminStatus: it pulls an approved venue off
- * the platform without erasing the fact that it was approved, and the
- * organisation cannot lift it.
- */
-export async function UpdateRestaurantSuspensionAction(
-  restaurantId: string,
-  suspended: boolean,
-  accessToken: string,
-  locale: string,
-  suspensionReason?: string,
-) {
-  try {
-    const request = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/admin/restaurant/${restaurantId}/suspension`,
-      {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${accessToken}`,
-          "Accept-Language": locale,
-          origin: process.env.NEXT_PUBLIC_ADMIN_URL!,
-        },
-        body: JSON.stringify({
-          suspended,
-          ...(suspended && suspensionReason ? { suspensionReason } : {}),
-        }),
-      },
-    );
-    const data = await request.json();
-    if (data.status === "success") {
-      revalidatePath(`/activities/restaurant/${restaurantId}`);
-      return { status: "success" };
-    } else {
-      throw new Error(data.message);
-    }
-  } catch (error: unknown) {
-    return {
-      error:
-        error instanceof Error ? error.message : "An unknown error occurred",
-    };
-  }
-}
-
 /**
  * Refund every buyer of an upcoming activity and cancel it.
  *
@@ -308,7 +140,7 @@ export async function UpdateRestaurantSuspensionAction(
  * with a generic failure.
  */
 export async function RefundActivityAction(
-  activityKind: "event" | "raffle",
+  activityKind: "event",
   activityId: string,
   reason: string,
   accessToken: string,
@@ -330,11 +162,7 @@ export async function RefundActivityAction(
     );
     const data = await request.json();
     if (data.status === "success") {
-      revalidatePath(
-        activityKind === "raffle"
-          ? `/activities/raffle/${activityId}`
-          : `/activities/${activityId}`,
-      );
+      revalidatePath(`/activities/${activityId}`);
       return {
         status: "success" as const,
         ticketsRefunded: data.ticketsRefunded as number,

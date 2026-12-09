@@ -5,16 +5,12 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import InPerson from "@/assets/images/in-person.jpg";
-// Raffle cover, unused while the raffle card is hidden.
-// import Draw from "@/assets/images/draw.jpg";
-import RestaurantCover from "@/assets/images/restaurant.jpg";
 // import GoogleMeet from "@/assets/images/meet.jpg";
 import ComingSoonCover from "@/assets/images/coming.jpg";
 // Placeholder art: this was the old coming-soon cover, freed up when that card
 // moved to coming.jpg. Swap it for a digital-product image when one exists.
 import SaleCover from "@/assets/images/online.jpg";
 // import Private from "@/assets/images/private.jpeg";
-// import Reservations from "@/assets/images/reservations.jpg";
 // import Transportations from "@/assets/images/transportations.jpg";
 // import Tours from "@/assets/images/tours.jpg";
 import SeasonCover from "@/assets/images/match.jpg";
@@ -42,12 +38,9 @@ import { LinkPrimary } from "@/components/shared/Links";
 export default function EventTypeList({
   organisation,
   membershipTier,
-  paidTierName,
 }: {
   organisation: Organisation;
   membershipTier: MembershipTier;
-  /** Plan name ignoring trials — 'free' while an org is only trialling. */
-  paidTierName: string;
 }) {
   const t = useTranslations("Events.create_event");
   const [query, setQuery] = useState("");
@@ -75,14 +68,6 @@ export default function EventTypeList({
       value: "match",
     },
 
-    // Raffles (tirage) are hidden from the list for now; the flow at
-    // /events/create/raffle and existing raffles still work.
-    // {
-    // title: t("list.raffle.title"),
-    // description: t("list.raffle.description"),
-    // image: Draw,
-    // value: "raffle",
-    // },
     {
       title: t("list.comingSoon.title"),
       description: t("list.comingSoon.description"),
@@ -96,23 +81,10 @@ export default function EventTypeList({
       value: "sale",
     },
     // {
-    //   title: t("list.restaurant.title"),
-    //   description: t("list.restaurant.description"),
-    //   image: RestaurantCover,
-    //   value: "restaurant",
-    // },
-
-    // {
     //   title: t("list.private.title"),
     //   description: t("list.private.description"),
     //   image: Private,
     //   value: "private",
-    // },
-    // {
-    //   title: t("list.reservations.title"),
-    //   description: t("list.reservations.description"),
-    //   image: Reservations,
-    //   value: "reservations",
     // },
     // {
     //   title: t("list.transportations.title"),
@@ -136,13 +108,11 @@ export default function EventTypeList({
   const router = useRouter();
 
   /**
-   * Raffles and private events are Pro+ and a trial counts, so they unlock on
-   * the effective tier. Restaurants require a plan that has actually been paid
-   * for, which a trial has not — hence the separate `paidTierName`.
+   * Private events are Pro+ and a trial counts, so they unlock on the
+   * effective tier.
    */
   function isLocked(value: string): boolean {
-    if (value === "restaurant") return paidTierName === "free";
-    if (value === "private" || value === "raffle") {
+    if (value === "private") {
       return membershipTier.membershipName === "free";
     }
     return false;
@@ -280,8 +250,6 @@ export default function EventTypeList({
           //     </li>
           //   );
           if (
-            // category.value === "raffle" ||
-            category.value === "restaurant" ||
             category.value === "reservations" ||
             category.value === "transportations" ||
             category.value === "tours" ||
@@ -372,11 +340,7 @@ export default function EventTypeList({
                         <p
                           className={`font-sans text-[1.4rem] leading-[25px] text-deep-100 text-center w-[320px] lg:w-full`}
                         >
-                          {category.value === "raffle"
-                            ? t("raffle.pro_feature")
-                            : category.value === "restaurant"
-                              ? t("restaurant.pro_feature")
-                              : t("proFeature")}
+                          {t("proFeature")}
                         </p>
                       </div>
                       <DialogFooter>

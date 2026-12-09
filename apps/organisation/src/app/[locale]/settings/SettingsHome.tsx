@@ -11,6 +11,7 @@ import {
   SecuritySafe,
   Setting5,
   User,
+  WalletMoney,
 } from "iconsax-reactjs";
 import { SettingsCard } from "./parts";
 import Signout from "./Signout";
@@ -18,7 +19,7 @@ import SwitchOrganisationMobile from "./SwitchOrganisationMobile";
 
 /**
  * Settings home (Figma 1809:15286, phone 2226:68956): Figma's six cards, then
- * Subscriptions and Integrations (post-design). Phones add Help, Switch
+ * Subscriptions, Integrations and Ticketwaze Pay (post-design). Phones add Help, Switch
  * organisation and Log out under the list.
  */
 export default function SettingsHome({ helpUrl }: { helpUrl: string }) {
@@ -48,6 +49,7 @@ export default function SettingsHome({ helpUrl }: { helpUrl: string }) {
       href: "/settings/integrations",
       Icon: Link21,
     },
+    { label: t("pay.title"), href: "/settings/pay", Icon: WalletMoney },
   ];
   return (
     <div className="flex flex-col gap-10 pb-16 flex-1 min-h-0 overflow-y-auto overflow-x-hidden">

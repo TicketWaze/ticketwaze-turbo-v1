@@ -2,7 +2,7 @@
 "use client";
 import UpcomingCard from "@/components/UpcomingCard";
 import { slugify } from "@/lib/Slugify";
-import { MyRaffle, MySeasonPasses } from "@ticketwaze/typescript-config";
+import { MySeasonPasses } from "@ticketwaze/typescript-config";
 import { Money3, Star } from "iconsax-reactjs";
 import ListPageHeader from "@/components/ListPageHeader";
 import { useTranslations } from "next-intl";
@@ -11,27 +11,17 @@ import { motion, AnimatePresence } from "framer-motion";
 
 export default function UpcomingPageContent({
   events,
-  raffles,
   seasons,
 }: {
   events: any;
-  raffles?: MyRaffle[];
   seasons?: MySeasonPasses[];
 }) {
   const t = useTranslations("Upcoming");
   const [query, setQuery] = useState("");
   const list: any[] = Array.isArray(events) ? events : [];
-  const raffleList: MyRaffle[] = Array.isArray(raffles) ? raffles : [];
   const search = query.toLowerCase();
   const filteredEvents = list.filter((event: any) =>
     event?.eventName?.toLowerCase().includes(search),
-  );
-  // Raffles trail the events rather than being date-sorted into them: an event
-  // day is a naive wall-clock date and a draw date is a UTC instant, so mixing
-  // them in one sort would compare two different things. The API already
-  // returns raffles soonest-draw-first.
-  const filteredRaffles = raffleList.filter((raffle) =>
-    raffle.title?.toLowerCase().includes(search),
   );
   // Season passes lead: a pass covers several upcoming matches, and the API
   // returns them by next kick-off.
@@ -39,9 +29,8 @@ export default function UpcomingPageContent({
   const filteredSeasons = seasonList.filter((season) =>
     season.name?.toLowerCase().includes(search),
   );
-  const totalCount = list.length + raffleList.length + seasonList.length;
-  const filteredCount =
-    filteredEvents.length + filteredRaffles.length + filteredSeasons.length;
+  const totalCount = list.length + seasonList.length;
+  const filteredCount = filteredEvents.length + filteredSeasons.length;
 
   return (
     <>
@@ -94,38 +83,6 @@ export default function UpcomingPageContent({
                     name={event.eventName}
                     eventDays={event.eventDays ?? []}
                     tickets={event.tickets?.length ?? 0}
-                  />
-                </motion.li>
-              );
-            })}
-            {filteredRaffles.map((raffle, index) => {
-              const slug = slugify(raffle.title, raffle.raffleId);
-              return (
-                <motion.li
-                  key={raffle.raffleId}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.35,
-                    ease: "easeOut",
-                    delay: Math.min(
-                      (filteredEvents.length + index) * 0.06,
-                      0.3,
-                    ),
-                  }}
-                >
-                  <UpcomingCard
-                    href={`upcoming/raffle/${slug}`}
-                    image={raffle.coverImageUrl ?? ""}
-                    name={raffle.title}
-                    eventDays={[]}
-                    countdownTo={raffle.drawAt}
-                    draw={{
-                      drawnAt: raffle.drawnAt,
-                      drawMode: raffle.drawMode,
-                    }}
-                    tickets={raffle.entries?.length ?? 0}
-                    unitLabel={t("entries")}
                   />
                 </motion.li>
               );

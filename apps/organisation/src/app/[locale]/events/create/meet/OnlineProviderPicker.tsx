@@ -97,7 +97,7 @@ export default function OnlineProviderPicker({
   const organisationId = session?.activeOrganisation?.organisationId;
 
   /**
-   * Pro+, with a trial counting — the same rule raffles and private events
+   * Pro+, with a trial counting — the same rule private events
    * use. A trial exists to show the paid features off.
    */
   const isProLocked = membershipTier.membershipName === "free";

@@ -214,8 +214,7 @@ export default function TicketPageContent({
                       <span className="truncate" title={row.activity.name}>
                         {row.activity.name}
                       </span>
-                      {row.activity.type !== "event" &&
-                        ["raffle", "sale", "restaurant"].includes(row.activity.type) && (
+                      {row.activity.type === "sale" && (
                           <span className="shrink-0 bg-primary-50 text-primary-500 text-[1rem] font-bold uppercase rounded-[30px] px-2 py-[0.2rem]">
                             {t(`list.type_badge.${row.activity.type}`)}
                           </span>

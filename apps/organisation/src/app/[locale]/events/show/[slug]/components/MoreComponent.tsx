@@ -12,6 +12,7 @@ import {
   Gift,
   HamburgerMenu,
   MoreCircle,
+  Printer,
   Profile2User,
   TicketDiscount,
   Trash,
@@ -54,9 +55,13 @@ export default function MoreComponent({
   onDeletionScheduled,
   onShowDetails,
   onExport,
+  hasExportData,
   onAddDiscount,
   onMultiMatch,
+  onOrderPrint,
 }: {
+  /** Opens the "order printed tickets" dialog; absent when the member may not order. */
+  onOrderPrint?: () => void;
   /** A match: opens its multi-match ticket. */
   onMultiMatch?: () => void;
   event: Event;
@@ -68,6 +73,8 @@ export default function MoreComponent({
   onDeletionScheduled: (scheduledAt: string, reason: string) => void;
   onShowDetails: () => void;
   onExport: () => void;
+  /** Export is offered only once the activity has ended. */
+  hasExportData: boolean;
   /** Opens the Add Discount Code panel on the event page. */
   onAddDiscount: () => void;
 }) {
@@ -163,7 +170,7 @@ export default function MoreComponent({
       <span>{t("event_details")}</span>
       <HamburgerMenu size="20" variant="Bulk" color={"#2E3237"} />
     </button>,
-    !isDeleted && (
+    !isDeleted && hasExportData && (
       <button
         key="export"
         type="button"
@@ -177,18 +184,26 @@ export default function MoreComponent({
         <DocumentDownload size="20" variant="Bulk" color={"#2E3237"} />
       </button>
     ),
-    // The codes already made (post-design list), once there are any to see.
-    membershipTier.membershipName !== "free" &&
-      !isDeleted &&
-      (canDiscount || (event.discountCodes?.length ?? 0) > 0) && (
-        <Link
-          key="discount-codes"
-          href={`${slug}/discount-codes`}
+    // Printed tickets: not for an online activity (no door), nor one that is over
+    // or being deleted. The dialog asks the API again and explains a refusal.
+    onOrderPrint &&
+      event.eventCategory !== "meet" &&
+      daysLeft !== null &&
+      daysLeft > 0 &&
+      !isPendingDeletion &&
+      !isDeleted && (
+        <button
+          key="order-print"
+          type="button"
           className={itemClass}
+          onClick={() => {
+            setMenuOpen(false);
+            onOrderPrint();
+          }}
         >
-          <span>{t("discount.manage")}</span>
-          <TicketDiscount size="20" variant="Bulk" color={"#2E3237"} />
-        </Link>
+          <span>{t("order_print")}</span>
+          <Printer size="20" variant="Bulk" color={"#2E3237"} />
+        </button>
       ),
     event.isPrivate && (
       <Link

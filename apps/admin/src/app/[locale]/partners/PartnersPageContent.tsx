@@ -24,7 +24,13 @@ type Partner = {
   active: boolean;
   paid: number;
   unnotified: number;
+  /** The organisation this account pays into; null for a legacy partner. */
+  organisation: { id: string; name: string } | null;
   collected: Money;
+  /** What the partner is owed: the price, or for an organisation what it was credited after fees. */
+  owed: Money;
+  /** Of that, what an organisation still holds in its pending balance. */
+  held: Money;
   byProvider: { moncashHtg: number; stripeUsd: number };
 };
 
@@ -33,15 +39,21 @@ type PartnerPayment = {
   partner: { slug: string; name: string };
   reference: string;
   purpose: string;
-  provider: "moncash" | "stripe";
+  provider: "moncash" | "natcash" | "stripe";
   status: (typeof STATUSES)[number];
   amount: number;
   fee: number;
+  feeMode: "payer" | "merchant";
+  feeRate: number;
+  /** What the organisation was credited (an organisation's account only). */
+  net: Money | null;
+  balance: "pending" | "available" | null;
   currency: "HTG" | "USD";
   transactionId: string | null;
   payerName: string | null;
   payerEmail: string | null;
   paidAt: string | null;
+  hasWebhook: boolean;
   notifiedAt: string | null;
   createdAt: string;
 };
@@ -149,6 +161,17 @@ export default function PartnersPageContent({
             >
               {number(partner.collected.htg)} <Unit>HTG</Unit>
             </Metric>
+            {partner.organisation && (
+              <div className="mt-3 flex flex-col gap-1 text-[1.3rem] leading-6 text-neutral-600">
+                <span>{t("owner", { name: partner.organisation.name })}</span>
+                <span>
+                  {t("after_fees", {
+                    owed: formatMoney(partner.owed.htg, "HTG", locale),
+                    held: formatMoney(partner.held.htg, "HTG", locale),
+                  })}
+                </span>
+              </div>
+            )}
             {partner.unnotified > 0 && (
               <p className="mt-3 text-[1.3rem] leading-6 text-[#C98A00]">
                 {t("unnotified", { count: partner.unnotified })}
@@ -244,10 +267,23 @@ export default function PartnersPageContent({
                   <td className={cn(cell, "whitespace-nowrap")}>
                     <span className="flex flex-col">
                       {formatMoney(row.amount, row.currency, locale)}
-                      {row.fee > 0 && (
+                      {row.feeMode === "merchant" && row.net ? (
                         <span className="text-[1.2rem] leading-6 text-neutral-500">
-                          {t("list.fee", { fee: formatMoney(row.fee, row.currency, locale) })}
+                          {t("list.fee_taken", {
+                            fee: formatMoney(row.fee, row.currency, locale),
+                            net: formatMoney(
+                              row.currency === "USD" ? row.net.usd : row.net.htg,
+                              row.currency,
+                              locale,
+                            ),
+                          })}
                         </span>
+                      ) : (
+                        row.fee > 0 && (
+                          <span className="text-[1.2rem] leading-6 text-neutral-500">
+                            {t("list.fee", { fee: formatMoney(row.fee, row.currency, locale) })}
+                          </span>
+                        )
                       )}
                     </span>
                   </td>
@@ -259,7 +295,12 @@ export default function PartnersPageContent({
                       <span className={cn(badge, BADGE[row.status] ?? BADGE.PENDING)}>
                         {t(`status.${row.status}`)}
                       </span>
-                      {row.status === "SUCCESSFUL" && !row.notifiedAt && (
+                      {row.status === "SUCCESSFUL" && row.balance && (
+                        <span className="text-[1.1rem] leading-5 text-neutral-500">
+                          {t(`list.balance.${row.balance}`)}
+                        </span>
+                      )}
+                      {row.status === "SUCCESSFUL" && row.hasWebhook && !row.notifiedAt && (
                         <span className="text-[1.1rem] leading-5 text-[#C98A00]">
                           {t("not_notified")}
                         </span>

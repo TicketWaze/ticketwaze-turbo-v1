@@ -26,6 +26,8 @@ const emptySummary: FinanceSummary = {
   breakdown: {
     activityFees: EMPTY_MONEY,
     subscriptions: EMPTY_MONEY,
+    printedTickets: EMPTY_MONEY,
+    printCost: EMPTY_MONEY,
     processing: EMPTY_MONEY,
     tokens: EMPTY_MONEY,
     giveaways: EMPTY_MONEY,

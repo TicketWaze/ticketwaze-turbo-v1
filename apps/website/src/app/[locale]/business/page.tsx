@@ -5,6 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 import Hero from "./components/Hero";
 import Footer from "@/components/Footer";
 import Details1 from "./components/Details1";
+import Pay from "./components/Pay";
 import Pricing from "./components/Pricing";
 import Enterprise from "./components/Enterprise";
 import { JsonLd, buildBreadcrumbs } from "@/lib/structuredData";
@@ -93,6 +94,7 @@ export default async function BusinessPage({
       <JsonLd data={breadcrumbs} />
       <Hero />
       <Details1 />
+      <Pay />
       <Pricing />
       <Enterprise />
       <Footer />

@@ -9,11 +9,13 @@ import { Reveal } from "@/components/shared/motion";
 import { Metric, Unit } from "@/app/[locale]/analytics/parts";
 import { financeFigures, formatMoney } from "@/lib/financeFigures";
 import { cn } from "@/lib/utils";
+import type { FinancePay } from "@/lib/pay";
 import InitiateWithdrawalButton from "./InitiateWithdrawalButton";
 import {
   TransactionsTable,
   WithdrawalsTable,
 } from "./components/FinanceTables";
+import FinancePayTable from "./components/FinancePayTable";
 
 /**
  * Finance (Figma 1733:35824 empty, 1749:34639 data, 1760:45206 after a
@@ -30,6 +32,8 @@ export default function FinancePageContent({
     organisation: Organisation;
     withdrawalRequests: WithdrawalRequest[];
     hasPendingPayout?: boolean;
+    /** Ticketwaze Pay: what the hooks collected. Counted in revenue and profit. */
+    pay?: FinancePay;
   };
   canWithdraw: boolean;
 }) {
@@ -42,7 +46,12 @@ export default function FinancePageContent({
   const orders = transactions.allOrders.filter((order) =>
     Boolean(order.activity),
   );
-  const figures = financeFigures(orders, organisation, currency);
+  const figures = financeFigures(
+    orders,
+    organisation,
+    currency,
+    transactions.pay,
+  );
   const money = (value: number) => (
     <>
       {formatMoney(value, locale)} <Unit>{currency}</Unit>
@@ -115,6 +124,11 @@ export default function FinancePageContent({
       <Reveal delay={0.22}>
         <TransactionsTable orders={orders} limit={5} />
       </Reveal>
+      {transactions.pay && transactions.pay.hooks > 0 && (
+        <Reveal delay={0.25}>
+          <FinancePayTable pay={transactions.pay} />
+        </Reveal>
+      )}
       <Reveal delay={0.28}>
         <WithdrawalsTable
           requests={transactions.withdrawalRequests}

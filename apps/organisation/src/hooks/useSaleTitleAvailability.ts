@@ -11,8 +11,7 @@ type CheckResult = {
 };
 
 /**
- * Live product-title availability check, the sale twin of
- * useRaffleTitleAvailability. Fires on every keystroke and aborts the previous
+ * Live product-title availability check, Fires on every keystroke and aborts the previous
  * in-flight request, so only the response for the latest value ever lands.
  *
  * Advisory only. Two sellers can pass this at the same moment and both submit;
@@ -20,7 +19,7 @@ type CheckResult = {
  * and the API turns that into a readable message. This exists so the seller
  * finds out while typing rather than after filling in the whole form.
  *
- * Separate from the event and raffle hooks rather than generalised: they hit
+ * Separate from the event hooks rather than generalised: they hit
  * different endpoints with different query parameters, and folding them
  * together would mean a caller passing a "kind" flag that decides more than it
  * explains.

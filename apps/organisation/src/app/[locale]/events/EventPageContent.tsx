@@ -6,14 +6,10 @@ import { Money3, SearchNormal1, Setting4 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import {
   Event,
-  Raffle,
-  Restaurant,
   Sale,
   Season,
 } from "@ticketwaze/typescript-config";
 import EventCard from "@/components/shared/EventCard";
-import RaffleCard from "@/components/shared/RaffleCard";
-import RestaurantCard from "@/components/shared/RestaurantCard";
 import SaleCard from "@/components/shared/SaleCard";
 import SeasonCard from "@/components/shared/SeasonCard";
 import FilterPill, { FilterOption } from "@/components/shared/FilterPill";
@@ -34,8 +30,6 @@ type Category = "upcoming" | "ongoing" | "past";
 type ActivityFilter =
   | "all"
   | "events"
-  | "raffles"
-  | "restaurants"
   | "sales"
   | "sport";
 /** Where an activity sits in its own lifecycle, whatever kind it is. */
@@ -47,23 +41,14 @@ export type ActivityStats = Record<string, { views: number; sold: number }>;
 /**
  * WHERE A NON-EVENT ACTIVITY SITS IN TIME.
  *
- * Events have real dates and `categorizeEvent` reads them. The other three do
+ * Events have real dates and `categorizeEvent` reads them. The others do
  * not, so this is where the mapping is decided rather than invented at each
  * call site:
  *
- * - A RAFFLE is upcoming until it is drawn. `drawnAt` is the authority because
- *   a manual draw can sit past its own date waiting on the organiser, and
- *   filing that under history would hide a raffle that still needs action.
  * - A DIGITAL PRODUCT has no schedule, so its review lifecycle stands in for
  *   one: not on sale yet (draft, scanning, in review) reads as upcoming, `live`
  *   as ongoing, and withdrawn or refused as history.
- * - A RESTAURANT is always operating. There is no future or past version of a
- *   venue listing, so it is ongoing for as long as it exists.
  */
-function categorizeRaffle(raffle: Raffle): Category {
-  if (raffle.drawnAt) return "past";
-  return DateTime.fromISO(raffle.drawAt) < DateTime.now() ? "past" : "upcoming";
-}
 
 /**
  * A SEASON runs from its first kick-off to its last final whistle. One with no
@@ -89,14 +74,12 @@ function categorizeSale(sale: Sale): Category {
  * Finished activities are not faded out, so the ORDER is what separates
  * something that is still earning from something that is over.
  *
- * Rank 0 is for listings with no end date at all. A venue and a product on sale
- * are available every day, so ranking them purely by when they were created
- * would bury a shop that is open right now under a dated event that happens to
- * be newer. Everything else follows its lifecycle — running, then coming, then
+ * Rank 0 is for listings with no end date at all. A product on sale is
+ * available every day, so ranking it purely by when it was created would bury
+ * a shop that is open right now under a dated event that happens to be newer. Everything else follows its lifecycle — running, then coming, then
  * done — and inside every rank the newest comes first.
  */
 function sortRank(item: { kind: string; category: Category }): number {
-  if (item.kind === "restaurant") return 0;
   if (item.kind === "sale" && item.category === "ongoing") return 0;
   if (item.category === "ongoing") return 1;
   if (item.category === "upcoming") return 2;
@@ -166,24 +149,6 @@ type Item =
       event: Event;
     }
   | {
-      kind: "raffle";
-      id: string;
-      name: string;
-      createdAt: string;
-      category: Category;
-      city: null;
-      raffle: Raffle;
-    }
-  | {
-      kind: "restaurant";
-      id: string;
-      name: string;
-      createdAt: string;
-      category: Category;
-      city: string | null;
-      restaurant: Restaurant;
-    }
-  | {
       kind: "sale";
       id: string;
       name: string;
@@ -204,7 +169,7 @@ type Item =
 
 /**
  * Whether an activity falls in a date window. Events by any of their days,
- * teasers by their announced date, raffles by their draw. Products and venues
+ * teasers by their announced date. Products
  * have no dates, so a date filter leaves them out.
  */
 function inDateWindow(item: Item, filter: DateFilter): boolean {
@@ -220,10 +185,6 @@ function inDateWindow(item: Item, filter: DateFilter): boolean {
     }
     return eventDaySpans(item.event).some(([s, e]) => overlaps(s, e));
   }
-  if (item.kind === "raffle") {
-    const d = DateTime.fromISO(item.raffle.drawAt);
-    return d.isValid && overlaps(d, d);
-  }
   if (item.kind === "season" && item.season.startsAt) {
     const s = DateTime.fromISO(item.season.startsAt);
     const e = item.season.endsAt ? DateTime.fromISO(item.season.endsAt) : s;
@@ -234,16 +195,12 @@ function inDateWindow(item: Item, filter: DateFilter): boolean {
 
 export default function EventPageContent({
   events,
-  raffles = [],
-  restaurants = [],
   sales = [],
   seasons = [],
   stats = {},
   canCreate = false,
 }: {
   events: Event[];
-  raffles?: Raffle[];
-  restaurants?: Restaurant[];
   sales?: Sale[];
   seasons?: Season[];
   /** Views and tickets sold per activity id, for the Popularity sort. */
@@ -254,8 +211,8 @@ export default function EventPageContent({
   /**
    * INDEPENDENT FILTERS. `status` is where an activity sits in time, `kind` is
    * what sort of thing it is, `location` and `date` narrow further, and `sort`
-   * only reorders. An organiser routinely combines them ("my raffles that have
-   * not been drawn"), so none of them excludes another.
+   * only reorders. An organiser routinely combines them ("my products that are
+   * not live yet"), so none of them excludes another.
    */
   const [status, setStatus] = useState<StatusFilter>("all");
   const [kind, setKind] = useState<ActivityFilter>("all");
@@ -277,25 +234,6 @@ export default function EventPageContent({
         city: event.eventCategory === "meet" ? null : (event.city ?? null),
         event,
       })),
-      ...raffles.map((raffle) => ({
-        kind: "raffle" as const,
-        id: raffle.raffleId,
-        name: raffle.title,
-        createdAt: raffle.createdAt,
-        category: categorizeRaffle(raffle),
-        city: null,
-        raffle,
-      })),
-      ...restaurants.map((restaurant) => ({
-        kind: "restaurant" as const,
-        id: restaurant.restaurantId,
-        name: restaurant.name,
-        createdAt: restaurant.createdAt,
-        // A venue listing has no future or past version of itself.
-        category: "ongoing" as Category,
-        city: restaurant.city ?? null,
-        restaurant,
-      })),
       ...sales.map((sale) => ({
         kind: "sale" as const,
         id: sale.saleId,
@@ -315,7 +253,7 @@ export default function EventPageContent({
         season,
       })),
     ],
-    [events, raffles, restaurants, sales, seasons],
+    [events, sales, seasons],
   );
 
   /** Cities the organisation actually runs things in, A→Z. */
@@ -340,8 +278,6 @@ export default function EventPageContent({
         const isMatch = item.kind === "event" && Boolean(item.event.match);
         if (kind === "events" && (item.kind !== "event" || isMatch)) return false;
         if (kind === "sport" && !isMatch) return false;
-        if (kind === "raffles" && item.kind !== "raffle") return false;
-        if (kind === "restaurants" && item.kind !== "restaurant") return false;
         if (kind === "sales" && item.kind !== "sale") return false;
         if (status !== "all" && item.category !== status) return false;
         if (location !== "all" && item.city?.trim().toLowerCase() !== location)
@@ -368,8 +304,6 @@ export default function EventPageContent({
   const kindOptions: FilterOption[] = [
     { value: "all", label: t("filter.all_categories") },
     { value: "events", label: t("filter.events") },
-    { value: "raffles", label: t("filter.raffles") },
-    { value: "restaurants", label: t("filter.restaurants") },
     { value: "sales", label: t("filter.sales") },
     { value: "sport", label: t("filter.sport") },
   ];
@@ -573,11 +507,7 @@ export default function EventPageContent({
                   {...cardMotion(index)}
                   className="h-full flex"
                 >
-                  {item.kind === "raffle" ? (
-                    <RaffleCard raffle={item.raffle} />
-                  ) : item.kind === "restaurant" ? (
-                    <RestaurantCard restaurant={item.restaurant} />
-                  ) : item.kind === "sale" ? (
+                  {item.kind === "sale" ? (
                     <SaleCard sale={item.sale} />
                   ) : item.kind === "season" ? (
                     <SeasonCard

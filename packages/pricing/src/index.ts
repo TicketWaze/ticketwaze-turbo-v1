@@ -13,7 +13,7 @@
 export const SERVICE_FEE_RATE = 0.03; // 3% Ticketwaze service fee
 export const STRIPE_TX_FEE_RATE = 0.03; // 3% Stripe transaction fee
 export const MONCASH_TX_FEE_RATE = 0.025; // 2.5% MonCash transaction fee
-export const NATCASH_TX_FEE_RATE = 0.025; // 2.5% NatCash transaction fee
+export const NATCASH_TX_FEE_RATE = 0.04; // 4% NatCash transaction fee (PlopPlop gateway)
 export const PER_TICKET_FEE_USD = 1.49; // flat fee per ticket in USD
 
 /**
@@ -127,6 +127,17 @@ export function calculateNatcashTotalHTG(
   const perFee = getPerTicketFee("HTG", htgPrice, htgExchangeRate);
   const subtotal = htgPrice * (1 + SERVICE_FEE_RATE) + perFee;
   return round2(subtotal * (1 + NATCASH_TX_FEE_RATE));
+}
+
+/**
+ * What NatCash really collects for an HTG amount: rounded UP to the next quarter
+ * gourde. The PlopPlop gateway only accepts whole gourdes and .25/.50/.75, so
+ * the API charges the quarter above the order total (never less). Mirrors the
+ * API's `natcashChargeAmount`, so the total quoted here is the one charged.
+ */
+export function natcashChargeAmount(amount: number): number {
+  const cents = Math.round(amount * 100);
+  return Math.ceil(cents / 25) / 4;
 }
 
 /**
@@ -341,7 +352,7 @@ export function getUnitPriceBreakdown(
  * `absorb` reverses it. The price the organiser typed IS the price the buyer
  * pays — no fee lines, no surcharge — and the same fees are taken OUT of it
  * before the organisation is credited. The activity carries the choice
- * (`absorbFees` on events/raffles/restaurants/sales).
+ * (`absorbFees` on events/sales).
  *
  * Mirrors `FeeMode` in the API's `utils/pricing.ts`, which is what actually
  * charges the buyer.
@@ -541,10 +552,7 @@ export function getOrganiserNetRange(
  */
 export function getAbsorbedSaleNet(currency: string, price: number): number {
   const listed = Number.isFinite(price) && price > 0 ? price : 0;
-  const surcharge = Math.max(
-    getSaleFeeFloor(currency),
-    SALE_FEE_RATE * listed,
-  );
+  const surcharge = Math.max(getSaleFeeFloor(currency), SALE_FEE_RATE * listed);
   return round2(listed - surcharge);
 }
 
@@ -664,8 +672,8 @@ export interface DiscountQuote {
 /**
  * What a cart comes to once a discount and some tokens are applied.
  *
- * `feesFor` is the caller's own fee function — events, raffles, sales and
- * reservations each have their own schedule, and passing it in is what keeps
+ * `feesFor` is the caller's own fee function — events and sales
+ * each have their own schedule, and passing it in is what keeps
  * this from having to know which is which. It is only ever called with the
  * FACE subtotal; its fees are then added to the discounted one.
  */
@@ -682,7 +690,10 @@ export function quoteWithReductions(options: {
   const rate = options.htgExchangeRate ?? FALLBACK_HTG_EXCHANGE_RATE;
 
   // A discount can zero a cart but never invert it.
-  const discount = Math.min(subtotal, Math.max(0, Number(options.discount) || 0));
+  const discount = Math.min(
+    subtotal,
+    Math.max(0, Number(options.discount) || 0),
+  );
   const discountedSubtotal = round2(subtotal - discount);
 
   // Fees are taken on the FACE subtotal and never re-quoted on the discounted
@@ -720,8 +731,7 @@ export function quoteWithReductions(options: {
  *
  * Mirrors `app/controllers/utils/fee_override.ts` in the API, which is what
  * charges. An override replaces whichever schedule the activity kind normally
- * uses (event bands, raffle flats, the sale surcharge, the reservation
- * percentage) with one formula per payment route:
+ * uses (event bands, the sale surcharge) with one formula per payment route:
  *
  *   fees      = serviceRate × price + flatFee
  *   processor = processorRate × (price + fees)
@@ -730,57 +740,64 @@ export function quoteWithReductions(options: {
  * `cancelled` zeroes all of it. Never applied when the organiser absorbs the
  * fees — there is no buyer-side fee to override.
  */
-export type { FeeOverride, RouteFeeComponents } from "@ticketwaze/typescript-config";
+export type {
+  FeeOverride,
+  RouteFeeComponents,
+} from "@ticketwaze/typescript-config";
 import type {
   FeeOverride,
   RouteFeeComponents,
 } from "@ticketwaze/typescript-config";
 
 /** Every route an override is stored against. */
-export const FEE_ROUTES: PaymentRoute[] = ["moncash", "natcash", "card", "wallet"];
+export const FEE_ROUTES: PaymentRoute[] = [
+  "moncash",
+  "natcash",
+  "card",
+  "wallet",
+];
 
 /**
- * WHAT AN ADMIN ACTUALLY SETS — three schedules, not four routes.
+ * WHAT AN ADMIN ACTUALLY SETS — one schedule per provider.
  *
- * MonCash and NatCash are one mobile-money schedule: the same 2.5% cut, the
- * same flow, priced identically by every kind's ordinary schedule, so they are
- * set together rather than typed twice. The wallet moves a balance that is
- * already inside Ticketwaze, so no processor takes a cut of it — it carries a
- * service fee and a flat fee, never a processor rate.
+ * MonCash (2.5% ordinary processor rate), NatCash (4%), card and wallet are each
+ * priced from their own components. The wallet moves a balance that is already
+ * inside Ticketwaze, so no processor takes a cut of it — it carries a service
+ * fee and a flat fee, never a processor rate.
  *
- * Storage stays four routes, since every pricing path looks a route up by
- * name; `normalizeFeeRoutes` expands the three groups back out.
+ * MonCash and NatCash used to be one "mobile" group. An override saved back then
+ * holds NatCash components equal to MonCash's, so it keeps pricing as it did.
  *
  * Mirrors `FEE_GROUPS` in the API's `utils/fee_override.ts`.
  */
-export const FEE_GROUPS = ["mobile", "card", "wallet"] as const;
+export const FEE_GROUPS = ["moncash", "natcash", "card", "wallet"] as const;
 
 export type FeeGroup = (typeof FEE_GROUPS)[number];
 
 /** The schedule a route is priced by. */
 export function getRouteFeeGroup(route: PaymentRoute): FeeGroup {
-  if (route === "card") return "card";
-  if (route === "wallet") return "wallet";
-  return "mobile";
+  return route;
 }
 
 /** The route whose stored components ARE the group's. */
 export const FEE_GROUP_ROUTE: Record<FeeGroup, PaymentRoute> = {
-  mobile: "moncash",
+  moncash: "moncash",
+  natcash: "natcash",
   card: "card",
   wallet: "wallet",
 };
 
 /** Which routes a group sets. */
 export const FEE_GROUP_ROUTES: Record<FeeGroup, PaymentRoute[]> = {
-  mobile: ["moncash", "natcash"],
+  moncash: ["moncash"],
+  natcash: ["natcash"],
   card: ["card"],
   wallet: ["wallet"],
 };
 
 /**
- * The four stored routes as the groups require them: NatCash carries MonCash's
- * components, and the wallet carries no processor rate. Mirrors
+ * The four stored routes as the schedules require them: the wallet carries no
+ * processor rate, every other route keeps what was typed. Mirrors
  * `normalizeFeeRoutes` in the API, which normalizes on both read and write.
  */
 export function normalizeFeeRoutes(
@@ -788,7 +805,7 @@ export function normalizeFeeRoutes(
 ): Record<PaymentRoute, RouteFeeComponents> {
   return {
     moncash: { ...routes.moncash },
-    natcash: { ...routes.moncash },
+    natcash: { ...routes.natcash },
     card: { ...routes.card },
     wallet: { ...routes.wallet, processorRate: 0 },
   };
@@ -801,7 +818,10 @@ export function getActiveFeeOverride(activity: {
 }): FeeOverride | null {
   if (activity.absorbFees === true) return null;
   const override = activity.feeOverride;
-  if (!override || (override.mode !== "cancelled" && override.mode !== "custom")) {
+  if (
+    !override ||
+    (override.mode !== "cancelled" && override.mode !== "custom")
+  ) {
     return null;
   }
   return override;
@@ -852,7 +872,7 @@ export function getOverrideUnitFees(
 
 /**
  * The fee on one unit in BOTH currencies, for surfaces that display a route in
- * a currency other than the activity's (a card payment on an HTG raffle is
+ * a currency other than the activity's (a card payment on an HTG event is
  * shown in USD). Computed in the activity's own currency — the one the flat
  * fee was typed in — and converted at the day's rate. Mirrors
  * `overrideUnitMargin` in the API.
@@ -869,9 +889,12 @@ export function getOverrideUnitMargin(
 ): { htg: number; usd: number } {
   const isUsd = input.currency === "USD";
   const face = Math.max(0, Number(isUsd ? input.faceUsd : input.faceHtg) || 0);
-  const margin = getOverrideUnitFees(override, input.route, face).total - round2(face);
+  const margin =
+    getOverrideUnitFees(override, input.route, face).total - round2(face);
   const rate =
-    input.htgExchangeRate > 0 ? input.htgExchangeRate : FALLBACK_HTG_EXCHANGE_RATE;
+    input.htgExchangeRate > 0
+      ? input.htgExchangeRate
+      : FALLBACK_HTG_EXCHANGE_RATE;
   return isUsd
     ? { htg: margin * rate, usd: margin }
     : { htg: margin, usd: margin / rate };

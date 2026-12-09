@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeRichHtml } from "@ticketwaze/ui/sanitize";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Calendar2, Clock, Location, Call } from "iconsax-reactjs";
@@ -12,8 +13,8 @@ const ICONS = { calendar: Calendar2, clock: Clock, location: Location, phone: Ca
 export type DetailItem = { icon: keyof typeof ICONS; text: string; wide?: boolean };
 
 /**
- * The Figma activity page (4325:86299) for the raffle, sale and restaurant
- * pages, so all four kinds read alike: Back, the title with its badges and
+ * The Figma activity page (4325:86299) for the sale
+ * and season pages, so every kind reads alike: Back, the title with its badges and
  * the header actions, any notices, then two columns — picture, About and More
  * details (organisation + dates/places) on the left, tabs on the right.
  */
@@ -78,7 +79,7 @@ export default function ActivityDetailShell({
             </span>
             <div
               className="rich-text text-[1.5rem] leading-[3rem] text-neutral-700"
-              dangerouslySetInnerHTML={{ __html: aboutHtml }}
+              dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(aboutHtml) }}
             />
           </div>
           {divider}

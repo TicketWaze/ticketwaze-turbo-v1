@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
+import { sanitizeRichHtml } from "@ticketwaze/ui/sanitize";
 import { slugify } from "@/lib/Slugify";
 import { Event } from "@ticketwaze/typescript-config";
 import {
@@ -69,7 +70,7 @@ export default function ComingSoonDrawerContent({ event }: { event: Event }) {
               </span>
               <div
                 className="rich-text text-[1.5rem] leading-8 text-neutral-700"
-                dangerouslySetInnerHTML={{ __html: event.eventDescription }}
+                dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(event.eventDescription) }}
               />
             </div>
             <div className={"w-full flex flex-col gap-[1.5rem] justify-start"}>

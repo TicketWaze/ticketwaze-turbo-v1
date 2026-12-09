@@ -225,6 +225,31 @@ export async function readSharedSession(
   return null;
 }
 
+/**
+ * Best-effort: tell the API to revoke the access token when someone signs out
+ * (Auth.js `events.signOut`, server side). Never throws and never waits long:
+ * a failure here must not block signing out.
+ */
+export async function revokeApiSession(
+  path: string,
+  method: "GET" | "POST",
+  token: Token | null | undefined,
+): Promise<void> {
+  const accessToken = token?.accessToken;
+  const base = process.env.NEXT_PUBLIC_API_URL;
+  if (typeof accessToken !== "string" || !accessToken || !base) return;
+  try {
+    await fetch(`${base}${path}`, {
+      method,
+      headers: { Authorization: `Bearer ${accessToken}` },
+      signal: AbortSignal.timeout(3000),
+    });
+  } catch {}
+}
+
+// The visitor's address, forwarded on server-to-server sign-in calls.
+export { clientIpHeaders } from "./client-ip";
+
 // Email 2FA (server side). The browser-safe half is "@ticketwaze/auth/mfa".
 export {
   MfaRequiredError,

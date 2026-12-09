@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeRichHtml } from "@ticketwaze/ui/sanitize";
 import { useState } from "react";
 import BackButton from "@/components/shared/BackButton";
 import { ButtonNeutral } from "@/components/shared/buttons";
@@ -432,7 +433,7 @@ export default function ActivityPageComponent({ event }: { event: Event }) {
             </span>
             <div
               className="rich-text text-[1.5rem] leading-[3rem] text-neutral-700"
-              dangerouslySetInnerHTML={{ __html: event.eventDescription }}
+              dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(event.eventDescription) }}
             />
           </div>
           <div className="h-[2px] w-full shrink-0 bg-neutral-100" />
@@ -447,8 +448,8 @@ export default function ActivityPageComponent({ event }: { event: Event }) {
                   href={`/organisations/${event.organisationId}`}
                   className="flex items-center gap-4"
                 >
-                  {/* The initial is the FALLBACK, not the default — the raffle,
-                      venue and product pages have shown the real logo all
+                  {/* The initial is the FALLBACK, not the default — the
+                      product page has shown the real logo all
                       along, and this was the one activity page that did not. */}
                   {event.organisation.profileImageUrl ? (
                     <Image

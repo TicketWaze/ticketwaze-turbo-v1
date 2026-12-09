@@ -8,6 +8,7 @@ import {
   Logout,
   Money,
   MoneyRecive,
+  Printer,
   Setting2,
   Ticket,
   UserSquare,
@@ -55,6 +56,7 @@ export default function MobileNavigation({ className }: { className?: string }) 
     { label: t("links.payments"), path: "/payments", Icon: Money, badge: 0 },
     { label: t("links.partners"), path: "/partners", Icon: Briefcase, badge: 0 },
     { label: t("links.payouts"), path: "/payouts", Icon: MoneyRecive, badge: 0 },
+    { label: t("links.print_orders"), path: "/print-orders", Icon: Printer, badge: 0 },
     { label: t("settings"), path: "/settings", Icon: Setting2, badge: settingsBadge },
   ];
 

@@ -7,7 +7,7 @@ import { useRouter } from "@/i18n/navigation";
 import { ResultSkeleton } from "@/components/skeletons/CheckoutSkeleton";
 import successBadge from "@/assets/images/auth/success-badge.png";
 
-export type PurchaseKind = "ticket" | "raffle" | "sale" | "reservation";
+export type PurchaseKind = "ticket" | "sale";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 

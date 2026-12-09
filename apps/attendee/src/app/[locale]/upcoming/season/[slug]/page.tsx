@@ -34,7 +34,7 @@ function kickOff(match: SeasonMatch) {
 /**
  * The holder's own page for a season they have a pass to: the pass QR, and
  * the matches it gets them into. The buyer's counterpart of the public season
- * page, as /upcoming/raffle is to the public raffle page.
+ * page.
  */
 export default async function MySeasonPassPage({
   params,
@@ -165,10 +165,7 @@ export default async function MySeasonPassPage({
         <div className="flex flex-col gap-12 lg:min-h-0 lg:overflow-y-auto lg:h-full -mx-4 px-4">
           <main className="w-full gap-8 lg:gap-16 flex flex-col lg:grid lg:grid-cols-[23fr_29fr] lg:items-start">
             <div className="flex flex-col gap-8 lg:sticky lg:top-0">
-              <PassViewer
-                passes={passes}
-                seasonName={season.name}
-              />
+              <PassViewer passes={passes} seasonName={season.name} />
             </div>
             <div className="flex flex-col gap-8">
               {matchesBlock}

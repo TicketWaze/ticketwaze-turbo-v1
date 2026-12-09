@@ -23,7 +23,7 @@ import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 /**
  * The action row on a product page.
  *
- * Same shape as `RaffleActions` — favourite, share, report, then the primary
+ * Same shape as the event actions — favourite, share, report, then the primary
  * action — so a product page reads as another Ticketwaze activity rather than
  * a different product.
  *
@@ -102,7 +102,12 @@ export default function SaleActions({
             onClick={removeFavorite}
             className="p-[7.5px] group flex items-center justify-center rounded-[30px] cursor-pointer bg-primary-100"
           >
-            <ArchiveMinus width={20} height={20} color="#E45B00" variant="Bulk" />
+            <ArchiveMinus
+              width={20}
+              height={20}
+              color="#E45B00"
+              variant="Bulk"
+            />
           </button>
         )}
         {session?.user && !fav && (

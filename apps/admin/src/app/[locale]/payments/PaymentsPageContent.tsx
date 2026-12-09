@@ -210,7 +210,11 @@ export default function PaymentsPageContent({
                 return (
                   <tr
                     key={row.orderId}
-                    onClick={() => setSelected(row)}
+                    onClick={() =>
+                      row.printOrderId
+                        ? router.push(`/print-orders/${row.printOrderId}`)
+                        : setSelected(row)
+                    }
                     className="border-b border-neutral-100 cursor-pointer hover:bg-neutral-50 transition-colors"
                   >
                     <td className={cn(cell, "whitespace-nowrap")}>{row.orderName}</td>
@@ -219,7 +223,7 @@ export default function PaymentsPageContent({
                         <span className="truncate" title={row.activity.name}>
                           {row.activity.name}
                         </span>
-                        {["raffle", "sale", "restaurant"].includes(row.activity.type) && (
+                        {(row.activity.type === "sale" || row.activity.type === "print") && (
                           <span className="shrink-0 bg-primary-50 text-primary-500 text-[1rem] font-bold uppercase rounded-[30px] px-2 py-[0.2rem]">
                             {t(`list.type_badge.${row.activity.type}`)}
                           </span>

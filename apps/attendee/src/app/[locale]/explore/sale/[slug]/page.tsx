@@ -1,3 +1,4 @@
+import { sanitizeRichHtml } from "@ticketwaze/ui/sanitize";
 import TrackActivityView from "@/components/activity/TrackActivityView";
 import AttendeeLayout from "@/components/Layouts/AttendeeLayout";
 import { getTranslations } from "next-intl/server";
@@ -176,7 +177,7 @@ export default async function SalePage({
               </span>
               <div
                 className="rich-text text-[1.6rem] font-sans leading-10 text-neutral-700"
-                dangerouslySetInnerHTML={{ __html: sale.description }}
+                dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(sale.description) }}
               />
             </div>
             {sale.activityTags?.length > 0 && (

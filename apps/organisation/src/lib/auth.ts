@@ -7,10 +7,12 @@ import { GOOGLE_SIGNUP_COOKIE } from "./googleSignupIntent";
 import {
   assertNoMfa,
   assertVerified,
+  clientIpHeaders,
   verifyMfaLogin,
   needsRefresh,
   readJsonBody,
   refreshApiTokens,
+  revokeApiSession,
   sharedSessionCookies,
 } from "@ticketwaze/auth";
 
@@ -141,7 +143,10 @@ const nextAuthResult = NextAuth({
             `${process.env.NEXT_PUBLIC_API_URL}/auth/login/google`,
             {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: {
+                "Content-Type": "application/json",
+                ...(await clientIpHeaders()),
+              },
               body: JSON.stringify({
                 idToken: credentials.googleIdToken as string,
                 // Same as the redirect flow below: new Google users get an account.
@@ -164,7 +169,10 @@ const nextAuthResult = NextAuth({
           `${process.env.NEXT_PUBLIC_API_URL}/auth/login`,
           {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              ...(await clientIpHeaders()),
+            },
             body: JSON.stringify({
               email: credentials.email,
               password: credentials.password,
@@ -192,6 +200,12 @@ const nextAuthResult = NextAuth({
     signIn: "/auth/login",
     error: "/auth/login",
   },
+  events: {
+    // Best-effort: revoke the API token too, never blocks signing out.
+    async signOut(message) {
+      await revokeApiSession("/auth/logout", "GET", "token" in message ? message.token : null);
+    },
+  },
   callbacks: {
     async signIn({ user, account }) {
       if (account?.provider === "google") {
@@ -208,7 +222,10 @@ const nextAuthResult = NextAuth({
             `${process.env.NEXT_PUBLIC_API_URL}/auth/login/google`,
             {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: {
+                "Content-Type": "application/json",
+                ...(await clientIpHeaders()),
+              },
               body: JSON.stringify({
                 idToken: account.id_token,
                 noCreate: false,

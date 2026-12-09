@@ -1,4 +1,5 @@
 import { CredentialsSignin } from "next-auth";
+import { clientIpHeaders } from "./client-ip";
 import {
   encodeMfaChallenge,
   encodeMfaFailure,
@@ -82,7 +83,10 @@ export async function verifyMfaLogin(challengeId: unknown, code: unknown) {
     `${process.env.NEXT_PUBLIC_API_URL}/auth/login/verify`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(await clientIpHeaders()),
+      },
       body: JSON.stringify({ challengeId, code }),
     },
   );
@@ -106,7 +110,10 @@ export async function resendMfaLogin(challengeId: string) {
     `${process.env.NEXT_PUBLIC_API_URL}/auth/login/resend`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(await clientIpHeaders()),
+      },
       body: JSON.stringify({ challengeId }),
     },
   );

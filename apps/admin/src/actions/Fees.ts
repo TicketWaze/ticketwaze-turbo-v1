@@ -7,7 +7,7 @@ import type {
   RouteFeeComponents,
 } from "@ticketwaze/typescript-config";
 
-export type FeeActivityKind = "event" | "raffle" | "sale" | "restaurant";
+export type FeeActivityKind = "event" | "sale";
 
 /** One route's quote for one unit, in the activity's own currency. */
 export interface RouteQuote {

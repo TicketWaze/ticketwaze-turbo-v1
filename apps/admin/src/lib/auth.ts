@@ -1,6 +1,24 @@
 import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import Google from "next-auth/providers/google";
+import { headers } from "next/headers";
+
+/**
+ * The visitor's address for the API's per-address limits: this app signs admins
+ * in from its own server, so without it every admin shares one address. Inert
+ * unless the API is configured to trust the proxy (TRUST_PROXY).
+ */
+async function clientIpHeaders(): Promise<Record<string, string>> {
+  try {
+    const incoming = await headers();
+    const ip =
+      incoming.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      incoming.get("x-real-ip")?.trim();
+    return ip && ip.length <= 64 ? { "X-Forwarded-For": ip } : {};
+  } catch {
+    return {};
+  }
+}
 
 /**
  * A refusal from the API, surfaced to the page as `result.code` (e.g.
@@ -22,7 +40,10 @@ class AdminAuthError extends CredentialsSignin {
 async function adminSession(path: string, body: Record<string, unknown>) {
   const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}${path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      ...(await clientIpHeaders()),
+    },
     body: JSON.stringify(body),
   }).catch(() => null);
   if (response?.status === 429) throw new AdminAuthError("TOO_MANY_ATTEMPTS");
@@ -37,10 +58,54 @@ async function adminSession(path: string, body: Record<string, unknown>) {
 
 const field = (value: unknown) => (typeof value === "string" ? value : "");
 
-function nextMidnightUnix(): number {
-  const midnight = new Date();
-  midnight.setHours(24, 0, 0, 0);
-  return Math.floor(midnight.getTime() / 1000);
+type JwtToken = Record<string, unknown>;
+
+/** Whether the access token is within a minute of expiring (milliseconds). */
+function needsRefresh(token: JwtToken) {
+  const expires = token.accessTokenExpires;
+  return typeof expires !== "number" || Date.now() >= expires - 60_000;
+}
+
+/**
+ * Swap the refresh token for a new pair. The API keeps the presented refresh
+ * token alive for a short grace window, so two requests refreshing at the same
+ * moment both succeed.
+ *
+ * Only a refused refresh token (401) ends the session. A network error or a
+ * rate limit keeps the session and is retried on the next request: logging an
+ * admin out because the API blinked is the bug this replaces.
+ */
+async function refreshAdminTokens(token: JwtToken): Promise<JwtToken> {
+  if (typeof token.refreshToken !== "string" || !token.refreshToken) {
+    // A session from before refresh tokens existed: it cannot be renewed.
+    return { ...token, error: "AccessTokenExpired" as const };
+  }
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/admin/refresh`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token.refreshToken}`,
+        Accept: "application/json",
+      },
+    });
+    if (res.status === 401) {
+      return { ...token, error: "AccessTokenExpired" as const };
+    }
+    const data = await res.json().catch(() => null);
+    if (!res.ok || data?.status !== "success" || !data.admin?.accessToken) {
+      return { ...token, error: "RefreshAccessTokenError" as const };
+    }
+    // Role and permissions come back fresh, so a change made by the Owner
+    // reaches a signed-in admin within one access-token period.
+    return {
+      ...token,
+      ...data.admin,
+      id: data.admin.adminId,
+      error: undefined,
+    };
+  } catch {
+    return { ...token, error: "RefreshAccessTokenError" as const };
+  }
 }
 
 /**
@@ -132,6 +197,27 @@ const nextAuthResult = NextAuth({
     error: "/auth/login",
   },
 
+  events: {
+    // Best-effort: revoke the admin's API token too, never blocks signing out.
+    async signOut(message) {
+      const token = "token" in message ? message.token : null;
+      const accessToken = token?.accessToken;
+      if (typeof accessToken !== "string" || !accessToken) return;
+      try {
+        await fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/auth/logout`, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            "Content-Type": "application/json",
+          },
+          // Also ends the refresh token, so this session cannot be revived.
+          body: JSON.stringify({ refreshToken: token?.refreshToken ?? null }),
+          signal: AbortSignal.timeout(3000),
+        });
+      } catch {}
+    },
+  },
+
   callbacks: {
     /**
      * SIGN-IN CALLBACK
@@ -144,7 +230,10 @@ const nextAuthResult = NextAuth({
           `${process.env.NEXT_PUBLIC_API_URL}/auth/admin/login/google`,
           {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              ...(await clientIpHeaders()),
+            },
             body: JSON.stringify({ idToken: account.id_token }),
           },
         );
@@ -165,22 +254,30 @@ const nextAuthResult = NextAuth({
      * JWT CALLBACK
      */
     async jwt({ token, user, trigger, session }) {
-      // First login — store the API token and its midnight expiry.
+      // First login: the API sent the token pair and the access token's expiry.
       if (user) {
-        return { ...token, ...user, accessTokenExpires: nextMidnightUnix() };
+        return { ...token, ...user };
       }
 
-      // Manual update() call
+      // Manual update() call. Credentials only ever come from a login or a
+      // refresh, never from the page.
       if (trigger === "update" && session?.user) {
-        return { ...token, ...session.user };
+        const {
+          accessToken: _a,
+          refreshToken: _r,
+          accessTokenExpires: _e,
+          error: _x,
+          ...safe
+        } = session.user as unknown as Record<string, unknown>;
+        return { ...token, ...safe };
       }
 
-      // API token has expired — mark the session so the client can sign out.
-      if (
-        token.accessTokenExpires &&
-        Date.now() / 1000 > (token.accessTokenExpires as number)
-      ) {
-        return { ...token, error: "AccessTokenExpired" as const };
+      // Already ended (a refresh was refused): stay ended.
+      if (token.error === "AccessTokenExpired") return token;
+
+      // The access token lives 15 minutes; renew it a minute early.
+      if (needsRefresh(token)) {
+        return refreshAdminTokens(token as JwtToken);
       }
 
       return token;
@@ -190,7 +287,13 @@ const nextAuthResult = NextAuth({
      * SESSION CALLBACK
      */
     async session({ session, token }) {
-      session.user = token as unknown as never;
+      // The refresh token stays in the encrypted cookie, server side: page
+      // scripts get the 15-minute access token and never the 7-day one.
+      const { refreshToken: _refreshToken, ...visible } = token as Record<
+        string,
+        unknown
+      >;
+      session.user = visible as unknown as never;
       if (token.error) {
         (session as unknown as Record<string, unknown>).error = token.error;
       }

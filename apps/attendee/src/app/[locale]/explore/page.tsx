@@ -5,12 +5,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { publicPageMetadata } from "@/lib/seoMetadata";
 import { getActivityCardTime } from "@/lib/activityCardDate";
-import {
-  Event,
-  PublicSale,
-  Raffle,
-  Restaurant,
-} from "@ticketwaze/typescript-config";
+import { Event, PublicSale } from "@ticketwaze/typescript-config";
 
 /**
  * The explore feed is the page most likely to rank for "events in Haiti" style
@@ -41,19 +36,8 @@ export default async function Explore({
   // open, so it is on screen the moment /explore paints instead of after a
   // client round trip the user could outrun on a slow connection.
   const { welcome } = await searchParams;
-  const [
-    request,
-    rafflesRequest,
-    restaurantsRequest,
-    salesRequest,
-  ] = await Promise.all([
+  const [request, salesRequest] = await Promise.all([
     fetch(`${process.env.NEXT_PUBLIC_API_URL}/events`, {
-      next: { revalidate: 60 },
-    }),
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/explore/raffles`, {
-      next: { revalidate: 60 },
-    }),
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/explore/restaurants`, {
       next: { revalidate: 60 },
     }),
     fetch(`${process.env.NEXT_PUBLIC_API_URL}/explore/sales`, {
@@ -80,23 +64,7 @@ export default async function Explore({
     (a, b) => getActivityCardTime(a, now) - getActivityCardTime(b, now),
   );
 
-  let raffles: Raffle[] = [];
-  try {
-    const rafflesResponse = await rafflesRequest.json();
-    raffles = rafflesResponse.raffles ?? [];
-  } catch {
-    raffles = [];
-  }
-
-  let restaurants: Restaurant[] = [];
-  try {
-    const restaurantsResponse = await restaurantsRequest.json();
-    restaurants = restaurantsResponse.restaurants ?? [];
-  } catch {
-    restaurants = [];
-  }
-
-  // Same guard as the two above: the API omits its data key on error, and one
+  // Guard: the API omits its data key on error, and one
   // failing section must not take the whole explore page down with it.
   let sales: PublicSale[] = [];
   try {
@@ -116,8 +84,6 @@ export default async function Explore({
       <ExplorePageContent
         events={events}
         pastEvents={pastEvents}
-        raffles={raffles}
-        restaurants={restaurants}
         sales={sales}
         wallet={null}
       />

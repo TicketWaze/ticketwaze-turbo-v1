@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders({ csp, allow: ["camera"] }) }];
+    return [{ source: "/(.*)", headers: securityHeaders({ csp, allow: ["camera"], noindex: true }) }];
   },
   images: {
     remotePatterns: [

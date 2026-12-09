@@ -15,8 +15,7 @@ export type ActivityCardPrice =
  * Cards used to quote the all-in total instead, which meant a listing shouted a
  * number 20% above the one the organiser set and the one every other surface
  * shows. `TicketSelectionStep` renders `ticketTypePrice` / `usdPrice`,
- * `structuredData` publishes the same, and `RaffleCard` never marked anything
- * up — the event card was alone in disagreeing with all of them.
+ * `structuredData` publishes the same; the event card was alone in disagreeing with all of them.
  *
  * So the fee stack now appears in exactly one place, `SummaryStep`, where the
  * buyer can see what each line is for. A card is a browsing surface; an

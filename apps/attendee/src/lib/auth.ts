@@ -4,9 +4,11 @@ import Google from "next-auth/providers/google";
 import { cookies } from "next/headers";
 import {
   assertNoMfa,
+  clientIpHeaders,
   assertVerified,
   needsRefresh,
   refreshApiTokens,
+  revokeApiSession,
   sanitizeSessionUpdate,
   sharedSessionCookies,
   verifyMfaLogin,
@@ -65,7 +67,10 @@ const nextAuthResult = NextAuth({
             `${process.env.NEXT_PUBLIC_API_URL}/auth/login/google`,
             {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: {
+                "Content-Type": "application/json",
+                ...(await clientIpHeaders()),
+              },
               body: JSON.stringify(body),
             },
           );
@@ -87,7 +92,10 @@ const nextAuthResult = NextAuth({
           `${process.env.NEXT_PUBLIC_API_URL}/auth/login`,
           {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              ...(await clientIpHeaders()),
+            },
             body: JSON.stringify({
               email: credentials.email,
               password: credentials.password,
@@ -118,6 +126,12 @@ const nextAuthResult = NextAuth({
     error: "/auth/login",
   },
 
+  events: {
+    // Best-effort: revoke the API token too, never blocks signing out.
+    async signOut(message) {
+      await revokeApiSession("/auth/logout", "GET", "token" in message ? message.token : null);
+    },
+  },
   callbacks: {
     async signIn({ user, account }) {
       if (account?.provider === "google") {
@@ -132,7 +146,10 @@ const nextAuthResult = NextAuth({
           `${process.env.NEXT_PUBLIC_API_URL}/auth/login/google`,
           {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              ...(await clientIpHeaders()),
+            },
             body: JSON.stringify({
               idToken: account.id_token,
               ...(referralCode ? { referralCode } : {}),

@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/drawer";
 import { Stagger } from "@/components/shared/motion";
 import formatDate from "@/lib/FormatDate";
-import formatRaffleDate from "@/lib/formatRaffleDate";
 import formatTime from "@/lib/formatTime";
 import { formatMoney } from "@/lib/financeFigures";
 import { StatusBadge } from "@/app/[locale]/events/show/[slug]/components/TransactionDetails";
@@ -52,7 +51,6 @@ function Body({ order, onClose }: { order: Order; onClose: () => void }) {
   const activity = order.activity;
   const currency = activity?.currency ?? "HTG";
   const tickets = order.tickets ?? [];
-  const isRaffle = activity?.activityType === "raffle";
   const zone = activity?.timezone ?? "local";
   const buyer =
     [order.firstName, order.lastName].filter(Boolean).join(" ") ||
@@ -90,28 +88,18 @@ function Body({ order, onClose }: { order: Order; onClose: () => void }) {
           </Group>
           <Group>
             <Row label={t("event_name")}>{activity?.name}</Row>
-            {isRaffle ? (
-              activity?.drawAt && (
-                <Row label={t("draw_date")}>
-                  {formatRaffleDate(activity.drawAt, locale, activity.timezone)}
-                </Row>
-              )
-            ) : (
-              <>
-                {activity?.eventDate && (
-                  <Row label={t("date")}>
-                    {formatDate(activity.eventDate, locale, zone)}
-                  </Row>
-                )}
-                {activity?.startTime && activity?.endTime && (
-                  <Row label={t("time")}>
-                    {formatTime(activity.startTime, zone, locale)} -{" "}
-                    {formatTime(activity.endTime, zone, locale)}
-                  </Row>
-                )}
-                {location && <Row label={t("location")}>{location}</Row>}
-              </>
+            {activity?.eventDate && (
+              <Row label={t("date")}>
+                {formatDate(activity.eventDate, locale, zone)}
+              </Row>
             )}
+            {activity?.startTime && activity?.endTime && (
+              <Row label={t("time")}>
+                {formatTime(activity.startTime, zone, locale)} -{" "}
+                {formatTime(activity.endTime, zone, locale)}
+              </Row>
+            )}
+            {location && <Row label={t("location")}>{location}</Row>}
           </Group>
           <Group>
             <p className="font-sans text-[1.4rem] leading-8 text-neutral-600">

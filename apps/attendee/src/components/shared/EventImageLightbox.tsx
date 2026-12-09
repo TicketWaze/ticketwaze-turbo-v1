@@ -12,7 +12,7 @@ interface Props {
   height: number;
   /**
    * Overrides the trigger's size/shape. Defaults to the full-width cover
-   * treatment the event and raffle pages use, so existing callers are
+   * treatment the event pages use, so existing callers are
    * unaffected; galleries and menu thumbnails pass their own box.
    */
   triggerClassName?: string;

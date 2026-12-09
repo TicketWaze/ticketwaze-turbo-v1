@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeRichHtml } from "@ticketwaze/ui/sanitize";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { CloseCircle, InfoCircle } from "iconsax-reactjs";
@@ -67,7 +68,7 @@ export default function MoreInfoDialog({
           </DialogDescription>
           <div
             className="rich-text text-[1.5rem] leading-9 text-neutral-700"
-            dangerouslySetInnerHTML={{ __html: aboutHtml }}
+            dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(aboutHtml) }}
           />
         </motion.div>
         <motion.div

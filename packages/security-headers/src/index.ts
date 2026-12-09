@@ -102,6 +102,30 @@ export function buildContentSecurityPolicy(
   };
 }
 
+/**
+ * The part of the policy that is safe to ENFORCE while script/style are still
+ * report-only: it cannot be tripped by Next.js inline runtime scripts, Stripe,
+ * Google or Turnstile (none of them use <object>/<base>, none POST a <form>
+ * cross-origin, and framing is already limited by X-Frame-Options).
+ * Emitted next to the report-only policy so the two never disagree.
+ */
+export function buildEnforcedBaselinePolicy(
+  options: CspOptions = {}
+): SecurityHeader {
+  const directives: Record<string, string[]> = {
+    "object-src": ["'none'"],
+    "base-uri": ["'self'"],
+    "frame-ancestors": ["'self'"],
+    "form-action": uniq(["'self'", ...(options.formAction ?? [])]),
+  };
+  return {
+    key: "Content-Security-Policy",
+    value: Object.entries(directives)
+      .map(([name, values]) => `${name} ${values.join(" ")}`)
+      .join("; "),
+  };
+}
+
 /** Powerful features an app may opt back into, for its own origin only. */
 export type AllowedFeature = "camera" | "microphone" | "geolocation";
 
@@ -115,7 +139,7 @@ export type AllowedFeature = "camera" | "microphone" | "geolocation";
  * and admin apps reported "no permission" without asking, because of it.
  */
 export function securityHeaders(
-  options: { csp?: CspOptions; allow?: AllowedFeature[] } = {}
+  options: { csp?: CspOptions; allow?: AllowedFeature[]; noindex?: boolean } = {}
 ): SecurityHeader[] {
   const allowed = new Set(options.allow ?? []);
   const headers = baselineSecurityHeaders.map((header) =>
@@ -132,7 +156,15 @@ export function securityHeaders(
         }
       : header
   );
-  if (options.csp) headers.push(buildContentSecurityPolicy(options.csp));
+  if (options.csp) {
+    headers.push(buildContentSecurityPolicy(options.csp));
+    // Full policy still report-only: enforce the low-risk directives now.
+    if (options.csp.reportOnly) headers.push(buildEnforcedBaselinePolicy(options.csp));
+  }
+  // Private dashboards (admin, organisation, payment): keep out of search results.
+  if (options.noindex) {
+    headers.push({ key: "X-Robots-Tag", value: "noindex, nofollow" });
+  }
   return headers;
 }
 
