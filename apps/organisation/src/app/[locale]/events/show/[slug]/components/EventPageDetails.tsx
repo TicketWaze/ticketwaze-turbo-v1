@@ -31,6 +31,7 @@ import { useRouter } from "@/i18n/navigation";
 import { useSession } from "next-auth/react";
 import { OrganisationPolicy } from "@/lib/role/organisationPolicy";
 import dynamic from "next/dynamic";
+import { useSearchParams } from "next/navigation";
 import MountOnOpen from "@/components/shared/MountOnOpen";
 import MatchHeader from "@/components/season/MatchHeader";
 
@@ -45,6 +46,9 @@ const MultiMatchTicketDialog = dynamic(
   () => import("@/components/season/MultiMatchTicketDialog"),
   { ssr: false },
 );
+const PrintOrderDialog = dynamic(() => import("./PrintOrderDialog"), {
+  ssr: false,
+});
 const AddDiscountDrawer = dynamic(
   () => import("../discount-codes/AddDiscountDrawer"),
   { ssr: false },
@@ -225,6 +229,14 @@ export default function EventPageDetails({
   const canEditMatch = OrganisationPolicy.fromSession(
     session?.activeOrganisation?.myPermissions ?? [],
   ).editEvent();
+  // Ordering printed tickets is an event-editing right, like the multi-match ticket.
+  const canOrderPrint = canEditMatch;
+  // Back from a payment gateway: ?printOrder=<id>[&session_id=<stripe>] reopens
+  // the order dialog on that order.
+  const searchParams = useSearchParams();
+  const returnedOrderId = searchParams.get("printOrder");
+  const returnedStripeSession = searchParams.get("session_id");
+  const [printOrderOpen, setPrintOrderOpen] = useState(Boolean(returnedOrderId));
   const more = (
     <MoreComponent
       daysLeft={daysLeft}
@@ -239,8 +251,10 @@ export default function EventPageDetails({
         setDeletionReason(reason);
       }}
       onShowDetails={() => setDetailsOpen(true)}
+      hasExportData={isPast}
       onExport={() => setExportOpen(true)}
       onAddDiscount={() => setDiscountOpen(true)}
+      onOrderPrint={canOrderPrint ? () => setPrintOrderOpen(true) : undefined}
       onMultiMatch={
         event.match && canEditMatch ? () => setMultiMatchOpen(true) : undefined
       }
@@ -425,6 +439,16 @@ export default function EventPageDetails({
           eventId={event.eventId}
           open={multiMatchOpen}
           onOpenChange={setMultiMatchOpen}
+        />
+      </MountOnOpen>
+      <MountOnOpen open={printOrderOpen}>
+        <PrintOrderDialog
+          event={event}
+          open={printOrderOpen}
+          onOpenChange={setPrintOrderOpen}
+          focusOrderId={returnedOrderId}
+          stripeSessionId={returnedStripeSession}
+          paymentFailed={searchParams.get("payment") === "failed"}
         />
       </MountOnOpen>
       <MountOnOpen open={discountOpen}>
