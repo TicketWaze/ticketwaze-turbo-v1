@@ -1076,8 +1076,7 @@
       "last_name": "Nom de famille",
       "guest_info_required": "Veuillez renseigner votre prénom, nom de famille et adresse e-mail pour continuer",
       "account_exists": "Un compte avec cet e-mail existe déjà. Veuillez vous connecter pour continuer.",
-      "guest_ticket_note": "Ce billet sera émis avec vos informations ci-dessus.",
-      "email_info": "Veuillez saisir des informations exactes. Vos billets seront envoyés à l’adresse e-mail que vous indiquez. Si l’adresse est incorrecte, vous ne recevrez pas vos billets."
+      "guest_ticket_note": "Ce billet sera émis avec vos informations ci-dessus."
     },
     "payment": {
       "title": "Paiement",

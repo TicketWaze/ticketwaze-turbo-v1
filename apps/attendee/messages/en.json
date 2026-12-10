@@ -1032,8 +1032,7 @@
       "last_name": "Last Name",
       "guest_info_required": "Please fill in your first name, last name, and email to continue",
       "account_exists": "An account with this email already exists. Please log in to continue.",
-      "guest_ticket_note": "This ticket will be issued using your information above.",
-      "email_info": "Please enter your correct information. Your tickets will be sent to the email address you provide. If the address is wrong, you will not receive your tickets."
+      "guest_ticket_note": "This ticket will be issued using your information above."
     },
     "payment": {
       "title": "Payment",
