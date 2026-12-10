@@ -704,7 +704,14 @@ export default function CheckoutFlow({
     );
     const response = await request.json();
     if (response.status === "success") {
-      router.push(`/upcoming/${slugify(event.eventName, event.eventId)}`);
+      // Every seat for someone else: the buyer holds no ticket, so Upcoming has
+      // nothing of theirs to show (and used to crash). Show the success screen.
+      const holdsOwnSeat = validAttendees.some((a) => !a.isForSomeoneElse);
+      router.push(
+        holdsOwnSeat
+          ? `/upcoming/${slugify(event.eventName, event.eventId)}`
+          : "/explore/checkout/success/gift",
+      );
     } else {
       toast.error(failureMessage(response));
     }

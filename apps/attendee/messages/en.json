@@ -1122,6 +1122,11 @@
         "text": "Your purchase is confirmed! Your files are ready to download in Purchases.",
         "cta": "Opening your purchases..."
       },
+      "gift": {
+        "title": "Ticket purchased",
+        "text": "Your payment is confirmed! The ticket was sent to the email address you entered for them.",
+        "cta": "Explore more activities"
+      },
       "checking": "Confirming your payment..."
     }
   },

@@ -1166,6 +1166,11 @@
         "text": "Votre achat est confirmé ! Vos fichiers sont prêts à être téléchargés dans Achats.",
         "cta": "Ouverture de vos achats..."
       },
+      "gift": {
+        "title": "Billet acheté",
+        "text": "Votre paiement est confirmé ! Le billet a été envoyé à l’adresse e-mail que vous avez saisie pour cette personne.",
+        "cta": "Découvrir d’autres activités"
+      },
       "checking": "Confirmation de votre paiement..."
     }
   },

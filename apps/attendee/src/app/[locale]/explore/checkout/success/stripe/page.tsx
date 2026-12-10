@@ -30,11 +30,19 @@ export default async function SuccessStripe({
     redirect({ href: `/explore`, locale });
   }
 
-  // Figma "Purchase successful", then on to the ticket in Upcoming.
+  // Figma "Purchase successful", then on to the ticket in Upcoming — unless
+  // every seat was for someone else: the buyer holds no ticket, so Upcoming has
+  // nothing to show them and the success screen simply stays.
+  const forOthersOnly = response.holdsTicket === false;
   return (
     <AttendeeLayout className="items-center justify-center" title="">
       <PurchaseSuccess
-        redirectTo={`/upcoming/${slugify(response.event.eventName, response.event.eventId)}?from=checkout`}
+        kind={forOthersOnly ? "gift" : "ticket"}
+        redirectTo={
+          forOthersOnly
+            ? undefined
+            : `/upcoming/${slugify(response.event.eventName, response.event.eventId)}?from=checkout`
+        }
       />
     </AttendeeLayout>
   );

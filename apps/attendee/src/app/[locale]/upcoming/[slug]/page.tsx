@@ -3,11 +3,11 @@ import AttendeeLayout from "@/components/Layouts/AttendeeLayout";
 import MoreInfoDialog from "@/components/activity/MoreInfoDialog";
 import ContactInfo from "@/components/activity/ContactInfo";
 import { auth } from "@/lib/auth";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import EventActions from "./EventActions";
 import VerifiedOrganisationCheckMark from "@/components/VerifiedOrganisationCheckMark";
-import { Link } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import MapComponent from "./MapComponent";
 import { RouteSquare, Warning2 } from "iconsax-reactjs";
 import TicketViewer from "./TicketViewer";
@@ -56,6 +56,16 @@ export default async function UpcomingEventPage({
   }
   const organisation = event.organisation;
   const tickets: Ticket[] = event.tickets ?? [];
+
+  // This page shows the signed-in user's OWN tickets. With none (a stale link, or
+  // someone who only bought for other people) there is nothing to show and the
+  // ticket viewer below would throw, so send them to the public event page.
+  if (tickets.length === 0) {
+    redirect({
+      href: `/explore/${slugify(event.eventName, event.eventId)}`,
+      locale: await getLocale(),
+    });
+  }
 
   /**
    * The organiser moved this event under its buyers. For a short window that
