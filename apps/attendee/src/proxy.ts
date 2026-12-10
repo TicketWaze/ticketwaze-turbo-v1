@@ -1,5 +1,5 @@
 import createMiddleware from "next-intl/middleware";
-import { getLocale } from "next-intl/server";
+import { checkApiSession } from "@ticketwaze/auth";
 import { routing } from "@/i18n/routing";
 import { auth } from "@/lib/auth";
 
@@ -14,7 +14,13 @@ const SIGNED_IN_AUTH_PATHS = [
 ];
 
 const middleware = auth(async (req) => {
-  const locale = await getLocale();
+  // The locale of the URL asked for. NOT getLocale(): at this point next-intl
+  // has not run yet, so it answers the default locale whatever the URL says —
+  // which made every check below miss /en/... for a signed-in visitor.
+  const pathnameLocale = req.nextUrl.pathname.split("/")[1];
+  const locale = routing.locales.includes(pathnameLocale as "en" | "fr")
+    ? pathnameLocale
+    : routing.defaultLocale;
 
   // Handle referral code if present
   const referralCode = req.nextUrl.searchParams.get("referral");
@@ -47,7 +53,7 @@ const middleware = auth(async (req) => {
   // Already signed in — possibly on the website or the organisation app, which
   // share this session. The auth pages have nothing to do, except the few a
   // signed-in person still needs. Skipped when the page carries a sign-in
-  // error to report.
+  // error to report, or has just thrown out a dead session (`session`).
   const authPrefix = `/${locale}/auth/`;
   if (
     req.auth &&
@@ -55,8 +61,26 @@ const middleware = auth(async (req) => {
     !SIGNED_IN_AUTH_PATHS.some((path) =>
       req.nextUrl.pathname.startsWith(`/${locale}${path}`),
     ) &&
-    !req.nextUrl.searchParams.has("error")
+    !req.nextUrl.searchParams.has("error") &&
+    !req.nextUrl.searchParams.has("session")
   ) {
+    // The cookie says signed in; the API has the last word. A token it has
+    // revoked or no longer knows is a dead session: sign it out and show the
+    // page, instead of sending the visitor into a 401 that sends them back
+    // here. If the API cannot be asked, the cookie is trusted.
+    const accessToken = (req.auth as { user?: { accessToken?: string } }).user
+      ?.accessToken;
+    if ((await checkApiSession(accessToken)) === "invalid") {
+      // Signed out through Auth.js, which clears the cookie the way it set it,
+      // and on to this same page. See api/session-expired.
+      const signOutUrl = new URL("/api/session-expired", req.nextUrl.origin);
+      signOutUrl.searchParams.set(
+        "next",
+        req.nextUrl.pathname + req.nextUrl.search,
+      );
+      return Response.redirect(signOutUrl);
+    }
+
     // Back to where the login was headed, when that is a page of this app.
     const callbackUrl = req.nextUrl.searchParams.get("callbackUrl");
     const target =

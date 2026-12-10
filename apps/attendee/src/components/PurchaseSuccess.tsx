@@ -3,11 +3,11 @@ import { useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { ResultSkeleton } from "@/components/skeletons/CheckoutSkeleton";
 import successBadge from "@/assets/images/auth/success-badge.png";
 
-export type PurchaseKind = "ticket" | "sale";
+export type PurchaseKind = "ticket" | "sale" | "gift";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -15,6 +15,10 @@ const ease = [0.22, 1, 0.36, 1] as const;
  * Figma "Purchase successful": badge, "Ticket purchased", where to find it,
  * then an animated "Opening …" while it moves on to `redirectTo` by itself.
  * `redirectTo` is an app path ("/upcoming/…") or an absolute URL.
+ *
+ * "gift" is a purchase made entirely for other people: the buyer holds no ticket,
+ * so there is nothing of theirs to open. It stays on screen and offers a link
+ * back to Explore instead of moving on by itself.
  */
 export default function PurchaseSuccess({
   kind = "ticket",
@@ -22,13 +26,14 @@ export default function PurchaseSuccess({
   delayMs = 2600,
 }: {
   kind?: PurchaseKind;
-  redirectTo: string;
+  redirectTo?: string;
   delayMs?: number;
 }) {
   const t = useTranslations("Checkout");
   const router = useRouter();
 
   useEffect(() => {
+    if (!redirectTo) return;
     const timer = setTimeout(() => {
       if (/^https?:\/\//.test(redirectTo)) window.location.href = redirectTo;
       else router.replace(redirectTo);
@@ -40,6 +45,8 @@ export default function PurchaseSuccess({
   const text =
     kind === "ticket" ? t("purchased_text") : t(`success.${kind}.text`);
   const cta = kind === "ticket" ? t("purchased_cta") : t(`success.${kind}.cta`);
+
+  const stays = !redirectTo;
 
   return (
     <div className="flex-1 flex flex-col items-center justify-center gap-16 text-center px-6 py-16 min-h-[60vh]">
@@ -73,6 +80,20 @@ export default function PurchaseSuccess({
           {text}
         </motion.p>
       </div>
+      {stays ? (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+        >
+          <Link
+            href="/explore"
+            className="inline-flex items-center justify-center rounded-full bg-primary-500 px-10 py-4 text-[1.6rem] font-medium text-white"
+          >
+            {cta}
+          </Link>
+        </motion.div>
+      ) : (
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -92,6 +113,7 @@ export default function PurchaseSuccess({
           </motion.span>
         ))}
       </motion.p>
+      )}
     </div>
   );
 }

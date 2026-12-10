@@ -1076,8 +1076,7 @@
       "last_name": "Nom de famille",
       "guest_info_required": "Veuillez renseigner votre prénom, nom de famille et adresse e-mail pour continuer",
       "account_exists": "Un compte avec cet e-mail existe déjà. Veuillez vous connecter pour continuer.",
-      "guest_ticket_note": "Ce billet sera émis avec vos informations ci-dessus.",
-      "email_info": "Veuillez saisir des informations exactes. Vos billets seront envoyés à l’adresse e-mail que vous indiquez. Si l’adresse est incorrecte, vous ne recevrez pas vos billets."
+      "guest_ticket_note": "Ce billet sera émis avec vos informations ci-dessus."
     },
     "payment": {
       "title": "Paiement",
@@ -1166,6 +1165,11 @@
         "title": "Achat terminé",
         "text": "Votre achat est confirmé ! Vos fichiers sont prêts à être téléchargés dans Achats.",
         "cta": "Ouverture de vos achats..."
+      },
+      "gift": {
+        "title": "Billet acheté",
+        "text": "Votre paiement est confirmé ! Le billet a été envoyé à l’adresse e-mail que vous avez saisie pour cette personne.",
+        "cta": "Découvrir d’autres activités"
       },
       "checking": "Confirmation de votre paiement..."
     }

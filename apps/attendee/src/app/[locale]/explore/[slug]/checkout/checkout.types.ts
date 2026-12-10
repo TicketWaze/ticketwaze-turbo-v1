@@ -14,8 +14,7 @@ export type StepKey =
   | "tickets"
   | "recipient"
   | "questions"
-  | "payment"
-  | "summary";
+  | "payment";
 
 /** One seat's answers, keyed by question id. */
 export type SeatAnswers = Record<string, { answer: string; isOther: boolean }>;

@@ -1,6 +1,12 @@
 "use client";
 import { motion } from "framer-motion";
-import { ArrowRight2, Card, InfoCircle, MoneyRecive } from "iconsax-reactjs";
+import {
+  ArrowRight2,
+  Card,
+  InfoCircle,
+  MoneyRecive,
+  Warning2,
+} from "iconsax-reactjs";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import moncash from "../moncash.svg";
@@ -14,6 +20,12 @@ interface Props {
   isGuest: boolean;
   paymentType: PaymentType;
   onSelectPayment: (type: PaymentType) => void;
+  /**
+   * The ticket is not refundable. This used to be said on the recap step; with
+   * that step gone, choosing a method starts the payment, so it is said here,
+   * before the buyer chooses.
+   */
+  nonRefundable?: boolean;
   /**
    * The discount-code and token controls, passed in rather than built here.
    *
@@ -31,6 +43,7 @@ export default function PaymentStep({
   isGuest,
   paymentType,
   onSelectPayment,
+  nonRefundable,
   reductions,
 }: Props) {
   const t = useTranslations("Checkout");
@@ -57,6 +70,18 @@ export default function PaymentStep({
           </div>
         ) : (
           <>
+            {nonRefundable && (
+              <div className="flex items-start gap-3 text-[1.3rem] text-warning leading-7">
+                <Warning2
+                  size="16"
+                  color="#ea961c"
+                  variant="TwoTone"
+                  className="mt-[0.2rem] shrink-0"
+                />
+                {t("ticket.ticketWarning")}
+              </div>
+            )}
+
             <button
               className={optionClass("moncash")}
               onClick={() => onSelectPayment("moncash")}

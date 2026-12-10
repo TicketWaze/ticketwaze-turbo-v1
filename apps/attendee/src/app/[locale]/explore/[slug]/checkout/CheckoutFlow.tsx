@@ -51,7 +51,6 @@ import TicketSummaryCard from "./TicketSummaryCard";
 import TicketSelectionStep from "./steps/TicketSelectionStep";
 import RecipientStep from "./steps/RecipientStep";
 import PaymentStep from "./steps/PaymentStep";
-import SummaryStep from "./steps/SummaryStep";
 import QuestionsStep from "./steps/QuestionsStep";
 
 const stripePromise = loadStripe(
@@ -347,7 +346,9 @@ export default function CheckoutFlow({
    *               information after their money has gone.
    *   payment   — nothing to pay on a free claim.
    *
-   * `tickets` and `summary` always exist, so the list is never empty.
+   * `tickets` always exists, so the list is never empty. There is no recap
+   * step: choosing a payment method starts the payment, and a free claim is
+   * confirmed from its last step.
    */
   const hasQuestions = formQuestions.length > 0;
   const steps: StepKey[] = useMemo(() => {
@@ -355,7 +356,6 @@ export default function CheckoutFlow({
     if (!skipsRecipientStep) list.push("recipient");
     if (hasQuestions) list.push("questions");
     if (!selectionIsFree) list.push("payment");
-    list.push("summary");
     return list;
   }, [skipsRecipientStep, hasQuestions, selectionIsFree]);
 
@@ -366,6 +366,7 @@ export default function CheckoutFlow({
    */
   const step: StepKey =
     steps[Math.min(currentStep, steps.length - 1)] ?? "tickets";
+  const isLastStep = currentStep >= steps.length - 1;
 
   /** Display name per ticket type, for the per-seat cards in the questions step. */
   const ticketTypeNames = useMemo(
@@ -703,7 +704,14 @@ export default function CheckoutFlow({
     );
     const response = await request.json();
     if (response.status === "success") {
-      router.push(`/upcoming/${slugify(event.eventName, event.eventId)}`);
+      // Every seat for someone else: the buyer holds no ticket, so Upcoming has
+      // nothing of theirs to show (and used to crash). Show the success screen.
+      const holdsOwnSeat = validAttendees.some((a) => !a.isForSomeoneElse);
+      router.push(
+        holdsOwnSeat
+          ? `/upcoming/${slugify(event.eventName, event.eventId)}`
+          : "/explore/checkout/success/gift",
+      );
     } else {
       toast.error(failureMessage(response));
     }
@@ -749,6 +757,11 @@ export default function CheckoutFlow({
       }
       if (isGuest && skipsRecipientStep) {
         router.push(`/auth/login`);
+        return;
+      }
+      // A free claim with no questions has nothing after this screen.
+      if (isLastStep) {
+        await completeCheckout();
         return;
       }
       // Whatever comes next in THIS checkout's list — which already excludes
@@ -814,39 +827,55 @@ export default function CheckoutFlow({
         toast.error(missing);
         return;
       }
+      if (isLastStep) {
+        await completeCheckout();
+        return;
+      }
       goToStep(currentStep + 1);
       return;
     }
 
     if (step === "payment") {
+      // Normally already started by choosing a method; this is the retry.
       if (!paymentType) {
         toast.error(t("payment.paymentType"));
         return;
       }
-      goToStep(currentStep + 1);
+      await completeCheckout();
+    }
+  };
+
+  /**
+   * THE LAST ACTION OF THE CHECKOUT: claim the free ticket, or start the
+   * payment with the method chosen. `method` is passed rather than read from
+   * state because choosing a method calls this in the same tick that it sets it.
+   */
+  const completeCheckout = async (method: PaymentType = paymentType) => {
+    // Refused here rather than at the API, so a suspended buyer is told why
+    // before a payment sheet opens rather than after. The API refuses it too
+    // — this is the explanation, not the enforcement.
+    if (session?.user?.isSuspended) {
+      toast.error(tSuspension("blocked_action"), { duration: 10000 });
       return;
     }
-
-    if (step === "summary") {
-      // Refused here rather than at the API, so a suspended buyer is told why
-      // before a payment sheet opens rather than after. The API refuses it too
-      // — this is the explanation, not the enforcement.
-      if (session?.user?.isSuspended) {
-        toast.error(tSuspension("blocked_action"), { duration: 10000 });
-        return;
-      }
-      // Keyed off the CART's prices, not the activity's flag: on an activity
-      // that mixes tiers a free-only cart is claimed, a paid cart is charged.
-      if (selectionIsFree) {
-        await BuyFreeTicket();
-      } else if (paymentType === "moncash" || paymentType === "natcash") {
-        await WalletGatewayPayment(paymentType);
-      } else if (paymentType === "card") {
-        await StripePayment();
-      } else if (paymentType === "wallet") {
-        await WalletPayment();
-      }
+    // Keyed off the CART's prices, not the activity's flag: on an activity
+    // that mixes tiers a free-only cart is claimed, a paid cart is charged.
+    if (selectionIsFree) {
+      await BuyFreeTicket();
+    } else if (method === "moncash" || method === "natcash") {
+      await WalletGatewayPayment(method);
+    } else if (method === "card") {
+      await StripePayment();
+    } else if (method === "wallet") {
+      await WalletPayment();
     }
+  };
+
+  /** Choosing a method is the decision: it goes straight to paying. */
+  const selectPaymentMethod = (type: PaymentType) => {
+    if (isLoading) return;
+    setPaymentType(type);
+    void completeCheckout(type);
   };
 
   const stepTitles: Record<StepKey, string> = {
@@ -854,16 +883,17 @@ export default function CheckoutFlow({
     recipient: t("recipient.title"),
     questions: t("questions.title"),
     payment: t("payment.title"),
-    summary: t("summary.title"),
   };
   const stepTitle = stepTitles[step];
 
-  const footerButtonText =
-    step === "summary"
-      ? selectionIsFree
-        ? t("summary.confirm_free")
-        : t("summary.confirm")
-      : t("footer.continue");
+  // The button finishes the checkout on the payment step and, for a free claim,
+  // on whichever step comes last.
+  const finishesCheckout = step === "payment" || (selectionIsFree && isLastStep);
+  const footerButtonText = finishesCheckout
+    ? selectionIsFree
+      ? t("summary.confirm_free")
+      : t("summary.confirm")
+    : t("footer.continue");
 
   const isFooterButtonDisabled =
     isLoading || (step === "payment" && !paymentType);
@@ -873,7 +903,6 @@ export default function CheckoutFlow({
     recipient: t("footer.recipient"),
     questions: t("footer.questions"),
     payment: t("footer.payment"),
-    summary: t("footer.summary"),
   };
   // Only the steps this checkout actually has, so the progress bar never
   // promises one the buyer will never see.
@@ -958,7 +987,10 @@ export default function CheckoutFlow({
               isFree={selectionIsFree}
               isGuest={isGuest}
               paymentType={paymentType}
-              onSelectPayment={setPaymentType}
+              onSelectPayment={selectPaymentMethod}
+              nonRefundable={
+                ticketTypes[0] ? !ticketTypes[0].isRefundable : false
+              }
               reductions={
                 <ReductionsPanel
                   showDiscount={false}
@@ -978,42 +1010,27 @@ export default function CheckoutFlow({
             />
           )}
 
-          {step === "summary" && (
-            <SummaryStep
-              delta={delta}
+          {/* The Summary ticket: beside the step on desktop, under it on
+              mobile (Figma). It carries the itemised total on every step. */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
+            className="flex flex-col lg:overflow-y-auto min-h-0 lg:p-4 lg:pt-0 pb-8 lg:pb-0"
+          >
+            <TicketSummaryCard
+              selectedWithIndex={selectedWithIndex}
+              ticketTypes={ticketTypes}
               event={event}
               isFree={selectionIsFree}
-              ticketTypes={ticketTypes}
-              selectedWithIndex={selectedWithIndex}
-              paymentType={paymentType}
               feeBreakdown={feeBreakdown}
+              discount={reductions.discount}
+              discountError={reductions.discountError}
+              isChecking={reductions.isChecking}
+              onCheckDiscount={reductions.checkDiscount}
+              onClearDiscount={reductions.clearDiscount}
             />
-          )}
-
-          {/* The Summary ticket: beside the step on desktop, under it on
-              mobile (Figma). Not on the final step, which is itself the
-              itemised summary. */}
-          {step !== "summary" && (
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.1 }}
-              className="flex flex-col lg:overflow-y-auto min-h-0 lg:p-4 lg:pt-0 pb-8 lg:pb-0"
-            >
-              <TicketSummaryCard
-                selectedWithIndex={selectedWithIndex}
-                ticketTypes={ticketTypes}
-                event={event}
-                isFree={selectionIsFree}
-                feeBreakdown={feeBreakdown}
-                discount={reductions.discount}
-                discountError={reductions.discountError}
-                isChecking={reductions.isChecking}
-                onCheckDiscount={reductions.checkDiscount}
-                onClearDiscount={reductions.clearDiscount}
-              />
-            </motion.div>
-          )}
+          </motion.div>
         </main>
 
         {/*

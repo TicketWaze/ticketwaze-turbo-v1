@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sms, Warning2 } from "iconsax-reactjs";
+import { Warning2 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { Control, useWatch } from "react-hook-form";
 import { EventTicketType } from "@ticketwaze/typescript-config";
@@ -130,18 +130,6 @@ export default function RecipientStep({
       transition={{ duration: 0.3, ease: "easeInOut" }}
       className="flex flex-col gap-8 lg:h-full lg:min-h-0 lg:overflow-y-auto"
     >
-      <div className="flex items-start gap-3 bg-blue-50 border border-blue-200 rounded-[12px] p-6">
-        <Sms
-          size="20"
-          color="#1d4ed8"
-          variant="Bulk"
-          className="shrink-0 mt-[0.2rem]"
-        />
-        <p className="text-[1.35rem] leading-7 text-blue-800">
-          {t("recipient.email_info")}
-        </p>
-      </div>
-
       {isGuest && (
         <div className="border border-neutral-100 rounded-[15px] flex flex-col gap-6 p-6">
           <span className="font-semibold text-[1.6rem] leading-8 text-deep-100">

@@ -2,6 +2,7 @@ import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 import { auth } from "@/lib/auth";
 import type { NextRequest } from "next/server";
+import { checkApiSession } from "@ticketwaze/auth";
 import { safeNextPath } from "@/lib/nextPath";
 
 // Create the intl middleware first
@@ -20,7 +21,7 @@ const SIGNED_IN_AUTH_PATHS = [
   "/auth/new-password",
 ];
 
-export default auth((req) => {
+export default auth(async (req) => {
   // First, let next-intl handle locale detection and redirection
   const intlResponse = intlMiddleware(req as NextRequest);
 
@@ -55,13 +56,32 @@ export default auth((req) => {
 
   // Already signed in (possibly on the website or the attendee app): the auth
   // pages have nothing to do, except the few a signed-in person still needs.
-  // Skipped when the page carries a sign-in error to report.
+  // Skipped when the page carries a sign-in error to report, or has just thrown
+  // out a dead session (`session`).
   if (
     req.auth &&
     isAuthPath &&
     !SIGNED_IN_AUTH_PATHS.some((path) => pathWithoutLocale.startsWith(path)) &&
-    !req.nextUrl.searchParams.has("error")
+    !req.nextUrl.searchParams.has("error") &&
+    !req.nextUrl.searchParams.has("session")
   ) {
+    // The cookie says signed in; the API has the last word. A token it has
+    // revoked or no longer knows is a dead session: sign it out and show the
+    // page, instead of sending the visitor into a 401 that sends them back
+    // here. If the API cannot be asked, the cookie is trusted.
+    const accessToken = (req.auth as { user?: { accessToken?: string } }).user
+      ?.accessToken;
+    if ((await checkApiSession(accessToken)) === "invalid") {
+      // Signed out through Auth.js, which clears the cookie the way it set it,
+      // and on to this same page. See api/session-expired.
+      const signOutUrl = new URL("/api/session-expired", req.nextUrl.origin);
+      signOutUrl.searchParams.set(
+        "next",
+        req.nextUrl.pathname + req.nextUrl.search,
+      );
+      return Response.redirect(signOutUrl);
+    }
+
     return Response.redirect(
       new URL(
         req.auth.activeOrganisation

@@ -260,3 +260,8 @@ export {
   verifyMfaLogin,
   resendMfaLogin,
 } from "./mfa";
+
+// Is a signed-in visitor's API token still live? Used by the sign-in pages'
+// "already signed in" redirect — see session-check.ts.
+export { checkApiSession } from "./session-check";
+export type { ApiSessionState } from "./session-check";
