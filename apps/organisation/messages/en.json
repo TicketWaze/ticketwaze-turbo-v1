@@ -1790,6 +1790,7 @@
         "pay_balance": "Pay from my balance",
         "pay_balance_hint": "Taken from your available balance.",
         "pay_moncash": "Pay with MonCash",
+        "pay_natcash": "Pay with NatCash",
         "pay_card": "Pay by card",
         "pay_later": "Pay later",
         "paid": "Payment received. Your tickets are being prepared.",

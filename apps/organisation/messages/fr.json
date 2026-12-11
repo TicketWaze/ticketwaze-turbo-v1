@@ -1789,6 +1789,7 @@
         "pay_balance": "Payer avec mon solde",
         "pay_balance_hint": "Prélevé sur votre solde disponible.",
         "pay_moncash": "Payer avec MonCash",
+        "pay_natcash": "Payer avec NatCash",
         "pay_card": "Payer par carte",
         "pay_later": "Payer plus tard",
         "paid": "Paiement reçu. Vos billets sont en préparation.",
