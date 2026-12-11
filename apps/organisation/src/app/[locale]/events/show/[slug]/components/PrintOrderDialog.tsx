@@ -21,6 +21,8 @@ import { Input, TextArea } from "@/components/shared/Inputs";
 import LoadingCircleSmall from "@/components/shared/LoadingCircleSmall";
 import { cn } from "@/lib/utils";
 import moncash from "@/assets/icons/moncash.svg";
+import natcash from "@/assets/icons/natcash.png";
+import { NATCASH_ENABLED } from "@/lib/paymentMethods";
 
 const stripePromise = loadStripe(
   process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!,
@@ -35,7 +37,7 @@ const MAX_DESIGN_BYTES = 8 * 1024 * 1024;
 const DESIGN_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 type Kind = "basic" | "custom";
-type PayMethod = "balance" | "moncash" | "stripe";
+type PayMethod = "balance" | "moncash" | "natcash" | "stripe";
 type Status =
   | "quote_requested"
   | "awaiting_payment"
@@ -349,7 +351,7 @@ export default function PrintOrderDialog({
         body: JSON.stringify({ method }),
       });
       const data = await res.json();
-      if (method === "moncash" && data.paymentURL) {
+      if ((method === "moncash" || method === "natcash") && data.paymentURL) {
         // External gateway: leave Next's router alone.
         window.location.href = data.paymentURL;
         return;
@@ -444,6 +446,22 @@ export default function PrintOrderDialog({
               </span>
               {busy === "moncash" ? <LoadingCircleSmall /> : <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />}
             </button>
+            {NATCASH_ENABLED && (
+              <button
+                type="button"
+                className={optionClass(false)}
+                disabled={busy !== null}
+                onClick={() => pay("natcash")}
+              >
+                <span className="flex items-center gap-[1.2rem]">
+                  <Image src={natcash} alt="NatCash" width={26} height={26} />
+                  <span className="font-medium text-[1.5rem] leading-8 text-deep-100">
+                    {t("pay_natcash")}
+                  </span>
+                </span>
+                {busy === "natcash" ? <LoadingCircleSmall /> : <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />}
+              </button>
+            )}
             <button
               type="button"
               className={optionClass(false)}
