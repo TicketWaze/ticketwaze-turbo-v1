@@ -331,7 +331,7 @@ export default function PassCheckout({
               onClick={() => setMethod("moncash")}
             >
               <div className="flex items-center gap-4">
-                <Image src={moncashLogo} alt="MonCash" />
+                <Image src={moncashLogo} alt="Moncash" />
                 <span className="font-semibold text-[1.6rem] leading-[2.2rem] text-deep-100">
                   {ct("payment.moncash")}
                 </span>
@@ -347,7 +347,7 @@ export default function PassCheckout({
                 <div className="flex items-center gap-4">
                   <Image
                     src={natcashLogo}
-                    alt="NatCash"
+                    alt="Natcash"
                     width={20}
                     height={21}
                   />

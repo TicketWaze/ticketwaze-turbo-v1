@@ -12,8 +12,8 @@
 
 export const SERVICE_FEE_RATE = 0.03; // 3% Ticketwaze service fee
 export const STRIPE_TX_FEE_RATE = 0.03; // 3% Stripe transaction fee
-export const MONCASH_TX_FEE_RATE = 0.025; // 2.5% MonCash transaction fee
-export const NATCASH_TX_FEE_RATE = 0.04; // 4% NatCash transaction fee (PlopPlop gateway)
+export const MONCASH_TX_FEE_RATE = 0.025; // 2.5% Moncash transaction fee
+export const NATCASH_TX_FEE_RATE = 0.04; // 4% Natcash transaction fee (PlopPlop gateway)
 export const PER_TICKET_FEE_USD = 1.49; // flat fee per ticket in USD
 
 /**
@@ -80,7 +80,7 @@ export function getPerTicketFee(
  * Below the top band the flat fee is not one line in a stack — it IS the whole
  * charge on top of the ticket. No 3% service fee, and no payment-processor
  * percentage on any route, so a 250 HTG ticket costs 300 HTG whether the buyer
- * pays by MonCash, NatCash, card or wallet. Ticketwaze carries the processor's
+ * pays by Moncash, Natcash, card or wallet. Ticketwaze carries the processor's
  * cut out of the flat; the organiser is credited the full base either way.
  *
  * Mirrors `htgFlatBandFee` in the API's `utils/pricing.ts`.
@@ -98,7 +98,7 @@ function htgFlatTotal(htgPrice: number): number | null {
 }
 
 /**
- * All-in MonCash price for one HTG ticket — the API's `calculateMoncashTotal`.
+ * All-in Moncash price for one HTG ticket — the API's `calculateMoncashTotal`.
  *
  *   (price + 3% service + flat per-ticket fee) × 1.025
  */
@@ -114,7 +114,7 @@ export function calculateMoncashTotalHTG(
 }
 
 /**
- * All-in NatCash price for one HTG ticket — the API's `calculateNatcashTotal`.
+ * All-in Natcash price for one HTG ticket — the API's `calculateNatcashTotal`.
  *
  *   (price + 3% service + flat per-ticket fee) × 1.025
  */
@@ -130,7 +130,7 @@ export function calculateNatcashTotalHTG(
 }
 
 /**
- * What NatCash really collects for an HTG amount: rounded UP to the next quarter
+ * What Natcash really collects for an HTG amount: rounded UP to the next quarter
  * gourde. The PlopPlop gateway only accepts whole gourdes and .25/.50/.75, so
  * the API charges the quarter above the order total (never less). Mirrors the
  * API's `natcashChargeAmount`, so the total quoted here is the one charged.
@@ -760,13 +760,13 @@ export const FEE_ROUTES: PaymentRoute[] = [
 /**
  * WHAT AN ADMIN ACTUALLY SETS — one schedule per provider.
  *
- * MonCash (2.5% ordinary processor rate), NatCash (4%), card and wallet are each
+ * Moncash (2.5% ordinary processor rate), Natcash (4%), card and wallet are each
  * priced from their own components. The wallet moves a balance that is already
  * inside Ticketwaze, so no processor takes a cut of it — it carries a service
  * fee and a flat fee, never a processor rate.
  *
- * MonCash and NatCash used to be one "mobile" group. An override saved back then
- * holds NatCash components equal to MonCash's, so it keeps pricing as it did.
+ * Moncash and Natcash used to be one "mobile" group. An override saved back then
+ * holds Natcash components equal to Moncash's, so it keeps pricing as it did.
  *
  * Mirrors `FEE_GROUPS` in the API's `utils/fee_override.ts`.
  */

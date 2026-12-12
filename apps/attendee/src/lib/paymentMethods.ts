@@ -1,7 +1,7 @@
 /**
  * Which payment methods are offered in the UI.
  *
- * A flag rather than deleted markup: nothing behind NatCash has been removed.
+ * A flag rather than deleted markup: nothing behind Natcash has been removed.
  * The API routes, the callback gateway and the settlement code are all intact,
  * so payments already in flight still complete, and turning it back on is
  * flipping this one line — not rebuilding a checkout button and re-deriving the
@@ -9,7 +9,7 @@
  */
 
 /**
- * NatCash is offered at checkout (collected through PlopPlop). Set to `false` to hide it.
+ * Natcash is offered at checkout (collected through PlopPlop). Set to `false` to hide it.
  *
  * Note the organisation app carries its own copy of this flag for the
  * subscription upgrade page; the two apps ship separately, so a single shared

@@ -36,7 +36,7 @@ function maskEmail(email: string | null | undefined) {
 
 /**
  * Payment (Figma 1832:49200 view / 1836:49597 edit): "Withdrawal Account" —
- * the bank details Figma shows, plus the MonCash and NatCash accounts the
+ * the bank details Figma shows, plus the Moncash and Natcash accounts the
  * withdrawal flow also pre-fills from — read-only until Edit. The header
  * offers "Create withdrawal pin" (popup, 1836:49812) or "Change withdrawal
  * pin", which emails a reset link and shows Reset Withdrawal Pin (1836:50310).

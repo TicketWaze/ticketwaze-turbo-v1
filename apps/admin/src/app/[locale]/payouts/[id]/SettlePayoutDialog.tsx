@@ -41,7 +41,7 @@ type Outcome = "successful" | "failed";
  *
  * What "successful" DOES depends on the method, and the copy has to be honest
  * about the difference:
- *   - bank / MonCash — the admin has already sent the money by hand, so this
+ *   - bank / Moncash — the admin has already sent the money by hand, so this
  *     records it and debits the balance.
  *   - Wise, not yet approved — confirms the recipient and adds them in Wise.
  *     NOBODY IS PAID by this. The transfer is made by hand afterwards.

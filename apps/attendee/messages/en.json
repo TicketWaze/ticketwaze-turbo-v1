@@ -738,7 +738,7 @@
         "date": "Date"
       },
       "method_bank": "Bank Transfer",
-      "method_moncash": "MonCash",
+      "method_moncash": "Moncash",
       "status_accepted": "Accepted",
       "status_pending": "Pending",
       "status_rejected": "Rejected",
@@ -752,7 +752,7 @@
         "account_name_label": "Account Name",
         "account_name_placeholder": "Full name on account",
         "account_number_label_bank": "Account Number",
-        "account_number_label_moncash": "MonCash Number",
+        "account_number_label_moncash": "Moncash Number",
         "account_number_placeholder_bank": "Bank account number",
         "account_number_placeholder_moncash": "e.g. 50940000000",
         "amount_label": "Amount ({currency})",
@@ -774,13 +774,13 @@
     },
     "cashout": {
       "trigger": "Withdrawal",
-      "title": "Withdraw to MonCash",
+      "title": "Withdraw to Moncash",
       "available_label": "Available Balance",
-      "moncash_number_label": "MonCash Number",
+      "moncash_number_label": "Moncash Number",
       "moncash_number_placeholder": "E.g. 50912345678",
       "amount_label": "Amount to withdraw (HTG)",
       "use_max": "Use full balance",
-      "disclaimer": "The amount will be transferred directly to your MonCash account. This operation is irreversible.",
+      "disclaimer": "The amount will be transferred directly to your Moncash account. This operation is irreversible.",
       "submit": "Confirm withdrawal",
       "submitting": "Processing…",
       "success": "Withdrawal completed successfully",
@@ -1040,8 +1040,8 @@
       "wallet": "Pay with Ticketwaze wallet",
       "card": "Pay with card",
       "paypal": "Pay with PayPal",
-      "moncash": "Pay with MonCash",
-      "natcash": "Pay with NatCash",
+      "moncash": "Pay with Moncash",
+      "natcash": "Pay with Natcash",
       "nopayment": "This activity is completely free of charge. No payment is required to complete your registration. Just continue to confirm your ticket and you’re all set.",
       "secured": "Your security matters to us. Every transaction is processed through encrypted channels and monitored in real time to prevent fraud and ensure your personal information remains protected. Our systems are supervised by trusted partners and comply with the highest industry standards for data and payment security.",
       "paymentType": "Select a payment provider",
@@ -1477,14 +1477,14 @@
   },
   "Metadata": {
     "siteTitle": "Ticketwaze | Events & Tickets in Haiti",
-    "siteDescription": "Discover concerts, parties, festivals, conferences and activities in Haiti, and buy your tickets online by card or MonCash on Ticketwaze.",
+    "siteDescription": "Discover concerts, parties, festivals, conferences and activities in Haiti, and buy your tickets online by card or Moncash on Ticketwaze.",
     "explore": {
       "title": "Events & Tickets in Haiti: Concerts, Parties, Festivals",
-      "description": "Find what’s on in Port-au-Prince, Cap-Haïtien, Les Cayes and across Haiti. Browse upcoming events and buy tickets online in seconds, by card or MonCash."
+      "description": "Find what’s on in Port-au-Prince, Cap-Haïtien, Les Cayes and across Haiti. Browse upcoming events and buy tickets online in seconds, by card or Moncash."
     },
     "event": {
       "tickets": "Tickets",
-      "fallbackDescription": "Get your tickets for {name} on Ticketwaze. Secure payment by card or MonCash, tickets on your phone."
+      "fallbackDescription": "Get your tickets for {name} on Ticketwaze. Secure payment by card or Moncash, tickets on your phone."
     }
   },
   "Notifications": {

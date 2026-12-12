@@ -13,7 +13,7 @@ import { cellClass, headClass } from "./financeParts";
  * Finance page: the money is in the balance above, this says where it came from.
  * Read-only; the hooks, their keys and every payment are in Settings › Ticketwaze
  * Pay. Only paid payments are listed, as Transactions lists only paid orders.
- * Each amount is in its payment's own currency (MonCash and NatCash charge in
+ * Each amount is in its payment's own currency (Moncash and Natcash charge in
  * gourdes, cards in dollars), whatever currency the figures above are shown in.
  */
 export default function FinancePayTable({ pay }: { pay: FinancePay }) {

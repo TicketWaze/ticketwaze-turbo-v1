@@ -45,7 +45,7 @@ export async function generateMetadata({
       "billetterie en ligne",
       "Port-au-Prince",
       "Cap-Haïtien",
-      "MonCash",
+      "Moncash",
     ],
     openGraph: {
       type: "website",

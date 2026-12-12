@@ -414,7 +414,7 @@ async function paintPayments(ctx: CanvasRenderingContext2D) {
   const r = 10;
   const pad = 10;
 
-  // forceAr overrides naturalWidth/naturalHeight — MonCash SVG declares width="20"
+  // forceAr overrides naturalWidth/naturalHeight — Moncash SVG declares width="20"
   // height="21" but its visible content rect is 20×12.676, true ratio ≈ 1.578:1
   const methods: Array<{ src: string; w: number; forceAr?: number }> = [
     { src: "/moncash.svg", w: 148, forceAr: 20 / 12.676 },

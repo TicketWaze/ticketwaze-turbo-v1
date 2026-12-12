@@ -59,7 +59,7 @@ export default function WithdrawalRequestDialog({
   function setField<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => {
       const next = { ...prev, [key]: value };
-      // MonCash is HTG only — reset currency and amount if switching to moncash with USD selected
+      // Moncash is HTG only — reset currency and amount if switching to moncash with USD selected
       if (
         key === "accountType" &&
         value === "moncash" &&
@@ -186,7 +186,7 @@ export default function WithdrawalRequestDialog({
             </div>
           </div>
 
-          {/* Currency selector — bank only; MonCash is always HTG */}
+          {/* Currency selector — bank only; Moncash is always HTG */}
           {form.accountType === "bank" && (
             <div className="flex flex-col gap-3">
               <span className="text-[1.3rem] leading-6 text-neutral-500 uppercase font-medium tracking-wide">

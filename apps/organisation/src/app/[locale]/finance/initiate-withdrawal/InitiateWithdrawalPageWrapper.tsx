@@ -97,7 +97,7 @@ export default function InitiateWithdrawalPageWrapper({
   const [pinModal, setPinModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  // MonCash, NatCash and cash settle in gourdes; a bank payout picks.
+  // Moncash, Natcash and cash settle in gourdes; a bank payout picks.
   const payCurrency: "HTG" | "USD" = method === "bank" ? bankCurrency : "HTG";
   const payAmount =
     payCurrency === "USD"

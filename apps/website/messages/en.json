@@ -8,18 +8,18 @@
   "Metadata": {
     "home": "Home",
     "title": "Ticketwaze | Event Tickets in Haiti: Concerts, Parties & Activities",
-    "description": "Find concerts, parties, festivals and activities in Haiti and buy tickets online by card or MonCash. Organisers: sell tickets, scan QR codes and get paid fast.",
+    "description": "Find concerts, parties, festivals and activities in Haiti and buy tickets online by card or Moncash. Organisers: sell tickets, scan QR codes and get paid fast.",
     "about": {
       "title": "About Us",
       "description": "Ticketwaze is the ticketing platform built for Haiti: events, activities and payments in one simple, secure place for attendees and organisers."
     },
     "attendee": {
       "title": "Buy Event Tickets Online: Concerts, Parties & Festivals",
-      "description": "Buy tickets for concerts, parties, festivals, classes and trips in Haiti in seconds. Pay by card or MonCash and keep every ticket on your phone."
+      "description": "Buy tickets for concerts, parties, festivals, classes and trips in Haiti in seconds. Pay by card or Moncash and keep every ticket on your phone."
     },
     "business": {
       "title": "Sell Tickets Online & Manage Your Events",
-      "description": "Create your event, sell tickets online with card and MonCash payments, scan QR tickets at the door and track sales in real time. Start for free."
+      "description": "Create your event, sell tickets online with card and Moncash payments, scan QR tickets at the door and track sales in real time. Start for free."
     },
     "contact": {
       "title": "Contact Us",
@@ -87,7 +87,7 @@
       "personal": {
         "title": "Personal",
         "item1": "Buy tickets in seconds",
-        "item2": "Pay with card or MonCash",
+        "item2": "Pay with card or Moncash",
         "item3": "Save tickets & activities",
         "item4": "Share and invite friends"
       },
@@ -131,7 +131,7 @@
       },
       "second": {
         "title": "Buy or sell tickets securely",
-        "description": "Purchase tickets for yourself or others using card or MonCash, or sell access with built-in fraud protection, payment encryption, and real-time confirmation."
+        "description": "Purchase tickets for yourself or others using card or Moncash, or sell access with built-in fraud protection, payment encryption, and real-time confirmation."
       },
       "third": {
         "title": "Manage everything from your account",
@@ -216,7 +216,7 @@
     "details1": {
       "title": "Where tickets, payments, and access come together",
       "first": {
-        "1": "Card and MonCash payments",
+        "1": "Card and Moncash payments",
         "2": "Buy for yourself or someone else",
         "3": "Instant confirmation",
         "4": "Downloadable tickets",
@@ -288,7 +288,7 @@
     "pay": {
       "title": "Accept payments on your own website or app",
       "first": {
-        "1": "MonCash, NatCash and card payments",
+        "1": "Moncash, Natcash and card payments",
         "2": "One hook per website or app",
         "3": "Secure checkout page for your customers",
         "4": "Webhook confirmation as soon as they pay",
@@ -303,7 +303,7 @@
       },
       "third": {
         "1": "Money lands in your Ticketwaze balance",
-        "2": "2.5% on MonCash, 4% on NatCash, 3.5% on card",
+        "2": "2.5% on Moncash, 4% on Natcash, 3.5% on card",
         "3": "Available to withdraw 3 days after each payment",
         "4": "Gross and net tracked for every hook",
         "title": "Get Paid"
