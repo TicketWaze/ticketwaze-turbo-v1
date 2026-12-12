@@ -154,7 +154,8 @@
         "organizers": "Organisateurs",
         "events": "Événements",
         "partners": "Partenaires",
-        "print_orders": "Commandes"
+        "print_orders": "Commandes",
+        "badges": "Badges"
       },
       "badge": "Admin",
       "settings": "Paramètres"
@@ -2764,5 +2765,73 @@
         "confirm": "Lancer l'impression"
       }
     }
+  },
+  "Badges": {
+    "title": "Badges",
+    "intro": "Badges QR pour les employés, membres et staff de Ticketwaze. Un badge ouvre toutes les activités : le scanner l'enregistre à l'entrée et à la sortie comme un billet, et vous pouvez le suspendre ou le révoquer à tout moment.",
+    "roles": {
+      "employee": "Employé",
+      "member": "Membre",
+      "staff": "Staff"
+    },
+    "status": {
+      "active": "Actif",
+      "suspended": "Suspendu",
+      "revoked": "Révoqué"
+    },
+    "expires": "Expire le",
+    "expired": "Expiré le",
+    "filters": {
+      "role_label": "Rôle",
+      "role": "Tous les rôles",
+      "status_label": "Statut",
+      "status": "Tous les statuts",
+      "search": "Rechercher par nom"
+    },
+    "actions": {
+      "create": "Nouveau badge",
+      "print": "Imprimer",
+      "print_selected": "Imprimer la sélection ({count})",
+      "select": "Sélectionner {name}",
+      "edit": "Modifier",
+      "suspend": "Suspendre",
+      "activate": "Activer",
+      "reissue": "Nouveau QR",
+      "revoke": "Révoquer"
+    },
+    "confirm": {
+      "revoke": "Révoquer le badge de {name} ? Cette action est définitive.",
+      "reissue": "Émettre un nouveau QR pour {name} ? L'ancien badge imprimé cessera de fonctionner immédiatement."
+    },
+    "form": {
+      "create_title": "Nouveau badge",
+      "edit_title": "Modifier le badge",
+      "full_name": "Nom complet",
+      "role": "Rôle",
+      "job_title": "Fonction (facultatif)",
+      "expires": "Expire le (facultatif)",
+      "choose_photo": "Choisir une photo",
+      "change_photo": "Changer la photo",
+      "photo_hint": "Une photo nette du visage. JPG, PNG ou WebP.",
+      "photo_required": "Ajoutez une photo pour le badge.",
+      "create": "Créer le badge",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…"
+    },
+    "print": {
+      "button": "Imprimer les badges",
+      "count": "{count} badge(s) prêt(s) à imprimer.",
+      "skipped": "Les badges suspendus et révoqués ne sont pas imprimés.",
+      "empty": "Aucun badge actif à imprimer."
+    },
+    "toasts": {
+      "saved": "Enregistré",
+      "error": "Une erreur est survenue"
+    },
+    "empty": "Aucun badge pour l'instant. Créez le premier pour un employé, un membre ou un staff.",
+    "no_results": "Aucun badge ne correspond à ces filtres.",
+    "load_error": "Impossible de charger les badges.",
+    "prev": "Précédent",
+    "next": "Suivant"
   }
 }
