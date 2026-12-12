@@ -877,13 +877,13 @@
     "payment_method": "Méthode de paiement",
     "payment_method_hint": "Choisissez comment vous souhaitez recevoir vos fonds",
     "bank_hint": "Virement direct vers votre compte bancaire",
-    "moncash_hint": "Retirez directement vers votre compte MonCash",
-    "moncash_details": "Détails MonCash",
-    "moncash_details_hint": "Saisissez le numéro MonCash pour recevoir vos fonds",
+    "moncash_hint": "Retirez directement vers votre compte Moncash",
+    "moncash_details": "Détails Moncash",
+    "moncash_details_hint": "Saisissez le numéro Moncash pour recevoir vos fonds",
     "moncash_account_name": "Nom du titulaire du compte",
-    "moncash_number": "Numéro de téléphone MonCash",
+    "moncash_number": "Numéro de téléphone Moncash",
     "moncash_number_hint": "Doit comporter exactement 8 chiffres (ex. 47123456)",
-    "saveMoncashInfo": "Mémoriser mon numéro MonCash",
+    "saveMoncashInfo": "Mémoriser mon numéro Moncash",
     "saveMoncashInfo_hint": "Conserver ce numéro pour votre prochain retrait",
     "amount": "Retrait",
     "amount_hint": "La totalité de votre solde disponible sera retirée. Pour un virement bancaire, choisissez la devise que vous souhaitez recevoir.",
@@ -909,8 +909,8 @@
       "bank_account_name": "Le nom du titulaire du compte est requis",
       "bank_account_number": "Le numéro de compte est requis",
       "moncash_account_name": "Le nom du titulaire du compte est requis",
-      "moncash_number": "Le numéro de téléphone MonCash est requis",
-      "moncash_number_invalid": "Le numéro MonCash doit comporter exactement 8 chiffres",
+      "moncash_number": "Le numéro de téléphone Moncash est requis",
+      "moncash_number_invalid": "Le numéro Moncash doit comporter exactement 8 chiffres",
       "wise_identifier_required": "Entrez le Wisetag du bénéficiaire",
       "wise_not_verified": "Vérifiez d'abord le Wisetag",
       "wise_name_not_confirmed": "Confirmez que le nom affiché correspond au bon compte Wise",
@@ -1113,13 +1113,13 @@
       },
       "snippet": {
         "title": "Créez votre premier paiement",
-        "description": "Exécutez ceci depuis votre serveur avec votre clé API. Les montants sont dans la devise de votre choix ; MonCash débite en gourdes, les cartes en dollars américains.",
+        "description": "Exécutez ceci depuis votre serveur avec votre clé API. Les montants sont dans la devise de votre choix ; Moncash débite en gourdes, les cartes en dollars américains.",
         "response": "La réponse contient un checkoutUrl : dirigez votre client vers cette adresse. Il revient sur votre returnUrl une fois le paiement effectué, et nous confirmons le paiement à votre webhook.",
         "guide": "Lire le guide complet du développeur (PDF)."
       },
       "provider": {
-        "moncash": "MonCash",
-        "natcash": "NatCash",
+        "moncash": "Moncash",
+        "natcash": "Natcash",
         "stripe": "Carte"
       },
       "status": {
@@ -1736,8 +1736,8 @@
         "resend_failed": "Impossible de renvoyer le billet. Réessayez.",
         "sending": "Envoi…",
         "methods": {
-          "moncash": "MonCash",
-          "natcash": "NatCash",
+          "moncash": "Moncash",
+          "natcash": "Natcash",
           "stripe": "Carte",
           "wallet": "Portefeuille",
           "free": "Gratuit"
@@ -1759,7 +1759,7 @@
       "order_print": "Commander des billets imprimés",
       "print_order": {
         "title": "Commander des billets imprimés",
-        "description": "Des billets imprimés pour cette activité, livrés chez vous. Payez par solde, MonCash ou carte.",
+        "description": "Des billets imprimés pour cette activité, livrés chez vous. Payez par solde, Moncash ou carte.",
         "tab_new": "Nouvelle commande",
         "tab_orders": "Mes commandes ({count})",
         "design": "Choisissez un design",
@@ -1788,8 +1788,8 @@
         "pay_description": "{quantity} billets imprimés, {total}.",
         "pay_balance": "Payer avec mon solde",
         "pay_balance_hint": "Prélevé sur votre solde disponible.",
-        "pay_moncash": "Payer avec MonCash",
-        "pay_natcash": "Payer avec NatCash",
+        "pay_moncash": "Payer avec Moncash",
+        "pay_natcash": "Payer avec Natcash",
         "pay_card": "Payer par carte",
         "pay_cash": "Payer en espèces",
         "cash_requested": "Demande reçue. Nous vous contacterons pour organiser le paiement en espèces.",
@@ -2710,7 +2710,7 @@
       },
       "finance": {
         "title": "Maîtrisez vos finances",
-        "description": "Suivez vos revenus, consultez l'historique détaillé de vos transactions et effectuez des demandes de retrait vers votre compte bancaire ou MonCash. Tout ce dont vous avez besoin est ici."
+        "description": "Suivez vos revenus, consultez l'historique détaillé de vos transactions et effectuez des demandes de retrait vers votre compte bancaire ou Moncash. Tout ce dont vous avez besoin est ici."
       },
       "team": {
         "title": "Constituez et gérez votre équipe",
@@ -2961,8 +2961,8 @@
         "bank_account_name": "Le nom du compte bancaire ne peut pas être vide",
         "bank_account_number": "Le numéro de compte bancaire ne peut pas être vide",
         "bank_incomplete": "Renseignez la banque, le numéro de compte et le titulaire.",
-        "moncash_invalid": "Saisissez le titulaire MonCash et un numéro à 8 chiffres.",
-        "natcash_invalid": "Saisissez le titulaire NatCash et un numéro à 8 chiffres.",
+        "moncash_invalid": "Saisissez le titulaire Moncash et un numéro à 8 chiffres.",
+        "natcash_invalid": "Saisissez le titulaire Natcash et un numéro à 8 chiffres.",
         "save": "Impossible d'enregistrer. Réessayez."
       },
       "bank": "Détails bancaires",
@@ -2993,8 +2993,8 @@
       "successDelete": "Informations bancaires supprimées avec succès",
       "cancel": "Annuler",
       "saved": "Coordonnées de paiement mises à jour",
-      "moncash": "MonCash",
-      "natcash": "NatCash",
+      "moncash": "Moncash",
+      "natcash": "Natcash",
       "holder_name": "Nom du titulaire",
       "wallet_number": "Numéro de téléphone (8 chiffres)",
       "change_pin_title": "Changer le code de retrait",
@@ -3033,7 +3033,7 @@
       "trial_badge": "Essai",
       "billed_via_stripe": "Facturé via Stripe",
       "billed_via_moncash": "Facturé via Mon Cash",
-      "billed_via_natcash": "Facturé via NatCash",
+      "billed_via_natcash": "Facturé via Natcash",
       "billed_trial": "Essai gratuit",
       "trial_cta": "Commencer l'essai gratuit de {days} jours",
       "trial_success": "Votre essai gratuit de {days} jours est maintenant actif !",
@@ -3072,7 +3072,7 @@
         "yearly": "Annuel",
         "stripe": "Carte bancaire",
         "moncash": "Mon Cash",
-        "natcash": "NatCash",
+        "natcash": "Natcash",
         "close": "Fermer"
       },
       "free": {
@@ -3127,8 +3127,8 @@
         "step_checkout": "Paiement sécurisé",
         "proceed": "Continuer",
         "upgrade": "Mettre à niveau",
-        "pay_moncash": "Payer avec MonCash",
-        "pay_natcash": "Payer avec NatCash",
+        "pay_moncash": "Payer avec Moncash",
+        "pay_natcash": "Payer avec Natcash",
         "pay_card": "Payer par carte",
         "secured": "Votre sécurité est notre priorité. Toutes les transactions sont effectuées via des canaux cryptés et sont surveillées en temps réel afin de prévenir toute fraude et de garantir la protection de vos informations personnelles. Nos systèmes sont supervisés par des partenaires de confiance et respectent les normes les plus strictes en matière de sécurité des paiements et des données.",
         "title": "Moyen de paiement",

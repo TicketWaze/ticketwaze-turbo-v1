@@ -44,7 +44,7 @@ export async function generateMetadata({
       "ticket sales",
       "online event ticketing",
       "ticket management",
-      "MonCash tickets",
+      "Moncash tickets",
       "billetterie en ligne",
     ],
     applicationName: "Ticketwaze",

@@ -89,20 +89,20 @@ Phases 1–3 deliver working single matches; season passes follow.
     - **Test**: `api/tmp/test_season_passes.mjs` (staging, 22 checks). Pass sales are simulated in SQL until the checkout exists.
   - Done 5 Nov 2026, pass checkout (`app/controllers/season_pass_payments_controller.ts`):
     - **Methods, same as events**:
-      - wallet, MonCash, NatCash and Stripe, signed in: `POST /season-passes/:passTypeId/payments/{wallet|moncash|natcash|stripe}`, with `GET /season-passes/stripe/finish/:sessionId`;
-      - MonCash, NatCash and Stripe as a guest: `/guest/season-passes/...`.
+      - wallet, Moncash, Natcash and Stripe, signed in: `POST /season-passes/:passTypeId/payments/{wallet|moncash|natcash|stripe}`, with `GET /season-passes/stripe/finish/:sessionId`;
+      - Moncash, Natcash and Stripe as a guest: `/guest/season-passes/...`.
       - Body: `{ quantity }` (1–10). Guests add `guest` and `discountCode`; members send the reduction headers.
-    - **Settlement**: MonCash and NatCash settle through the existing callbacks, which now dispatch `activityType === 'season'` to `finishSeasonPassGatewayPayment`. The mobile app's Stripe PaymentIntent flow waits for phase 8.
+    - **Settlement**: Moncash and Natcash settle through the existing callbacks, which now dispatch `activityType === 'season'` to `finishSeasonPassGatewayPayment`. The mobile app's Stripe PaymentIntent flow waits for phase 8.
     - **Pricing**: `planUniformCheckout` with the event fee schedule (`eventUnitCharge`). The buyer pays the fees, since a season has no absorb option. Discount codes and tokens work as for events.
     - **The pass**: one ticket row per pass under the season's activity id, with `seasonPassTypeId`, `ticketType` set to the pass name and a `PAS…` code. The confirmation email attaches each pass's QR code as PNG and PDF (`services/emails/season_passes.ts`).
     - **When seats are taken**:
       - The wallet and the Stripe return take them in the same transaction as the sale, as its first lock.
-      - MonCash and NatCash take them when the gateway confirms. A pending payment holds no seat, as for event tickets.
+      - Moncash and Natcash take them when the gateway confirms. A pending payment holds no seat, as for event tickets.
       - If seats ran out in between, the order fails and #logs gets a `SeasonPassPaidNotSeated` alert to refund the payer.
     - **Locking**: the organiser credit is an atomic increment. A read-then-lock version deadlocked two concurrent buyers through the share lock that the order insert's foreign key takes.
     - **Test**: `api/tmp/test_season_pass_checkout.mjs` (staging, 20 checks, passed 3 runs in a row).
       - Covered: a wallet purchase end to end (tickets, seats at both matches, pass stock, organiser pending balance, ledger, wallet debit), two buyers racing for the last seat (exactly one wins, and the loser keeps their money), refusals, and Stripe test-mode sessions for members and guests.
-      - Not covered: MonCash and NatCash are never called, because the local `.env` uses the live MonCash host. Their settlement shares the seat and credit code with the wallet. The rendered pass PDF hasn't been looked at.
+      - Not covered: Moncash and Natcash are never called, because the local `.env` uses the live Moncash host. Their settlement shares the seat and credit code with the wallet. The rendered pass PDF hasn't been looked at.
   - Done 5 Nov 2026, gate scanning and My tickets:
     - **Scanner** (`services/ticket_checking.ts`):
       - When no ticket of the event matches the scanned code, it looks for a pass of that match's season (a `Checkable` of kind `pass`). Only passes from a SUCCESSFUL order count, because a gateway pass is written before payment.
@@ -128,13 +128,13 @@ Phases 1–3 deliver working single matches; season passes follow.
     - **Not looked at**: the add-match pass step, which sits behind the wizard's required fields.
   - Done 5 Nov 2026, attendee buy flow (phase 4 complete):
     - **Season page**: a "Season passes" block above the fixtures, shown while a match is still to play. Each pass has its name, description, how many are left, its price, and "Buy" (or "Sold out").
-    - **Checkout** (`/explore/season/[slug]/checkout?pass=<id>`, `PassCheckout.tsx`): quantity (1–10, capped by stock), guest details when signed out, then MonCash / NatCash / card / wallet.
+    - **Checkout** (`/explore/season/[slug]/checkout?pass=<id>`, `PassCheckout.tsx`): quantity (1–10, capped by stock), guest details when signed out, then Moncash / Natcash / card / wallet.
       - Every total comes from the new public `GET /season-passes/:passTypeId/quote?quantity=`, which runs the same planner as the payment and applies the fee waiver when a bearer token is sent. No fee math lives in the browser.
-      - Card opens the embedded Stripe checkout. MonCash and NatCash go to the gateway and come back through the existing return pages, which follow the API's `redirectUrl`.
+      - Card opens the embedded Stripe checkout. Moncash and Natcash go to the gateway and come back through the existing return pages, which follow the API's `redirectUrl`.
       - The wallet pays immediately.
     - **Where buyers land**: account holders on `/upcoming/season/[slug]` (their QR), guests on the public season page. Stripe returns are `checkout/success/season/stripe` and `checkout/success/season/guest-stripe`.
     - **Checked** headless (FR, 390px and desktop, no overflow or console errors). Two wallet purchases went through the real UI, and the database showed the new orders and passes. The checkout test still passes.
-    - **Not covered**: real MonCash, NatCash and Stripe payments (the live MonCash host, and Stripe's test card wasn't driven). There is no discount-code field in the pass checkout yet (phase 7); the API already accepts codes.
+    - **Not covered**: real Moncash, Natcash and Stripe payments (the live Moncash host, and Stripe's test card wasn't driven). There is no discount-code field in the pass checkout yet (phase 7); the API already accepts codes.
   - Phase 4 is complete apart from the mobile app (phase 8).
 - **Phase 5 (printed season tickets): done 5 Nov 2026.**
   - `physical_tickets` gains `season_id`, `season_pass_type_id` and `bound_event_id` (migration 1785400000008). A season ticket has `season_id` set and `event_id` null, so the per-event printed records never count it.
@@ -175,10 +175,10 @@ Phases 1–3 deliver working single matches; season passes follow.
   - Admin › Activities: "Seasons" type filter; season rows link to the season page; "Season" labels in the Finance, Tickets and Payments type badges.
   - Test: `api/tmp/test_admin_seasons.mjs` (staging). Headless: `node tmp/ui_admin_print.mjs <outDir> season`.
 - **Phase 8 (mobile app): built 6 Nov 2026**, previewed in the app's web build; not yet run on a phone.
-  - App (`ticketwaze`, branch `feature/seasons`): Explore "Seasons" section; season page `events/season/[id]` (passes, upcoming and played matches, about, details, map); teams banner on match event pages; pass checkout `events/season/[id]/checkout` (quantity, guest details, card / MonCash / wallet, API-quoted totals, no discount field while phase 7 is paused); Upcoming "Season passes" section and pass screen `upcoming/season/[id]` (QR at full brightness, holder, pager, matches). Data in `lib/api/seasons.ts`; offline cache version 2.
-  - API (`feature/mobile-seasons`): card in the app pays through a PaymentIntent for the native sheet — `POST /mobile/season-passes/:passTypeId/payments/stripe` (and `/mobile/guest/...`), then `.../stripe/:paymentIntentId/complete`; the mobile Stripe webhook also settles pass intents. Web and app share `prepareCardPass` / `settleCardPass`. MonCash reuses the existing pass route with the app's idempotency key and `/mobile/orders/status/:key`.
+  - App (`ticketwaze`, branch `feature/seasons`): Explore "Seasons" section; season page `events/season/[id]` (passes, upcoming and played matches, about, details, map); teams banner on match event pages; pass checkout `events/season/[id]/checkout` (quantity, guest details, card / Moncash / wallet, API-quoted totals, no discount field while phase 7 is paused); Upcoming "Season passes" section and pass screen `upcoming/season/[id]` (QR at full brightness, holder, pager, matches). Data in `lib/api/seasons.ts`; offline cache version 2.
+  - API (`feature/mobile-seasons`): card in the app pays through a PaymentIntent for the native sheet — `POST /mobile/season-passes/:passTypeId/payments/stripe` (and `/mobile/guest/...`), then `.../stripe/:paymentIntentId/complete`; the mobile Stripe webhook also settles pass intents. Web and app share `prepareCardPass` / `settleCardPass`. Moncash reuses the existing pass route with the app's idempotency key and `/mobile/orders/status/:key`.
   - Tests: `api/tmp/test_mobile_pass_card.mjs` (Stripe test mode). Preview: `api/tmp/app_shots.mjs`.
-  - Not covered yet: card and MonCash on a device (needs the API deployed; no new native build needed).
+  - Not covered yet: card and Moncash on a device (needs the API deployed; no new native build needed).
 - **Local mail guard** (`api/start/mail_guard.ts`): with `MAIL_SKIP_TEST_RECIPIENTS=true` in a local `.env`, mail to `@resend.dev` test addresses and to team notification inboxes is dropped and logged, so test runs do not spend the email quota.
 
 ## Open questions

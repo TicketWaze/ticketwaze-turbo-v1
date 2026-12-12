@@ -164,7 +164,7 @@ export default function SubscriptionUpgradePageContent({
     organisationSubscriptions.find((s) => s.status === "CANCELED");
   const isOnTrial = activeSub?.isTrial === true;
 
-  // Being on a plan is not the same as that plan renewing itself. A MonCash
+  // Being on a plan is not the same as that plan renewing itself. A Moncash
   // period never renews, and a cancelled card subscription stops at its end date
   // — in both cases the organisation still has days left, still reads as "pro",
   // and still needs a way to buy the next period. Only a card subscription that
@@ -235,7 +235,7 @@ export default function SubscriptionUpgradePageContent({
 
   // Mobile wallets: buy one period up front and redirect to the gateway (like
   // attendee checkout). The gateway sends the organiser back through the payment
-  // app, which settles the membership and returns them here. MonCash and NatCash
+  // app, which settles the membership and returns them here. Moncash and Natcash
   // differ only in the endpoint, so they share this.
   async function payWithWallet(wallet: "moncash" | "natcash") {
     if (!selectedPlan || processing) return;
@@ -495,7 +495,7 @@ export default function SubscriptionUpgradePageContent({
                   disabled={processing !== null}
                 >
                   <div className="flex items-center gap-4">
-                    <Image src={moncash} alt="MonCash" />
+                    <Image src={moncash} alt="Moncash" />
                     <span className="font-semibold text-[1.6rem] leading-[2.2rem] text-deep-100">
                       {t("payment.pay_moncash")}
                     </span>
@@ -516,7 +516,7 @@ export default function SubscriptionUpgradePageContent({
                     <div className="flex items-center gap-4">
                       <Image
                         src={natcash}
-                        alt="NatCash"
+                        alt="Natcash"
                         width={20}
                         height={21}
                       />

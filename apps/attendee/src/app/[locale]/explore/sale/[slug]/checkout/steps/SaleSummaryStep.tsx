@@ -40,10 +40,10 @@ function PaymentMethodDisplay({
         <MoneyRecive size="18" color="#0d0d0d" variant="Bulk" />
       )}
       {type === "moncash" && (
-        <Image src={moncash} alt="MonCash" className="h-[1.8rem] w-auto" />
+        <Image src={moncash} alt="Moncash" className="h-[1.8rem] w-auto" />
       )}
       {type === "natcash" && (
-        <Image src={natcash} alt="NatCash" className="h-[1.8rem] w-auto" />
+        <Image src={natcash} alt="Natcash" className="h-[1.8rem] w-auto" />
       )}
       {type === "card" && <Card size="18" color="#0d0d0d" variant="Bulk" />}
       <span className="text-[1.5rem] font-medium text-deep-100">{label}</span>
@@ -90,9 +90,9 @@ export default function SaleSummaryStep({
     method === "wallet"
       ? ct("payment.wallet")
       : method === "moncash"
-        ? "MonCash"
+        ? "Moncash"
         : method === "natcash"
-          ? "NatCash"
+          ? "Natcash"
           : method === "card"
             ? ct("payment.card")
             : "";

@@ -47,21 +47,21 @@ type ComponentInputs = { service: string; flat: string; processor: string };
 /**
  * ONE SCHEDULE PER PROVIDER.
  *
- * MonCash and NatCash are set separately: their ordinary processor rates differ
+ * Moncash and Natcash are set separately: their ordinary processor rates differ
  * (2.5% and 4%), so one shared set would misprice one of them. The wallet is
  * its own group because it has no processor fee at all — see
  * `GROUPS_WITH_PROCESSOR`.
  */
 const GROUP_LABELS: Record<FeeGroup, string> = {
-  moncash: "MonCash",
-  natcash: "NatCash",
+  moncash: "Moncash",
+  natcash: "Natcash",
   card: "Card",
   wallet: "Wallet",
 };
 
 const GROUP_HINTS: Record<FeeGroup, string> = {
-  moncash: "MonCash mobile-money payments.",
-  natcash: "NatCash mobile-money payments.",
+  moncash: "Moncash mobile-money payments.",
+  natcash: "Natcash mobile-money payments.",
   card: "Stripe card payments.",
   wallet:
     "A wallet payment moves a Ticketwaze balance, so no processor takes a cut.",
@@ -70,8 +70,8 @@ const GROUP_HINTS: Record<FeeGroup, string> = {
 /**
  * A WALLET PAYMENT HAS NO PROCESSOR FEE.
  *
- * It moves a balance that is already inside Ticketwaze — there is no MonCash,
- * NatCash or Stripe on the other side to pay. So the wallet group offers a
+ * It moves a balance that is already inside Ticketwaze — there is no Moncash,
+ * Natcash or Stripe on the other side to pay. So the wallet group offers a
  * service fee and a flat fee only, and its processor rate is always zero,
  * including when one set of values is shared across every provider.
  */
@@ -138,7 +138,7 @@ function eachGroup<T>(make: (group: FeeGroup) => T): Record<FeeGroup, T> {
  *   custom    — a service %, a flat fee and a processor % per provider, or one
  *               set for every provider when the toggle is on
  *
- * Each provider is priced separately — MonCash, NatCash, card and wallet,
+ * Each provider is priced separately — Moncash, Natcash, card and wallet,
  * which has no processor fee to set. See `GROUP_LABELS` and
  * `GROUPS_WITH_PROCESSOR`.
  *
@@ -254,7 +254,7 @@ export default function FeesHandlerDialog({
       // Splitting: every group starts from the shared set.
       setGroupInputs(eachGroup(() => ({ ...allInputs })));
     } else {
-      // Merging: MonCash's values become everyone's.
+      // Merging: Moncash's values become everyone's.
       setAllInputs({ ...groupInputs.moncash });
     }
     setSameForAll(!sameForAll);
@@ -483,7 +483,7 @@ export default function FeesHandlerDialog({
                       </span>
                       <span className="text-[1.25rem] text-neutral-500">
                         {sameForAll
-                          ? "MonCash, NatCash, card and wallet all charge the values below."
+                          ? "Moncash, Natcash, card and wallet all charge the values below."
                           : "Each payment method has its own values."}
                       </span>
                     </span>

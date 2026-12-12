@@ -71,7 +71,7 @@ export function getTransactionFeeRate(paymentType: PaymentType): number {
  *   serviceFee    = 3% × price
  *   platformFee   = getPerTicketFee(price)
  *   transactionFee = txRate × (price + serviceFee + platformFee)
- *                    (3% Stripe | 2.5% MonCash | 4% NatCash | 0% Wallet)
+ *                    (3% Stripe | 2.5% Moncash | 4% Natcash | 0% Wallet)
  *   line total    = (price + serviceFee + platformFee) × (1 + txRate)
  *
  * TWO WAYS THE TOTAL COLLAPSES TO THE SUBTOTAL, and they are not the same
@@ -229,9 +229,9 @@ export function calculateFeeBreakdown(
    * is the same clamp the API applies.
    */
   /**
-   * NatCash collects whole gourdes and quarters only, so the API charges the
+   * Natcash collects whole gourdes and quarters only, so the API charges the
    * quarter above the order total. Quoting that figure keeps the total on screen
-   * equal to what NatCash asks for. Only an HTG cart paid with NatCash: a USD
+   * equal to what Natcash asks for. Only an HTG cart paid with Natcash: a USD
    * activity is converted to gourdes on the server and never shown in HTG.
    */
   const chargedAs = (amount: number) =>

@@ -8,18 +8,18 @@
   "Metadata": {
     "home": "Accueil",
     "title": "Ticketwaze | Billetterie en ligne en Haïti : concerts, soirées, activités",
-    "description": "Trouvez concerts, soirées, festivals et activités en Haïti et achetez vos billets en ligne par carte ou MonCash. Organisateurs : vendez vos billets et soyez payés vite.",
+    "description": "Trouvez concerts, soirées, festivals et activités en Haïti et achetez vos billets en ligne par carte ou Moncash. Organisateurs : vendez vos billets et soyez payés vite.",
     "about": {
       "title": "À propos",
       "description": "Ticketwaze est la plateforme de billetterie pensée pour Haïti : événements, activités et paiements réunis dans un espace simple et sécurisé."
     },
     "attendee": {
       "title": "Achetez vos billets en ligne : concerts, soirées, festivals",
-      "description": "Achetez en quelques secondes vos billets de concerts, soirées, festivals, cours et sorties en Haïti. Payez par carte ou MonCash, billets sur votre téléphone."
+      "description": "Achetez en quelques secondes vos billets de concerts, soirées, festivals, cours et sorties en Haïti. Payez par carte ou Moncash, billets sur votre téléphone."
     },
     "business": {
       "title": "Vendez vos billets en ligne et gérez vos événements",
-      "description": "Créez votre événement, vendez vos billets en ligne par carte et MonCash, scannez les billets QR à l'entrée et suivez vos ventes en temps réel. Gratuit pour commencer."
+      "description": "Créez votre événement, vendez vos billets en ligne par carte et Moncash, scannez les billets QR à l'entrée et suivez vos ventes en temps réel. Gratuit pour commencer."
     },
     "contact": {
       "title": "Nous contacter",
@@ -87,7 +87,7 @@
       "personal": {
         "title": "Particuliers",
         "item1": "Achetez vos billets en quelques secondes",
-        "item2": "Payez par carte ou via MonCash",
+        "item2": "Payez par carte ou via Moncash",
         "item3": "Enregistrez vos billets et activités",
         "item4": "Partagez et invitez vos amis"
       },
@@ -131,7 +131,7 @@
       },
       "second": {
         "title": "Acheter ou vendre des billets en toute sécurité",
-        "description": "Achetez des billets pour vous ou vos proches avec carte ou MonCash, ou vendez vos accès grâce à une protection antifraude intégrée, un chiffrement des paiements et une confirmation instantanée."
+        "description": "Achetez des billets pour vous ou vos proches avec carte ou Moncash, ou vendez vos accès grâce à une protection antifraude intégrée, un chiffrement des paiements et une confirmation instantanée."
       },
       "third": {
         "title": "Tout gérer depuis votre compte",
@@ -216,7 +216,7 @@
     "details1": {
       "title": "Là où billets, paiements et accès se réunissent",
       "first": {
-        "1": "Paiement par carte ou MonCash",
+        "1": "Paiement par carte ou Moncash",
         "2": "Achetez pour vous ou pour un proche",
         "3": "Confirmation instantanée",
         "4": "Billets téléchargeables",
@@ -288,7 +288,7 @@
     "pay": {
       "title": "Encaissez sur votre propre site ou application",
       "first": {
-        "1": "Paiements MonCash, NatCash et par carte",
+        "1": "Paiements Moncash, Natcash et par carte",
         "2": "Un hook par site ou application",
         "3": "Page de paiement sécurisée pour vos clients",
         "4": "Confirmation par webhook dès qu’ils paient",
@@ -303,7 +303,7 @@
       },
       "third": {
         "1": "L’argent arrive sur votre solde Ticketwaze",
-        "2": "2,5 % sur MonCash, 4 % sur NatCash, 3,5 % sur carte",
+        "2": "2,5 % sur Moncash, 4 % sur Natcash, 3,5 % sur carte",
         "3": "Retirable 3 jours après chaque paiement",
         "4": "Brut et net suivis pour chaque hook",
         "title": "Être payé"

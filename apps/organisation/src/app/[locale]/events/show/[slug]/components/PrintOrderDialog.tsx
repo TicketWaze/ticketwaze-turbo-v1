@@ -76,7 +76,7 @@ const STATUS_STYLE: Record<Status, string> = {
  *
  * Two kinds of order. BASIC is the platform's own ticket, built from the
  * activity's information, at a flat price per ticket and paid at once (balance,
- * MonCash or card). CUSTOM is the organisation's own shape, colours or design:
+ * Moncash or card). CUSTOM is the organisation's own shape, colours or design:
  * it describes what it wants, an admin quotes a price, and only then does it
  * pay. Either way the tickets are delivered to the address given here, and the
  * team arranges the hand-over on WhatsApp.
@@ -96,7 +96,7 @@ export default function PrintOrderDialog({
   focusOrderId?: string | null;
   /** Landing from Stripe: settle the order with this checkout session. */
   stripeSessionId?: string | null;
-  /** MonCash sent the member back with `payment=failed`. */
+  /** Moncash sent the member back with `payment=failed`. */
   paymentFailed?: boolean;
 }) {
   const t = useTranslations("Events.single_event.print_order");
@@ -163,7 +163,7 @@ export default function PrintOrderDialog({
     if (open && session?.user.accessToken) load();
   }, [open, session?.user.accessToken, load]);
 
-  // Back from MonCash with a refused payment.
+  // Back from Moncash with a refused payment.
   useEffect(() => {
     if (!open || !focusOrderId || !paymentFailed) return;
     toast.error(t("payment_failed"));
@@ -428,7 +428,7 @@ export default function PrintOrderDialog({
               onClick={() => pay("moncash")}
             >
               <span className="flex items-center gap-[1.2rem]">
-                <Image src={moncash} alt="MonCash" />
+                <Image src={moncash} alt="Moncash" />
                 <span className="font-medium text-[1.5rem] leading-8 text-deep-100">
                   {t("pay_moncash")}
                 </span>
@@ -443,7 +443,7 @@ export default function PrintOrderDialog({
                 onClick={() => pay("natcash")}
               >
                 <span className="flex items-center gap-[1.2rem]">
-                  <Image src={natcash} alt="NatCash" width={26} height={26} />
+                  <Image src={natcash} alt="Natcash" width={26} height={26} />
                   <span className="font-medium text-[1.5rem] leading-8 text-deep-100">
                     {t("pay_natcash")}
                   </span>

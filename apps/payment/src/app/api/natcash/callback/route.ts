@@ -1,9 +1,9 @@
 /**
- * NatCash return gateway.
+ * Natcash return gateway.
  *
- * NatCash is collected through PlopPlop. This is the single return URL
+ * Natcash is collected through PlopPlop. This is the single return URL
  * (`lien_retour`) set on our PlopPlop merchant account — it accepts only one, so
- * it must serve every kind of NatCash purchase and carry no per-transaction
+ * it must serve every kind of Natcash purchase and carry no per-transaction
  * information in its path. Everything needed comes back in the redirect's own
  * parameters (statut, id_transaction, refference_id). They are unsigned: the API
  * only uses them to know which payment to verify with PlopPlop.
@@ -15,7 +15,7 @@
  *
  * The work itself belongs to the API, which holds the signing secrets and the
  * orders: this only relays the parameters and follows the `redirectUrl` it gets
- * back, the same contract the MonCash gateway page uses.
+ * back, the same contract the Moncash gateway page uses.
  */
 
 interface CallbackResult {
@@ -27,7 +27,7 @@ const fallbackUrl = () =>
   `${process.env.NEXT_PUBLIC_ATTENDEE_URL}/explore`;
 
 /**
- * Pulls the callback parameters out of wherever NatCash put them. A browser
+ * Pulls the callback parameters out of wherever Natcash put them. A browser
  * redirect carries them in the query string; a server-to-server POST may send
  * JSON or form-encoded, so all three are read and the body wins.
  */

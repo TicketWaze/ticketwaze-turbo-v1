@@ -305,7 +305,7 @@ export default function CheckoutFlow({
    *
    * A cart is all-free or all-paid, never both. Mixing them would mean a
    * zero-value line item at Stripe (which refuses amounts under its minimum) or
-   * a zero-gourde MonCash/NatCash transaction, and it would let the free tier's
+   * a zero-gourde Moncash/Natcash transaction, and it would let the free tier's
    * one-per-person rule be sidestepped by hiding a free seat behind a paid one.
    * The API refuses a mixed cart on every payment route; `selectionIsMixed`
    * exists so the buyer is told at selection time instead of at the pay button.
@@ -583,7 +583,7 @@ export default function CheckoutFlow({
     }));
   }
 
-  // MonCash and NatCash are the same flow — create the order, then hand the payer
+  // Moncash and Natcash are the same flow — create the order, then hand the payer
   // to the wallet's own hosted page — so they share one function and differ only
   // in the endpoint segment.
   async function WalletGatewayPayment(provider: "moncash" | "natcash") {

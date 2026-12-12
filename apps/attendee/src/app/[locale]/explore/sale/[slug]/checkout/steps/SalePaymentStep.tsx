@@ -14,7 +14,7 @@ import type { SalePaymentMethod } from "../saleCheckout.types";
  * The same four options the event flow offers, in the same order and the same
  * markup, because they are the same decision. Every method is available for
  * every product: a USD-priced product is charged against its registered HTG
- * price when paid in gourdes, so MonCash and NatCash are never unavailable.
+ * price when paid in gourdes, so Moncash and Natcash are never unavailable.
  */
 export default function SalePaymentStep({
   delta,
@@ -51,7 +51,7 @@ export default function SalePaymentStep({
           onClick={() => onSelect("moncash")}
         >
           <div className="flex items-center gap-4">
-            <Image src={moncashLogo} alt="MonCash" />
+            <Image src={moncashLogo} alt="Moncash" />
             <span className="font-semibold text-[1.6rem] leading-[2.2rem] text-deep-100">
               {ct("payment.moncash")}
             </span>

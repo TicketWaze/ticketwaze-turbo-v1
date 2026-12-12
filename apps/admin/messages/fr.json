@@ -375,8 +375,8 @@
         "RESEND_ADMIN_DAILY": "La limite quotidienne de renvois des admins est atteinte. Réessayez dans {minutes} min."
       },
       "payment_methods": {
-        "moncash": "MonCash",
-        "natcash": "NatCash",
+        "moncash": "Moncash",
+        "natcash": "Natcash",
         "stripe": "Carte",
         "wallet": "Portefeuille",
         "free": "Gratuit"
@@ -773,10 +773,10 @@
         "bankName": "Nom de la banque",
         "accountName": "Nom du compte",
         "accountNumber": "Numéro de compte",
-        "moncashName": "Nom du compte MonCash",
-        "moncashNumber": "Numéro MonCash",
-        "natcashName": "Nom du compte NatCash",
-        "natcashNumber": "Numéro NatCash",
+        "moncashName": "Nom du compte Moncash",
+        "moncashNumber": "Numéro Moncash",
+        "natcashName": "Nom du compte Natcash",
+        "natcashNumber": "Numéro Natcash",
         "plan": "Forfait",
         "planPrice": "Prix du forfait",
         "planDescription": "Description du forfait",
@@ -945,10 +945,10 @@
     },
     "summary": {
       "total_earned": "Total gagné",
-      "moncash_earned": "Gagné via MonCash",
+      "moncash_earned": "Gagné via Moncash",
       "stripe_earned": "Gagné via Stripe",
       "total_net": "Gain net (est.)",
-      "moncash_net": "Net MonCash (est.)",
+      "moncash_net": "Net Moncash (est.)",
       "stripe_net": "Net Stripe (est.)",
       "includes_subscriptions": "Dont {amount} USD d'abonnements"
     },
@@ -1824,7 +1824,7 @@
         "date": "Date"
       },
       "method_bank": "Virement bancaire",
-      "method_moncash": "MonCash",
+      "method_moncash": "Moncash",
       "status_accepted": "Accepté",
       "status_pending": "En attente",
       "status_rejected": "Refusé",
@@ -1840,7 +1840,7 @@
       "accept": "Accepter",
       "reject": "Refuser",
       "method_bank": "Virement bancaire",
-      "method_moncash": "MonCash",
+      "method_moncash": "Moncash",
       "cards": {
         "user": "Utilisateur",
         "no_user": "Aucune donnée utilisateur disponible.",
@@ -1855,7 +1855,7 @@
         "bank_name": "Nom de la banque",
         "account_name": "Nom du compte",
         "account_number": "Numéro de compte",
-        "moncash_number": "Numéro MonCash",
+        "moncash_number": "Numéro Moncash",
         "amount": "Montant",
         "reference": "Référence",
         "date": "Date"
@@ -2444,8 +2444,8 @@
     },
     "methods": {
       "bank": "Banque",
-      "moncash": "MonCash",
-      "natcash": "NatCash",
+      "moncash": "Moncash",
+      "natcash": "Natcash",
       "wise": "Wise",
       "cash": "Espèces"
     },
@@ -2477,7 +2477,7 @@
     "title": "Partenaires",
     "intro": "Paiements encaissés par Ticketwaze Pay pour le compte de nos partenaires et des organisations qui l’utilisent. Cet argent leur revient : il n’est compté ni dans Paiements, ni dans Finances, ni dans Analyses.",
     "collected": "Encaissé pour {name}",
-    "breakdown": "{count, plural, =0 {Aucun paiement} one {# paiement} other {# paiements}} · MonCash {moncash} · Carte {stripe}",
+    "breakdown": "{count, plural, =0 {Aucun paiement} one {# paiement} other {# paiements}} · Moncash {moncash} · Carte {stripe}",
     "unnotified": "{count, plural, one {# paiement payé} other {# paiements payés}} pas encore confirmé(s) au partenaire",
     "inactive": "Désactivé",
     "not_notified": "Partenaire pas encore notifié",
@@ -2499,9 +2499,9 @@
       "CANCELLED": "ANNULÉ"
     },
     "provider": {
-      "moncash": "MonCash",
+      "moncash": "Moncash",
       "stripe": "Carte",
-      "natcash": "NatCash"
+      "natcash": "Natcash"
     },
     "purpose": {
       "admission_fee": "Frais d’admission"
@@ -2700,8 +2700,8 @@
       },
       "payment": {
         "balance": "Solde de l'organisation",
-        "moncash": "MonCash",
-        "natcash": "NatCash",
+        "moncash": "Moncash",
+        "natcash": "Natcash",
         "stripe": "Carte",
         "cash": "Espèces"
       },

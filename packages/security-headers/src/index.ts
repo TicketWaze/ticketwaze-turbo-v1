@@ -53,7 +53,7 @@ export type CspOptions = {
   frameSrc?: string[];
   /** Extra font hosts. */
   fontSrc?: string[];
-  /** Extra form POST targets (MonCash/Kobara redirects...). */
+  /** Extra form POST targets (Moncash/Kobara redirects...). */
   formAction?: string[];
   /** Where the browser POSTs violation reports. */
   reportUri?: string;

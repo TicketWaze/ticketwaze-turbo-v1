@@ -7,7 +7,7 @@ import PurchaseSuccess, {
 } from "@/components/PurchaseSuccess";
 
 /**
- * MonCash return handler (attendee-hosted variant). Settles the transaction via
+ * Moncash return handler (attendee-hosted variant). Settles the transaction via
  * the public finish endpoint and follows the `redirectUrl` the API returns —
  * the exact same contract the payment-app gateway uses, so both return targets
  * behave identically. The endpoint is idempotent, so a refresh/replay is safe.

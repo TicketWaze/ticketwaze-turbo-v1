@@ -52,7 +52,7 @@ export const PAYOUT_BADGE: Record<string, string> = {
 const OPEN = ["PENDING", "APPROVED"];
 const METHODS = ["bank", "moncash", "natcash", "wise", "cash"];
 
-/** "Sogebank", or the method when there is no bank (MonCash, Wise…). */
+/** "Sogebank", or the method when there is no bank (Moncash, Wise…). */
 export function bankLabel(row: PayoutRow, t: (key: string) => string) {
   if (row.bankName) return row.bankName;
   const method = row.accountType?.toLowerCase();

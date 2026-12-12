@@ -782,7 +782,7 @@
         "date": "Date"
       },
       "method_bank": "Virement bancaire",
-      "method_moncash": "MonCash",
+      "method_moncash": "Moncash",
       "status_accepted": "Accepté",
       "status_pending": "En attente",
       "status_rejected": "Refusé",
@@ -796,7 +796,7 @@
         "account_name_label": "Nom du compte",
         "account_name_placeholder": "Nom complet sur le compte",
         "account_number_label_bank": "Numéro de compte",
-        "account_number_label_moncash": "Numéro MonCash",
+        "account_number_label_moncash": "Numéro Moncash",
         "account_number_placeholder_bank": "Numéro de compte bancaire",
         "account_number_placeholder_moncash": "ex. 50940000000",
         "amount_label": "Montant ({currency})",
@@ -818,13 +818,13 @@
     },
     "cashout": {
       "trigger": "Retrait",
-      "title": "Retrait vers MonCash",
+      "title": "Retrait vers Moncash",
       "available_label": "Solde disponible",
-      "moncash_number_label": "Numéro MonCash",
+      "moncash_number_label": "Numéro Moncash",
       "moncash_number_placeholder": "Ex : 50912345678",
       "amount_label": "Montant à retirer (HTG)",
       "use_max": "Utiliser le solde total",
-      "disclaimer": "Le montant sera transféré directement sur votre compte MonCash. Cette opération est irréversible.",
+      "disclaimer": "Le montant sera transféré directement sur votre compte Moncash. Cette opération est irréversible.",
       "submit": "Confirmer le retrait",
       "submitting": "Traitement en cours…",
       "success": "Retrait effectué avec succès",
@@ -1084,8 +1084,8 @@
       "wallet": "Portefeuille Ticketwaze",
       "card": "Payer par carte",
       "paypal": "Payer avec PayPal",
-      "moncash": "Payer avec MonCash",
-      "natcash": "Payer avec NatCash",
+      "moncash": "Payer avec Moncash",
+      "natcash": "Payer avec Natcash",
       "nopayment": "Cette activité est entièrement gratuit. Aucun paiement n'est requis pour finaliser votre inscription. Continuez simplement pour confirmer votre billet et le tour est joué.",
       "secured": "Votre sécurité est notre priorité. Toutes les transactions sont effectuées via des canaux cryptés et sont surveillées en temps réel afin de prévenir toute fraude et de garantir la protection de vos informations personnelles. Nos systèmes sont supervisés par des partenaires de confiance et respectent les normes les plus strictes en matière de sécurité des paiements et des données.",
       "paymentType": "Sélétionner un moyen de paiement",
@@ -1521,14 +1521,14 @@
   },
   "Metadata": {
     "siteTitle": "Ticketwaze | Événements et billets en Haïti",
-    "siteDescription": "Découvrez concerts, soirées, festivals, conférences et activités en Haïti, et achetez vos billets en ligne par carte ou MonCash sur Ticketwaze.",
+    "siteDescription": "Découvrez concerts, soirées, festivals, conférences et activités en Haïti, et achetez vos billets en ligne par carte ou Moncash sur Ticketwaze.",
     "explore": {
       "title": "Événements et billets en Haïti : concerts, soirées, festivals",
-      "description": "Découvrez ce qui se passe à Port-au-Prince, au Cap-Haïtien, aux Cayes et partout en Haïti. Parcourez les événements à venir et achetez vos billets en ligne en quelques secondes, par carte ou MonCash."
+      "description": "Découvrez ce qui se passe à Port-au-Prince, au Cap-Haïtien, aux Cayes et partout en Haïti. Parcourez les événements à venir et achetez vos billets en ligne en quelques secondes, par carte ou Moncash."
     },
     "event": {
       "tickets": "Billets",
-      "fallbackDescription": "Prenez vos billets pour {name} sur Ticketwaze. Paiement sécurisé par carte ou MonCash, billets sur votre téléphone."
+      "fallbackDescription": "Prenez vos billets pour {name} sur Ticketwaze. Paiement sécurisé par carte ou Moncash, billets sur votre téléphone."
     }
   },
   "Notifications": {
