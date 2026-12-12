@@ -125,6 +125,19 @@ export default function PrintOrderDetail({ order }: { order: PrintOrderFull | nu
             trigger={<ButtonPrimary className={size}>{t("quote")}</ButtonPrimary>}
           />
         )}
+        {order.status === "awaiting_payment" && order.paymentMethod === "cash" && (
+          <ButtonPrimary
+            className={size}
+            disabled={busy !== null}
+            onClick={() => {
+              if (window.confirm(t("confirm_cash_prompt"))) {
+                post("confirm-cash", `/print-orders/${order.orderId}/confirm-cash`, {});
+              }
+            }}
+          >
+            {busy === "confirm-cash" ? <LoadingCircleSmall /> : t("confirm_cash")}
+          </ButtonPrimary>
+        )}
         {order.batchId && (
           <ButtonNeutral className={size} disabled={busy !== null} onClick={downloadPdf}>
             {busy === "pdf" ? <LoadingCircleSmall /> : t("download_pdf")}
@@ -195,6 +208,12 @@ export default function PrintOrderDetail({ order }: { order: PrintOrderFull | nu
         </h2>
         <div className="hidden md:flex gap-3 items-center shrink-0">{actions(false)}</div>
       </div>
+
+      {order.status === "awaiting_payment" && order.paymentMethod === "cash" && (
+        <p className="rounded-[1.5rem] bg-amber-50 px-6 py-4 text-[1.4rem] leading-8 text-amber-700">
+          {t("cash_waiting")}
+        </p>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
         <Card title={t("cards.organisation")}>

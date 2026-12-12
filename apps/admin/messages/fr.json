@@ -2690,6 +2690,9 @@
         "printing": "Passer en impression",
         "delivered": "Marquer comme livrée"
       },
+      "confirm_cash": "Confirmer la réception des espèces",
+      "confirm_cash_prompt": "Confirmez-vous avoir reçu les espèces pour cette commande ? Cela crée le tirage et compte le paiement dans les Finances.",
+      "cash_waiting": "L'organisation a choisi de payer en espèces. Contactez-la sur WhatsApp, récupérez l'argent, puis confirmez ici.",
       "cancel": "Annuler la commande",
       "kind": {
         "basic": "Billet standard",
@@ -2698,7 +2701,9 @@
       "payment": {
         "balance": "Solde de l'organisation",
         "moncash": "MonCash",
-        "stripe": "Carte"
+        "natcash": "NatCash",
+        "stripe": "Carte",
+        "cash": "Espèces"
       },
       "cards": {
         "organisation": "Organisation",

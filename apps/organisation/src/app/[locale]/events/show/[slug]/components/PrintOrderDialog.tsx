@@ -10,7 +10,7 @@ import {
   EmbeddedCheckout,
   EmbeddedCheckoutProvider,
 } from "@stripe/react-stripe-js";
-import { ArrowRight2, Card, Wallet2, DocumentDownload, Gallery, CloseCircle } from "iconsax-reactjs";
+import { ArrowRight2, Card, Wallet2, MoneyRecive, DocumentDownload, Gallery, CloseCircle } from "iconsax-reactjs";
 import { Event } from "@ticketwaze/typescript-config";
 import { formatMoney } from "@ticketwaze/currency";
 import { Dialog } from "@/components/ui/dialog";
@@ -37,7 +37,7 @@ const MAX_DESIGN_BYTES = 8 * 1024 * 1024;
 const DESIGN_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 type Kind = "basic" | "custom";
-type PayMethod = "balance" | "moncash" | "natcash" | "stripe";
+type PayMethod = "balance" | "moncash" | "natcash" | "stripe" | "cash";
 type Status =
   | "quote_requested"
   | "awaiting_payment"
@@ -57,6 +57,8 @@ type PrintOrder = {
   ticketType: string;
   brief: string | null;
   designImages?: string[];
+  /** "cash" once the organisation asked to pay in cash (we confirm it by hand). */
+  paymentMethod?: string | null;
   createdAt: string;
 };
 
@@ -361,7 +363,13 @@ export default function PrintOrderDialog({
         setBusy(null);
         return;
       }
-      if (data.status === "success") {
+      if (data.status === "success" && data.cashRequested) {
+        // Nothing is paid yet: the team is told and will get in touch.
+        toast.success(t("cash_requested"));
+        setPaying(null);
+        setTab("orders");
+        await load();
+      } else if (data.status === "success") {
         toast.success(t("paid"));
         setPaying(null);
         setTab("orders");
@@ -475,6 +483,25 @@ export default function PrintOrderDialog({
                 </span>
               </span>
               {busy === "stripe" ? <LoadingCircleSmall /> : <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />}
+            </button>
+            <button
+              type="button"
+              className={optionClass(false)}
+              disabled={busy !== null}
+              onClick={() => pay("cash")}
+            >
+              <span className="flex items-center gap-[1.2rem]">
+                <MoneyRecive size="26" variant="Bulk" color="#E45B00" aria-hidden />
+                <span className="flex flex-col">
+                  <span className="font-medium text-[1.5rem] leading-8 text-deep-100">
+                    {t("pay_cash")}
+                  </span>
+                  <span className="text-[1.3rem] leading-7 text-neutral-600">
+                    {t("pay_cash_hint")}
+                  </span>
+                </span>
+              </span>
+              {busy === "cash" ? <LoadingCircleSmall /> : <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />}
             </button>
             <ButtonNeutral
               type="button"
@@ -803,6 +830,12 @@ export default function PrintOrderDialog({
                   {(order.status === "awaiting_payment" ||
                     order.status === "quote_requested") && (
                     <div className="flex items-center gap-[1.5rem]">
+                      {order.status === "awaiting_payment" &&
+                        order.paymentMethod === "cash" && (
+                          <span className="text-[1.3rem] font-medium text-amber-700">
+                            {t("cash_pending")}
+                          </span>
+                        )}
                       {order.status === "awaiting_payment" &&
                         !(confirming && order.orderId === focusOrderId) && (
                         <button

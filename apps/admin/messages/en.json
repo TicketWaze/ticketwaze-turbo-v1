@@ -2697,6 +2697,9 @@
         "printing": "Mark as printing",
         "delivered": "Mark as delivered"
       },
+      "confirm_cash": "Confirm cash received",
+      "confirm_cash_prompt": "Confirm you received the cash for this order? This creates the print run and counts the payment in Finance.",
+      "cash_waiting": "The organisation chose to pay in cash. Contact them on WhatsApp, collect the cash, then confirm it here.",
       "cancel": "Cancel order",
       "kind": {
         "basic": "Basic ticket",
@@ -2705,7 +2708,9 @@
       "payment": {
         "balance": "Organisation balance",
         "moncash": "MonCash",
-        "stripe": "Card"
+        "natcash": "NatCash",
+        "stripe": "Card",
+        "cash": "Cash"
       },
       "cards": {
         "organisation": "Organisation",
