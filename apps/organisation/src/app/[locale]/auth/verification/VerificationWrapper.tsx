@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { useSession } from "next-auth/react";
+import { getSession, useSession } from "next-auth/react";
 import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "motion/react";
 import { toast } from "sonner";
@@ -17,6 +17,7 @@ import {
   Warning2,
 } from "iconsax-reactjs";
 import { usePermission } from "@/hooks/usePermission";
+import { useAuthInterceptor } from "@/hooks/useAuthInterceptor";
 import { ButtonPrimary } from "@/components/shared/buttons";
 import LoadingCircleSmall from "@/components/shared/LoadingCircleSmall";
 import {
@@ -78,6 +79,22 @@ export default function VerificationWrapper({
   const { can } = usePermission();
   const organisationId = session?.activeOrganisation?.organisationId;
   const accessToken = session?.user?.accessToken;
+
+  // This page sits outside the dashboard layout, which is where the 401 handler
+  // normally lives: without it, a token that expired while someone was choosing
+  // their documents turned the next upload into "upload failed".
+  useAuthInterceptor();
+
+  /**
+   * The token to use for a call, read just before it. The one `useSession()`
+   * handed us can be up to 15 minutes old by the time a document is chosen
+   * (the file picker, the camera, another app); asking for the session renews it
+   * when it is about to expire or already has.
+   */
+  async function freshToken() {
+    const latest = await getSession().catch(() => null);
+    return (latest?.user as { accessToken?: string } | undefined)?.accessToken ?? accessToken;
+  }
 
   const [kyc, setKyc] = useState<KycState | null | undefined>(undefined);
   const [step, setStep] = useState<Step>("type");
@@ -145,7 +162,13 @@ export default function VerificationWrapper({
     if (!organisationId || !accessToken) return;
     setStepError("");
     setUploads((u) => ({ ...u, [kind]: { status: "uploading", file } }));
-    const result = await uploadKycFile({ organisationId, accessToken, locale, kind, file });
+    const result = await uploadKycFile({
+      organisationId,
+      accessToken: (await freshToken()) ?? accessToken,
+      locale,
+      kind,
+      file,
+    });
     setUploads((u) => ({
       ...u,
       [kind]: result.ok
@@ -200,7 +223,7 @@ export default function VerificationWrapper({
     setSubmitting(true);
     const result = await submitKyc({
       organisationId,
-      accessToken,
+      accessToken: (await freshToken()) ?? accessToken,
       locale,
       organisationType: orgType,
       idDocumentType: idType,
