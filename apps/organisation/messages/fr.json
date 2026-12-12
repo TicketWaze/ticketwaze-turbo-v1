@@ -1792,7 +1792,6 @@
         "pay_natcash": "Payer avec NatCash",
         "pay_card": "Payer par carte",
         "pay_cash": "Payer en espèces",
-        "pay_cash_hint": "Nous vous contactons pour récupérer l'argent, puis vos billets sont imprimés.",
         "cash_requested": "Demande reçue. Nous vous contacterons pour organiser le paiement en espèces.",
         "cash_pending": "En attente du paiement en espèces",
         "pay_later": "Payer plus tard",

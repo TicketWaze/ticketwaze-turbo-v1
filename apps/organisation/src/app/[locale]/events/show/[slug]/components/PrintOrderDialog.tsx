@@ -425,25 +425,6 @@ export default function PrintOrderDialog({
               type="button"
               className={optionClass(false)}
               disabled={busy !== null}
-              onClick={() => pay("balance")}
-            >
-              <span className="flex items-center gap-[1.2rem]">
-                <Wallet2 size="26" variant="Bulk" color="#E45B00" aria-hidden />
-                <span className="flex flex-col">
-                  <span className="font-medium text-[1.5rem] leading-8 text-deep-100">
-                    {t("pay_balance")}
-                  </span>
-                  <span className="text-[1.3rem] leading-7 text-neutral-600">
-                    {t("pay_balance_hint")}
-                  </span>
-                </span>
-              </span>
-              {busy === "balance" ? <LoadingCircleSmall /> : <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />}
-            </button>
-            <button
-              type="button"
-              className={optionClass(false)}
-              disabled={busy !== null}
               onClick={() => pay("moncash")}
             >
               <span className="flex items-center gap-[1.2rem]">
@@ -492,16 +473,25 @@ export default function PrintOrderDialog({
             >
               <span className="flex items-center gap-[1.2rem]">
                 <MoneyRecive size="26" variant="Bulk" color="#E45B00" aria-hidden />
-                <span className="flex flex-col">
-                  <span className="font-medium text-[1.5rem] leading-8 text-deep-100">
-                    {t("pay_cash")}
-                  </span>
-                  <span className="text-[1.3rem] leading-7 text-neutral-600">
-                    {t("pay_cash_hint")}
-                  </span>
+                <span className="font-medium text-[1.5rem] leading-8 text-deep-100">
+                  {t("pay_cash")}
                 </span>
               </span>
               {busy === "cash" ? <LoadingCircleSmall /> : <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />}
+            </button>
+            <button
+              type="button"
+              className={optionClass(false)}
+              disabled={busy !== null}
+              onClick={() => pay("balance")}
+            >
+              <span className="flex items-center gap-[1.2rem]">
+                <Wallet2 size="26" variant="Bulk" color="#E45B00" aria-hidden />
+                <span className="font-medium text-[1.5rem] leading-8 text-deep-100">
+                  {t("pay_balance")}
+                </span>
+              </span>
+              {busy === "balance" ? <LoadingCircleSmall /> : <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />}
             </button>
             <ButtonNeutral
               type="button"
