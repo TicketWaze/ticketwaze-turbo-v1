@@ -54,7 +54,7 @@ export default function EventImageLightbox({ src, alt, width, height }: Props) {
             transition={{ duration: 0.22 }}
             onClick={() => setOpen(false)}
           >
-            <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
+            <div className="absolute inset-0 bg-black/80 backdrop-blur-2xl" />
 
             <button
               type="button"
