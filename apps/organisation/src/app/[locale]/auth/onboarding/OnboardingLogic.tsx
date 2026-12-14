@@ -9,6 +9,7 @@ import { Organisation } from "@ticketwaze/typescript-config";
 import { useRouter } from "@/i18n/navigation";
 import { ButtonPrimary } from "@/components/shared/buttons";
 import LoadingCircleSmall from "@/components/shared/LoadingCircleSmall";
+import AuthLoadingSkeleton from "@/components/auth/AuthLoadingSkeleton";
 import {
   AuthHeading,
   AuthItem,
@@ -130,9 +131,9 @@ export default function OnboardingLogic({
           <motion.div
             key="loading"
             exit={{ opacity: 0 }}
-            className="w-full h-full flex items-center justify-center"
+            className="w-full h-full"
           >
-            <LoadingCircleSmall />
+            <AuthLoadingSkeleton />
           </motion.div>
         )}
 

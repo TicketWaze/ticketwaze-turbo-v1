@@ -20,6 +20,7 @@ import { usePermission } from "@/hooks/usePermission";
 import { useAuthInterceptor } from "@/hooks/useAuthInterceptor";
 import { ButtonPrimary } from "@/components/shared/buttons";
 import LoadingCircleSmall from "@/components/shared/LoadingCircleSmall";
+import AuthLoadingSkeleton from "@/components/auth/AuthLoadingSkeleton";
 import {
   AuthError,
   AuthHeading,
@@ -304,11 +305,7 @@ export default function VerificationWrapper({
   // ── Gates: loading, not the owner, already pending/approved ─────────────
   let gate: React.ReactNode = null;
   if (kyc === undefined || !session) {
-    gate = (
-      <div className="w-full h-full flex items-center justify-center">
-        <LoadingCircleSmall />
-      </div>
-    );
+    gate = <AuthLoadingSkeleton />;
   } else if (!can("organisation.manage")) {
     gate = (
       <AuthScreen centered>
