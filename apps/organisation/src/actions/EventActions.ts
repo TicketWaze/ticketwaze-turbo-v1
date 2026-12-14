@@ -1274,3 +1274,79 @@ export async function AddTicketTypesAction(
     };
   }
 }
+
+/*
+  ====================AI DRAFT===================
+*/
+/** The create form's fields as the API drafted them (see api ai_event_draft.ts). */
+export type EventDraft = {
+  eventName: string;
+  /** HTML paragraphs, the format the rich-text editor stores. */
+  eventDescription: string;
+  address: string;
+  city: string;
+  state: string;
+  country: string;
+  /** One of the form's categories, or "" when the model could not tell. */
+  category: string;
+  activityTags: string[];
+  eventDays: {
+    dayNumber: number;
+    eventDate: string;
+    startTime: string;
+    endTime: string;
+  }[];
+  eventCurrency: "HTG" | "USD" | null;
+  ticketTypes: {
+    ticketTypeName: string;
+    ticketTypeDescription: string;
+    ticketTypePrice: string;
+    ticketTypeQuantity: string;
+    isFree: boolean;
+  }[];
+  notes: string[];
+};
+
+/**
+ * Drafts the create form from a flyer and/or a few lines of text. The call
+ * spends Ticketwaze's AI credit, so the API caps it per user, per organisation
+ * and per month; a refusal comes back as a `code` the screen words itself.
+ */
+export async function DraftEventWithAI(
+  organisationId: string,
+  body: FormData,
+): Promise<
+  | { status: "success"; draft: EventDraft; remainingToday: number }
+  | { status: "failed"; code: string; retryAfter?: number }
+> {
+  try {
+    const accessToken = await sessionToken();
+    const request = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/events/ai-draft/${organisationId}`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          origin: process.env.NEXT_PUBLIC_ORGANISATION_URL!,
+        },
+        body,
+      },
+    );
+    const response = await request.json();
+    if (response.status === "success") {
+      return {
+        status: "success",
+        draft: response.draft as EventDraft,
+        remainingToday: Number(response.remainingToday ?? 0),
+      };
+    }
+    return {
+      status: "failed",
+      code: String(response.code ?? "AI_FAILED"),
+      retryAfter:
+        typeof response.retryAfter === "number" ? response.retryAfter : undefined,
+    };
+  } catch {
+    return { status: "failed", code: "AI_FAILED" };
+  }
+}

@@ -46,6 +46,7 @@ import { PickerField } from "@/components/create/FormFields";
 import type { PastVenue } from "@/lib/pastVenue";
 import useSeasonNameAvailability from "@/hooks/useSeasonNameAvailability";
 import { CreateSeason } from "@/actions/SeasonActions";
+import type { DraftDefaults } from "@/lib/eventDraft";
 
 /** The event name a match gets until the organiser types their own. */
 function matchName(value: MatchFieldsValue): string {
@@ -69,6 +70,7 @@ export default function CreateInPersonEventForm({
   pastVenues = [],
   topSlot,
   onExit,
+  draft,
 }: {
   /**
    * The Match card (2026-11-09): a plain match, two teams, one day, filed
@@ -98,6 +100,12 @@ export default function CreateInPersonEventForm({
   /** "Back" on the first step; defaults to the browser's back. */
   onExit?: () => void;
   /**
+   * An AI draft to start from (see the "Draft with AI" card). Applied once, when
+   * the form mounts: the create flow remounts the form with a new key for each
+   * draft. Everything stays editable; the cover is the flyer it was read from.
+   */
+  draft?: DraftDefaults & { image?: File };
+  /**
    * Set when this wizard is finishing a "coming soon" teaser rather than
    * creating an event from nothing. Everything the teaser already answered is
    * prefilled, and submitting publishes that row instead of inserting a new
@@ -117,13 +125,15 @@ export default function CreateInPersonEventForm({
    */
   const router = useRouter();
   const isPublishing = Boolean(teaser);
-  const [isFree, setIsfree] = useState(false);
+  const [isFree, setIsfree] = useState(draft?.isFree ?? false);
   const [isRefundable, setIsRefundable] = useState(false);
   const [isPrivate, setIsPrivate] = useState(false);
   // Chosen in Event Details now (it used to be its own page before the form).
   // A match is always filed under Sport.
   const matchMode = Boolean(season) || seasons !== undefined || isMatch;
-  const [category, setCategory] = useState(matchMode ? "sport" : eventType);
+  const [category, setCategory] = useState(
+    matchMode ? "sport" : draft?.category || eventType,
+  );
   const tSeason = useTranslations("Events.season");
   /** A new match starts at the club's latest venue (its home ground). */
   const homeVenue = matchMode && !season ? pastVenues[0] : undefined;
@@ -246,18 +256,32 @@ export default function CreateInPersonEventForm({
     defaultValues: {
       // A teaser answered the "what and where" questions already; the wizard
       // exists to collect what it could not: dates, tickets and a precise venue.
-      eventName: teaser?.eventName ?? "",
-      eventDescription: teaser?.eventDescription ?? season?.description ?? "",
+      eventName: draft?.eventName ?? teaser?.eventName ?? "",
+      eventDescription:
+        draft?.eventDescription ??
+        teaser?.eventDescription ??
+        season?.description ??
+        "",
       // A match starts at the season's home venue; the organiser can change it.
-      address: teaser?.address ?? season?.address ?? homeVenue?.address ?? "",
-      state: teaser?.state ?? season?.state ?? homeVenue?.state ?? "",
-      city: teaser?.city ?? season?.city ?? homeVenue?.city ?? "",
+      address:
+        draft?.address ??
+        teaser?.address ??
+        season?.address ??
+        homeVenue?.address ??
+        "",
+      state:
+        draft?.state ?? teaser?.state ?? season?.state ?? homeVenue?.state ?? "",
+      city: draft?.city ?? teaser?.city ?? season?.city ?? homeVenue?.city ?? "",
       country:
-        teaser?.country || season?.country || homeVenue?.country || "Haiti",
+        draft?.country ||
+        teaser?.country ||
+        season?.country ||
+        homeVenue?.country ||
+        "Haiti",
       location: season?.location ??
         homeVenue?.location ?? { lat: undefined, lng: undefined },
-      eventImage: undefined as unknown as File,
-      eventDays: [
+      eventImage: (draft?.image ?? undefined) as unknown as File,
+      eventDays: draft?.eventDays ?? [
         {
           dayNumber: 1,
           eventDate: "",
@@ -266,8 +290,11 @@ export default function CreateInPersonEventForm({
           timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         },
       ],
-      activityTags: teaser?.activityTags ?? (season ? [season.sport] : []),
-      ticketTypes: [
+      activityTags:
+        draft?.activityTags ??
+        teaser?.activityTags ??
+        (season ? [season.sport] : []),
+      ticketTypes: draft?.ticketTypes?.length ? draft.ticketTypes : [
         {
           ticketTypeName: membershipTier.customTicketTypes ? "" : "General",
           ticketTypeDescription: membershipTier.customTicketTypes
@@ -280,8 +307,8 @@ export default function CreateInPersonEventForm({
           salesEndAt: "",
         },
       ],
-      eventCurrency: "HTG",
-      isFree: false,
+      eventCurrency: draft?.eventCurrency ?? "HTG",
+      isFree: draft?.isFree ?? false,
       absorbFees: false,
     },
   });
@@ -654,8 +681,8 @@ export default function CreateInPersonEventForm({
 
   // Image handling. A teaser opens showing the cover it was announced with;
   // picking a new file replaces it, leaving it alone keeps it.
-  const [imagePreview, setImagePreview] = useState<string | null>(
-    teaser?.eventImageUrl ?? null,
+  const [imagePreview, setImagePreview] = useState<string | null>(() =>
+    draft?.image ? URL.createObjectURL(draft.image) : (teaser?.eventImageUrl ?? null),
   );
 
   /**
@@ -687,15 +714,17 @@ export default function CreateInPersonEventForm({
   };
 
   // eventDays (for dynamic add/remove UI)
-  const [eventDays, setEventDays] = useState<EventDay[]>([
-    {
-      dayNumber: 1,
-      eventDate: "",
-      startTime: "",
-      endTime: "",
-      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-    },
-  ]);
+  const [eventDays, setEventDays] = useState<EventDay[]>(
+    draft?.eventDays ?? [
+      {
+        dayNumber: 1,
+        eventDate: "",
+        startTime: "",
+        endTime: "",
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      },
+    ],
+  );
 
   if (created) {
     return (
