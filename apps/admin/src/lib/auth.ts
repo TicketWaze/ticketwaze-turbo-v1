@@ -130,13 +130,15 @@ const nextAuthResult = NextAuth({
       },
     },
   },
+  // Matches the API's 30-day refresh token. The cookie slides forward while the
+  // admin is active; the API still checks the access token every 15 minutes.
   session: {
     strategy: "jwt",
-    maxAge: 24 * 60 * 60,
+    maxAge: 30 * 24 * 60 * 60,
   },
 
   jwt: {
-    maxAge: 24 * 60 * 60,
+    maxAge: 30 * 24 * 60 * 60,
   },
 
   providers: [
