@@ -75,7 +75,7 @@ function getCheckingWindowStatus(event: Event): {
 
   const checkingOpens = DateTime.fromISO(`${firstDate}T${firstDay.startTime}`, {
     zone: firstDay.timezone,
-  }).minus({ hours: 1 });
+  }).minus({ hours: 3 });
 
   // An overnight last day (20:00 → 02:00) closes the next morning.
   const checkingCloses = DateTime.fromISO(`${lastDate}T${lastDay.endTime}`, {
@@ -110,7 +110,7 @@ const secondaryFooter = `${footerButton} bg-primary-50 border-primary-500 text-p
  * The check-in side panel (Figma 1613:28605 → 1624:48008, mobile
  * 2220:53291…55047): the camera box and a ticket-ID field together, then a
  * single step to a result. Opening hours are enforced here as well as by the
- * API: check-in opens one hour before the first day and closes at the end of
+ * API: check-in opens three hours before the first day and closes at the end of
  * the last.
  */
 export default function CheckingDialog({
