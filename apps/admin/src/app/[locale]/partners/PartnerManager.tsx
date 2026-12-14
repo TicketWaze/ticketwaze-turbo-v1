@@ -3,26 +3,8 @@ import { useState } from "react";
 import { useSession } from "next-auth/react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { ArrowRight2, Copy, Key, TickCircle, Warning2 } from "iconsax-reactjs";
-import {
-  Badge,
-  EmptyState,
-  HEADER_PILL,
-  PILL_TONE,
-  RowMore,
-  TABLE_CELL,
-  TABLE_HEAD,
-  TABLE_ROW,
-  TableFrame,
-} from "@/components/shared/DataTable";
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerTitle,
-} from "@/components/ui/drawer";
+import { ArrowRight2, Copy, TickCircle, Warning2 } from "iconsax-reactjs";
+import { Badge, HEADER_PILL, PILL_TONE } from "@/components/shared/DataTable";
 import {
   Dialog,
   DialogContent,
@@ -36,6 +18,8 @@ import LoadingCircleSmall from "@/components/shared/LoadingCircleSmall";
 import { useRouter } from "@/i18n/navigation";
 import formatDate from "@/lib/FormatDate";
 import { cn } from "@/lib/utils";
+import OrganisationPicker, { type OrganisationOption } from "./OrganisationPicker";
+import type { PartnerFee } from "./partnerShared";
 
 export type ManagedPartner = {
   partnerId: string;
@@ -45,6 +29,8 @@ export type ManagedPartner = {
   /** The organisation this account pays into; null for a legacy partner. */
   organisationId: string | null;
   organisationName: string | null;
+  /** What each method costs this partner, and whether that is its own fee. */
+  fee: PartnerFee;
   apiKeyPrefix: string;
   webhookUrl: string | null;
   hasWebhookSecret: boolean;
@@ -75,38 +61,15 @@ const KNOWN_CODES = [
   "INVALID_URL",
   "INVALID_FIELDS",
   "PARTNER_HAS_PAYMENTS",
+  "ORGANISATION_NOT_FOUND",
 ];
 
-/**
- * Admin › Partners › Configuration — what `node ace partner:create` used to
- * do, on `partners.manage` (held out of every role bundle; see the API's
- * admin_roles). One row per partner; a row opens the drawer, where it is
- * edited, paused, re-keyed or deleted.
- *
- * The API key and the webhook secret are shown ONCE, in the dialog that
- * follows the action that made them: the key is stored hashed and the API
- * never serves the secret again. Losing them means regenerating.
- *
- * Pausing answers the partner's calls with 401 at once, without touching its
- * keys; payments already under way still complete and are still confirmed.
- * A partner that took any payment cannot be deleted, only paused — that
- * history is money collected on its behalf.
- */
-export default function PartnerManager({ initial }: { initial: ManagedPartner[] }) {
-  const t = useTranslations("PartnersList.manage");
+/** One call to /admin/partners; null when the API cannot be reached. */
+function usePartnerCall() {
   const locale = useLocale();
-  const router = useRouter();
   const { data: session } = useSession();
-  const [partners, setPartners] = useState(initial);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [form, setForm] = useState<"create" | "edit" | null>(null);
-  const [confirm, setConfirm] = useState<Confirm | null>(null);
-  const [credentials, setCredentials] = useState<Credentials | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const selected = partners.find((p) => p.partnerId === selectedId) ?? null;
-
-  /** One call to /admin/partners; null after a toast when it is refused. */
   async function call(method: string, path: string, body?: unknown) {
     setBusy(true);
     try {
@@ -127,43 +90,111 @@ export default function PartnerManager({ initial }: { initial: ManagedPartner[] 
     }
   }
 
-  const refusal = (data: Answer | null) =>
-    data?.code && KNOWN_CODES.includes(data.code) ? t(`errors.${data.code}`) : t("errors.generic");
+  return { call, busy };
+}
 
-  /** Keeps the list and the tiles above it (they read the server) in step. */
-  function store(partner: ManagedPartner) {
-    setPartners((list) => {
-      const others = list.filter((p) => p.partnerId !== partner.partnerId);
-      return [...others, partner].sort((a, b) => a.name.localeCompare(b.name));
-    });
-    router.refresh();
-  }
+function useRefusal() {
+  const t = useTranslations("PartnersList.manage");
+  return (data: Answer | null) =>
+    data?.code && KNOWN_CODES.includes(data.code) ? t(`errors.${data.code}`) : t("errors.generic");
+}
+
+/**
+ * Admin › Partners › Add partner. A partner is an organisation's Ticketwaze Pay
+ * account, so the person must already have an organisation: it is picked first,
+ * and what the partner collects is paid into it. The API key and the webhook
+ * secret are shown ONCE, in the dialog that follows (the key is stored hashed
+ * and the secret is never served again). On `partners.manage`.
+ */
+export function AddPartnerButton() {
+  const t = useTranslations("PartnersList.manage");
+  const router = useRouter();
+  const { call, busy } = usePartnerCall();
+  const refusal = useRefusal();
+  const [open, setOpen] = useState(false);
+  const [created, setCreated] = useState<{ partner: ManagedPartner; credentials: Credentials } | null>(
+    null,
+  );
 
   async function save(values: PartnerFormValues) {
-    const creating = form === "create";
-    const data = await call(
-      creating ? "POST" : "PATCH",
-      creating ? "" : `/${selected!.partnerId}`,
-      creating
-        ? values
-        : { name: values.name, webhookUrl: values.webhookUrl, returnOrigins: values.returnOrigins },
-    );
+    const data = await call("POST", "", values);
     if (data?.status !== "success") return refusal(data);
-    store(data.partner);
-    setForm(null);
-    if (creating) {
-      setSelectedId(data.partner.partnerId);
-      setCredentials(data.credentials ?? null);
-      toast.success(t("created", { name: data.partner.name }));
-    } else {
-      toast.success(t("saved"));
-    }
+    setOpen(false);
+    setCreated({ partner: data.partner, credentials: data.credentials ?? {} });
+    toast.success(t("created", { name: data.partner.name }));
+    return null;
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className={cn(HEADER_PILL, PILL_TONE.primary, "flex-none")}
+      >
+        {t("new")}
+      </button>
+      {open && (
+        <PartnerFormDialog
+          partner={null}
+          busy={busy}
+          onClose={() => setOpen(false)}
+          onSave={save}
+        />
+      )}
+      <CredentialsDialog
+        credentials={created?.credentials ?? null}
+        partnerName={created?.partner.name ?? ""}
+        onClose={() => {
+          const id = created?.partner.partnerId;
+          setCreated(null);
+          if (id) router.push(`/partners/${id}`);
+        }}
+      />
+    </>
+  );
+}
+
+/**
+ * A partner's settings card: its identifiers, webhook and return origins, and
+ * with `partners.manage` the actions on it (edit, re-key, pause, delete). Pausing
+ * answers the partner's calls with 401 at once, without touching its keys;
+ * payments already under way still complete and are still confirmed. A partner
+ * that took any payment cannot be deleted, only paused: that history is money
+ * collected on its behalf.
+ */
+export function PartnerSettings({
+  partner,
+  canManage,
+}: {
+  partner: ManagedPartner;
+  canManage: boolean;
+}) {
+  const t = useTranslations("PartnersList.manage");
+  const locale = useLocale();
+  const router = useRouter();
+  const { call, busy } = usePartnerCall();
+  const refusal = useRefusal();
+  const [editing, setEditing] = useState(false);
+  const [confirm, setConfirm] = useState<Confirm | null>(null);
+  const [credentials, setCredentials] = useState<Credentials | null>(null);
+
+  async function save(values: PartnerFormValues) {
+    const data = await call("PATCH", `/${partner.partnerId}`, {
+      name: values.name,
+      webhookUrl: values.webhookUrl,
+      returnOrigins: values.returnOrigins,
+    });
+    if (data?.status !== "success") return refusal(data);
+    setEditing(false);
+    toast.success(t("saved"));
+    router.refresh();
     return null;
   }
 
   async function confirmAction() {
-    if (!selected || !confirm) return;
-    const id = selected.partnerId;
+    if (!confirm) return;
+    const id = partner.partnerId;
     const data =
       confirm === "pause" || confirm === "resume"
         ? await call("PATCH", `/${id}`, { active: confirm === "resume" })
@@ -177,13 +208,11 @@ export default function PartnerManager({ initial }: { initial: ManagedPartner[] 
     }
     setConfirm(null);
     if (confirm === "delete") {
-      setSelectedId(null);
-      setPartners((list) => list.filter((p) => p.partnerId !== id));
-      router.refresh();
       toast.success(t("deleted"));
+      router.push("/partners");
       return;
     }
-    store(data.partner);
+    router.refresh();
     if (data.credentials) setCredentials(data.credentials);
     else toast.success(t(confirm === "pause" ? "paused" : "resumed"));
   }
@@ -212,188 +241,75 @@ export default function PartnerManager({ initial }: { initial: ManagedPartner[] 
   );
 
   return (
-    <section className="flex flex-col gap-6 pt-12">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h4 className="font-primary font-medium text-[1.8rem] leading-10 text-black">
-            {t("title")}
-          </h4>
-          <p className="text-[1.4rem] leading-7 text-neutral-600 max-w-[64rem]">{t("intro")}</p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setForm("create")}
-          className={cn(HEADER_PILL, PILL_TONE.primary, "flex-none")}
-        >
-          {t("new")}
-        </button>
-      </div>
-
-      {partners.length === 0 ? (
-        <EmptyState Icon={Key} text={t("empty")} />
-      ) : (
-        <TableFrame minWidth="72rem">
-          <thead>
-            <tr className="border-b border-neutral-100">
-              <th className={TABLE_HEAD}>{t("columns.partner")}</th>
-              <th className={TABLE_HEAD}>{t("columns.key")}</th>
-              <th className={TABLE_HEAD}>{t("columns.webhook")}</th>
-              <th className={TABLE_HEAD}>{t("columns.status")}</th>
-              <th className={TABLE_HEAD}>
-                <span className="sr-only">{t("columns.actions")}</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {partners.map((partner) => (
-              <tr
-                key={partner.partnerId}
-                className={TABLE_ROW}
-                onClick={() => setSelectedId(partner.partnerId)}
-              >
-                <td className={TABLE_CELL}>
-                  <span className="flex flex-col">
-                    <span className="font-medium">{partner.name}</span>
-                    <span className="text-[1.2rem] leading-6 text-neutral-500">{partner.slug}</span>
-                    {partner.organisationName && (
-                      <span className="text-[1.2rem] leading-6 text-primary-500">
-                        {t("owner", { name: partner.organisationName })}
-                      </span>
-                    )}
-                  </span>
-                </td>
-                <td className={cn(TABLE_CELL, "whitespace-nowrap font-mono text-[1.3rem]")}>
-                  {partner.apiKeyPrefix}…
-                </td>
-                <td className={cn(TABLE_CELL, "max-w-[28rem]")}>
-                  <span className="block truncate">{partner.webhookUrl ?? t("none")}</span>
-                </td>
-                <td className="py-6 pr-4">
-                  <Badge tone={partner.active ? "success" : "warning"}>
-                    {partner.active ? t("active") : t("paused_badge")}
-                  </Badge>
-                </td>
-                <td className="py-6 text-right">
-                  <RowMore />
-                </td>
-              </tr>
+    <div className="flex flex-col gap-6">
+      {!partner.active && (
+        <p className="flex items-start gap-3 rounded-[1rem] bg-[#FFF7E6] px-5 py-4 text-[1.4rem] leading-7 text-[#B76E00]">
+          <Warning2 size="18" variant="Bulk" color="#B76E00" className="shrink-0 mt-1" />
+          {t("drawer.paused_alert")}
+        </p>
+      )}
+      {detailRow(t("fields.slug"), partner.slug)}
+      {partner.organisationName && detailRow(t("fields.organisation"), partner.organisationName)}
+      {detailRow(
+        t("columns.status"),
+        <Badge tone={partner.active ? "success" : "warning"}>
+          {partner.active ? t("active") : t("paused_badge")}
+        </Badge>,
+      )}
+      {detailRow(t("columns.key"), <span className="font-mono">{partner.apiKeyPrefix}…</span>)}
+      {detailRow(t("drawer.created"), formatDate(partner.createdAt, locale, "local"))}
+      <div className="h-[2px] w-full bg-neutral-100" />
+      {detailRow(t("fields.webhook"), partner.webhookUrl ?? t("none"))}
+      {detailRow(
+        t("fields.origins"),
+        partner.returnOrigins.length ? (
+          <span className="flex flex-col items-end">
+            {partner.returnOrigins.map((origin) => (
+              <span key={origin}>{origin}</span>
             ))}
-          </tbody>
-        </TableFrame>
+          </span>
+        ) : (
+          t("none")
+        ),
+      )}
+      {!partner.webhookUrl && (
+        <p className="text-[1.3rem] leading-6 text-[#B76E00]">{t("drawer.no_webhook")}</p>
       )}
 
-      <Drawer
-        direction="right"
-        open={selected !== null}
-        onOpenChange={(open) => !open && setSelectedId(null)}
-      >
-        {selected && (
-          <DrawerContent className="my-8 p-12 rounded-[30px] w-full">
-            <div className="w-full flex flex-col items-center overflow-y-auto">
-              <DrawerTitle className="pb-12 max-w-full">
-                <span className="block font-primary font-medium text-center text-[2.6rem] leading-12 text-black">
-                  {selected.name}
-                </span>
-              </DrawerTitle>
-              <DrawerDescription asChild className="w-full">
-                <div className="flex flex-col gap-6">
-                  {!selected.active && (
-                    <p className="flex items-start gap-3 rounded-[1rem] bg-[#FFF7E6] px-5 py-4 text-[1.4rem] leading-7 text-[#B76E00]">
-                      <Warning2 size="18" variant="Bulk" color="#B76E00" className="shrink-0 mt-1" />
-                      {t("drawer.paused_alert")}
-                    </p>
-                  )}
-                  {detailRow(t("fields.slug"), selected.slug)}
-                  {selected.organisationName &&
-                    detailRow(t("fields.organisation"), selected.organisationName)}
-                  {detailRow(
-                    t("columns.status"),
-                    <Badge tone={selected.active ? "success" : "warning"}>
-                      {selected.active ? t("active") : t("paused_badge")}
-                    </Badge>,
-                  )}
-                  {detailRow(
-                    t("columns.key"),
-                    <span className="font-mono">{selected.apiKeyPrefix}…</span>,
-                  )}
-                  {detailRow(t("drawer.payments"), selected.payments)}
-                  {detailRow(t("drawer.created"), formatDate(selected.createdAt, locale, "local"))}
-                  <div className="h-[2px] w-full bg-neutral-100" />
-                  {detailRow(t("fields.webhook"), selected.webhookUrl ?? t("none"))}
-                  {detailRow(
-                    t("fields.origins"),
-                    selected.returnOrigins.length ? (
-                      <span className="flex flex-col items-end">
-                        {selected.returnOrigins.map((origin) => (
-                          <span key={origin}>{origin}</span>
-                        ))}
-                      </span>
-                    ) : (
-                      t("none")
-                    ),
-                  )}
-                  {!selected.webhookUrl && (
-                    <p className="text-[1.3rem] leading-6 text-[#B76E00]">{t("drawer.no_webhook")}</p>
-                  )}
-                  <div className="h-[2px] w-full bg-neutral-100" />
-                  <div className="flex flex-col gap-3">
-                    {action(t("drawer.edit"), () => setForm("edit"))}
-                    {action(t("drawer.rotate_key"), () => setConfirm("rotate-key"))}
-                    {action(t("drawer.rotate_secret"), () => setConfirm("rotate-secret"))}
-                    {selected.active
-                      ? action(t("drawer.pause"), () => setConfirm("pause"), "danger")
-                      : action(t("drawer.resume"), () => setConfirm("resume"))}
-                  </div>
-                  {selected.payments > 0 && (
-                    <p className="text-[1.3rem] leading-6 text-neutral-500">
-                      {t("drawer.cannot_delete")}
-                    </p>
-                  )}
-                </div>
-              </DrawerDescription>
-            </div>
-            <DrawerFooter>
-              <div className="flex gap-4 w-full">
-                <DrawerClose asChild>
-                  <button
-                    type="button"
-                    className={cn(HEADER_PILL, PILL_TONE.neutral, "flex-1 lg:flex-1 h-[4.8rem]")}
-                  >
-                    {t("drawer.close")}
-                  </button>
-                </DrawerClose>
-                {selected.payments === 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setConfirm("delete")}
-                    className={cn(HEADER_PILL, PILL_TONE.danger, "flex-1 lg:flex-1 h-[4.8rem]")}
-                  >
-                    {t("drawer.delete")}
-                  </button>
-                )}
-              </div>
-            </DrawerFooter>
-          </DrawerContent>
-        )}
-      </Drawer>
+      {canManage && (
+        <>
+          <div className="h-[2px] w-full bg-neutral-100" />
+          <div className="flex flex-col gap-3">
+            {action(t("drawer.edit"), () => setEditing(true))}
+            {action(t("drawer.rotate_key"), () => setConfirm("rotate-key"))}
+            {action(t("drawer.rotate_secret"), () => setConfirm("rotate-secret"))}
+            {partner.active
+              ? action(t("drawer.pause"), () => setConfirm("pause"), "danger")
+              : action(t("drawer.resume"), () => setConfirm("resume"))}
+            {partner.payments === 0 && action(t("drawer.delete"), () => setConfirm("delete"), "danger")}
+          </div>
+          {partner.payments > 0 && (
+            <p className="text-[1.3rem] leading-6 text-neutral-500">{t("drawer.cannot_delete")}</p>
+          )}
+        </>
+      )}
 
-      {form && (
+      {editing && (
         <PartnerFormDialog
-          key={form === "edit" ? selected?.partnerId : "create"}
-          partner={form === "edit" ? selected : null}
+          partner={partner}
           busy={busy}
-          onClose={() => setForm(null)}
+          onClose={() => setEditing(false)}
           onSave={save}
         />
       )}
 
       <Dialog open={confirm !== null} onOpenChange={(open) => !open && !busy && setConfirm(null)}>
         <DialogContent>
-          {confirm && selected && (
+          {confirm && (
             <>
               <DialogTitle>{t(`confirm.${confirm}.title`)}</DialogTitle>
               <DialogDescription className="text-[1.5rem] text-neutral-600 leading-8">
-                {t(`confirm.${confirm}.body`, { name: selected.name })}
+                {t(`confirm.${confirm}.body`, { name: partner.name })}
               </DialogDescription>
               <DialogFooter className="mt-2 flex gap-4">
                 <button
@@ -425,14 +341,15 @@ export default function PartnerManager({ initial }: { initial: ManagedPartner[] 
 
       <CredentialsDialog
         credentials={credentials}
-        partnerName={selected?.name ?? ""}
+        partnerName={partner.name}
         onClose={() => setCredentials(null)}
       />
-    </section>
+    </div>
   );
 }
 
-type PartnerFormValues = {
+export type PartnerFormValues = {
+  organisationId?: string;
   slug: string;
   name: string;
   webhookUrl: string | null;
@@ -472,17 +389,33 @@ function PartnerFormDialog({
   const [slugTouched, setSlugTouched] = useState(false);
   const [webhook, setWebhook] = useState(partner?.webhookUrl ?? "");
   const [origins, setOrigins] = useState((partner?.returnOrigins ?? []).join("\n"));
+  const [organisation, setOrganisation] = useState<OrganisationOption | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  /** Picking the organisation names the partner after it, until the name is typed over. */
+  function pick(option: OrganisationOption) {
+    setOrganisation(option);
+    setError(null);
+    if (!name.trim() || name === organisation?.name) {
+      setName(option.name);
+      if (!slugTouched) setSlug(slugify(option.name));
+    }
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (busy) return;
+    if (!partner && !organisation) {
+      setError(t("errors.ORGANISATION_REQUIRED"));
+      return;
+    }
     if (name.trim().length < 2 || (!partner && !/^[a-z0-9-]{2,40}$/.test(slug))) {
       setError(t("errors.INVALID_FIELDS"));
       return;
     }
     setError(
       await onSave({
+        organisationId: organisation?.organisationId,
         slug,
         name: name.trim(),
         webhookUrl: webhook.trim() || null,
@@ -504,6 +437,7 @@ function PartnerFormDialog({
           {partner ? t("form.edit_description") : t("form.create_description")}
         </DialogDescription>
         <form onSubmit={submit} noValidate className="flex flex-col gap-6 pt-4">
+          {!partner && <OrganisationPicker value={organisation} onChange={pick} />}
           <Input
             value={name}
             onChange={(e) => {
@@ -512,7 +446,7 @@ function PartnerFormDialog({
               setError(null);
             }}
             autoComplete="off"
-            autoFocus
+            autoFocus={Boolean(partner)}
           >
             {t("fields.name")}
           </Input>

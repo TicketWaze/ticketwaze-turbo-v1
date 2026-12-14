@@ -123,6 +123,21 @@ export default function FinancePageContent({
     },
   ];
 
+  // Ticketwaze Pay: payers paid X; the organisations get theirs, the providers take
+  // theirs, and what is left is ours.
+  const { pay } = summary.breakdown;
+  const showPay = pay.collected.htg > 0;
+  const payTiles: { key: string; label: string; value: MoneyAmount }[] = [
+    { key: "collected", label: t("pay.collected"), value: pay.collected },
+    { key: "organisation", label: t("pay.organisation"), value: pay.organisation },
+    { key: "processing", label: t("pay.processing"), value: pay.processing },
+    {
+      key: "kept",
+      label: t("pay.kept"),
+      value: { htg: pay.fees.htg - pay.processing.htg, usd: pay.fees.usd - pay.processing.usd },
+    },
+  ];
+
   const rows = activities.data;
   const { meta } = activities;
 
@@ -196,6 +211,39 @@ export default function FinancePageContent({
                   i === 1 && "pl-6 lg:pl-10 border-l",
                   i === 2 &&
                     "col-span-2 lg:col-span-1 border-t lg:border-t-0 lg:pl-10 lg:border-l",
+                )}
+              >
+                <Metric label={tile.label} note={`${formatAmount(tile.value.htg)} HTG`}>
+                  <span className={tile.value.usd < 0 ? "text-failure" : undefined}>
+                    {formatAmount(tile.value.usd)}
+                  </span>{" "}
+                  <Unit>USD</Unit>
+                </Metric>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      )}
+
+      {/* Ticketwaze Pay: the organisation's money, the providers' fees, and what is ours. */}
+      {showPay && (
+        <Reveal
+          delay={0.03}
+          className={cn("flex flex-col gap-2 pt-12 transition-opacity", pending && "opacity-60")}
+        >
+          <h4 className="font-primary font-medium text-[1.8rem] leading-10 text-black">
+            {t("pay.title")}
+          </h4>
+          <p className="text-[1.3rem] leading-7 text-neutral-600">{t("pay.intro")}</p>
+          <div className="grid grid-cols-2 lg:grid-cols-4 border-b border-neutral-100">
+            {payTiles.map((tile, i) => (
+              <div
+                key={tile.key}
+                className={cn(
+                  "py-6 pr-6 border-neutral-100",
+                  i % 2 === 1 && "max-lg:pl-6 max-lg:border-l",
+                  i !== 0 && "lg:pl-10 lg:border-l",
+                  i >= 2 && "max-lg:border-t",
                 )}
               >
                 <Metric label={tile.label} note={`${formatAmount(tile.value.htg)} HTG`}>

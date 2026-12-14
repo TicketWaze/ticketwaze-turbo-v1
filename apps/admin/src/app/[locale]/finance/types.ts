@@ -35,6 +35,8 @@ export type FinanceSummary = {
     subscriptions: Money;
     printedTickets: Money;
     printCost: Money;
+    /** Ticketwaze Pay: what payers paid, what organisations were credited, our fee, the providers' cut. */
+    pay: { collected: Money; organisation: Money; fees: Money; processing: Money };
     processing: Money;
     tokens: Money;
     giveaways: Money;

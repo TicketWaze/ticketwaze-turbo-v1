@@ -12,9 +12,7 @@ import {
   Ticket,
   UserSquare,
   type Icon,
-  Briefcase,
   Printer,
-  Personalcard,
 } from "iconsax-reactjs";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -66,10 +64,8 @@ function Sidebar({ className }: { className: string }) {
         { label: t("links.activities"), path: "/activities", Icon: Calendar },
         { label: t("links.tickets"), path: "/tickets", Icon: Ticket },
         { label: t("links.payments"), path: "/payments", Icon: Money },
-        { label: t("links.partners"), path: "/partners", Icon: Briefcase },
         { label: t("links.payouts"), path: "/payouts", Icon: MoneyRecive },
         { label: t("links.print_orders"), path: "/print-orders", Icon: Printer },
-        { label: t("links.badges"), path: "/badges", Icon: Personalcard },
       ],
     },
   ];

@@ -1,8 +1,10 @@
 import {
+  Briefcase,
   Edit2,
   Headphone,
   Message,
   Note,
+  Personalcard,
   SecurityUser,
   ShieldSecurity,
   Sms,
@@ -24,7 +26,9 @@ export type SettingsLink = {
     | "admins"
     | "pending_edits"
     | "finance"
-    | "emails";
+    | "emails"
+    | "partners"
+    | "badges";
   path: string;
   Icon: Icon;
   badge?: "liveThread" | "contact";
@@ -38,6 +42,8 @@ export const SETTINGS_LINKS: SettingsLink[] = [
   { key: "waitlist", path: "/waitlist", Icon: Note },
   { key: "finance", path: "/finance", Icon: WalletMoney },
   { key: "emails", path: "/emails", Icon: Sms },
+  { key: "partners", path: "/partners", Icon: Briefcase },
+  { key: "badges", path: "/badges", Icon: Personalcard },
   { key: "admins", path: "/admins", Icon: SecurityUser },
 ];
 

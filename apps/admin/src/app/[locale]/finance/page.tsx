@@ -28,6 +28,12 @@ const emptySummary: FinanceSummary = {
     subscriptions: EMPTY_MONEY,
     printedTickets: EMPTY_MONEY,
     printCost: EMPTY_MONEY,
+    pay: {
+      collected: EMPTY_MONEY,
+      organisation: EMPTY_MONEY,
+      fees: EMPTY_MONEY,
+      processing: EMPTY_MONEY,
+    },
     processing: EMPTY_MONEY,
     tokens: EMPTY_MONEY,
     giveaways: EMPTY_MONEY,

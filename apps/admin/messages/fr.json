@@ -1047,6 +1047,14 @@
       "collected": "Encaissé auprès des organisations",
       "cost": "Coût d'impression",
       "profit": "Bénéfice d'impression"
+    },
+    "pay": {
+      "title": "Ticketwaze Pay",
+      "intro": "Paiements encaissés pour les organisations partenaires. L’organisation est créditée de sa part, le fournisseur prélève son frais (Moncash 2,5 %, Natcash 4 %, Stripe 2,9 % + 30 cents), et le reste est pour nous.",
+      "collected": "Payé par les payeurs",
+      "organisation": "Crédité aux organisations",
+      "processing": "Frais des fournisseurs",
+      "kept": "Ticketwaze garde"
     }
   },
   "Payments": {
@@ -2161,6 +2169,14 @@
       "admins": {
         "title": "Administrateurs",
         "description": "Invitez des admins et gérez leurs rôles et permissions."
+      },
+      "partners": {
+        "title": "Partenaires",
+        "description": "Organisations partenaires et leurs paiements."
+      },
+      "badges": {
+        "title": "Badges",
+        "description": "Badges QR du personnel et des membres, avec l'historique des scans."
       }
     }
   },
@@ -2476,7 +2492,7 @@
   },
   "PartnersList": {
     "title": "Partenaires",
-    "intro": "Paiements encaissés par Ticketwaze Pay pour le compte de nos partenaires et des organisations qui l’utilisent. Cet argent leur revient : il n’est compté ni dans Paiements, ni dans Finances, ni dans Analyses.",
+    "intro": "Les plateformes et organisations qui encaissent via Ticketwaze Pay. Ouvrez un partenaire pour voir ses paiements, ses frais et ses réglages. Cet argent est le leur : il n’est pas compté dans Paiements, Finances ni Analytics.",
     "collected": "Encaissé pour {name}",
     "breakdown": "{count, plural, =0 {Aucun paiement} one {# paiement} other {# paiements}} · Moncash {moncash} · Carte {stripe}",
     "unnotified": "{count, plural, one {# paiement payé} other {# paiements payés}} pas encore confirmé(s) au partenaire",
@@ -2491,7 +2507,9 @@
       "PENDING": "En attente",
       "FAILED": "Échoué",
       "CANCELLED": "Annulé",
-      "search": "Référence, payeur ou transaction"
+      "search": "Référence, payeur ou transaction",
+      "active": "Actif",
+      "paused": "En pause"
     },
     "status": {
       "SUCCESSFUL": "RÉUSSI",
@@ -2527,12 +2545,13 @@
       "balance": {
         "pending": "Dans le solde en attente",
         "available": "Disponible au retrait"
-      }
+      },
+      "fee_split": "{fee} de frais · {provider} fournisseur · {net} crédité"
     },
     "manage": {
       "title": "Configuration",
       "intro": "Les plateformes autorisées à encaisser par Ticketwaze Pay : leur clé API, l’adresse où nous confirmons chaque paiement et les sites vers lesquels un payeur peut revenir.",
-      "new": "Nouveau partenaire",
+      "new": "Ajouter un partenaire",
       "empty": "Aucun partenaire pour l’instant. Créez-en un pour obtenir sa clé API.",
       "none": "Aucun",
       "active": "Actif",
@@ -2628,12 +2647,102 @@
         "INVALID_URL": "Une des adresses n’est pas une URL valide.",
         "INVALID_FIELDS": "Vérifiez le nom, l’identifiant et les adresses.",
         "PARTNER_HAS_PAYMENTS": "Ce partenaire a des paiements : mettez-le en pause plutôt.",
-        "generic": "Une erreur est survenue. Réessayez."
+        "generic": "Une erreur est survenue. Réessayez.",
+        "ORGANISATION_REQUIRED": "Choisissez l’organisation de ce partenaire.",
+        "ORGANISATION_NOT_FOUND": "Cette organisation n’existe plus.",
+        "INVALID_FEE": "Un des frais n’est pas valide.",
+        "PARTNER_NOT_FOUND": "Partenaire introuvable."
       },
       "owner": "Organisation : {name}"
     },
     "owner": "Organisation : {name}",
-    "after_fees": "Crédité après frais : {owed}. Encore en attente : {held}."
+    "after_fees": "Crédité après frais : {owed}. Encore en attente : {held}.",
+    "default_fees": "Frais par défaut",
+    "summary": {
+      "collected": "Encaissé",
+      "net": "Net pour les partenaires",
+      "held": "En attente (3 jours)",
+      "partners": "Partenaires",
+      "collected_note": "{count, plural, =0 {Aucun paiement} one {# paiement réussi} other {# paiements réussis}}",
+      "net_note": "Frais {fees} · Ticketwaze garde {margin}",
+      "held_note": "Pas encore retirable",
+      "partners_note": "{active} actifs",
+      "hints": {
+        "collected": "Tout ce qui a été payé avec succès aux partenaires, en HTG au taux de chaque paiement.",
+        "net": "Ce qui a été crédité aux partenaires après les frais Ticketwaze Pay.",
+        "held": "La part du net encore dans le solde en attente, avant de pouvoir être retirée.",
+        "partners": "Tous les comptes Ticketwaze Pay."
+      }
+    },
+    "table": {
+      "title": "Tous les partenaires",
+      "search": "Rechercher un partenaire",
+      "partner": "Partenaire",
+      "collected": "Encaissé",
+      "net": "Net",
+      "payments": "Paiements",
+      "fees": "Frais",
+      "status": "Statut",
+      "actions": "Actions",
+      "organisation": "Organisation : {name}",
+      "legacy": "Partenaire direct, sans organisation",
+      "held": "{held} en attente",
+      "empty": "Aucun partenaire pour l’instant. Ajoutez-en un pour une organisation afin de lui donner une clé d’API.",
+      "no_results": "Aucun partenaire ne correspond à votre recherche."
+    },
+    "fees_badge": {
+      "custom": "Personnalisés",
+      "default": "Par défaut"
+    },
+    "detail": {
+      "back": "Retour",
+      "not_found": "Partenaire introuvable.",
+      "settings": "Réglages",
+      "no_history": "Ce partenaire n’a encore reçu aucun paiement.",
+      "tiles": {
+        "collected": "Encaissé",
+        "net": "Net pour le partenaire",
+        "held": "En attente (3 jours)",
+        "payments": "Paiements"
+      }
+    },
+    "fees": {
+      "title": "Frais",
+      "intro": "Le frais Ticketwaze sur les paiements de ce partenaire. Il est prélevé sur ce qui est crédité au partenaire ; le payeur est facturé au prix. Les frais du fournisseur sont inclus.",
+      "legacy": "Ce partenaire n’a pas d’organisation : ses payeurs paient les frais du fournisseur en plus du prix, il n’y a donc aucun frais à régler.",
+      "edit": "Modifier les frais",
+      "partner_title": "Frais de {name}",
+      "default_title": "Frais par défaut",
+      "partner_intro": "Suivez le frais global, ou fixez un frais pour ce partenaire : un pourcentage ou un montant fixe en HTG. Un changement s’applique dès le prochain paiement.",
+      "default_intro": "Le frais Ticketwaze sur chaque paiement, quel que soit le moyen, sauf si un partenaire a le sien : un pourcentage ou un montant fixe en HTG. Les deux valeurs sont conservées, vous pouvez donc passer de l’une à l’autre. Un changement s’applique dès le prochain paiement.",
+      "use_default": "Utiliser le frais par défaut ({fee})",
+      "value_percent": "Pourcentage (%)",
+      "value_fixed": "Montant (HTG)",
+      "example": "Sur un paiement de {amount} : le frais Ticketwaze est de {fee}, le partenaire est crédité de {net}.",
+      "save": "Enregistrer les frais",
+      "saved": "Frais enregistrés.",
+      "failed": "Les frais n’ont pas pu être enregistrés. Réessayez.",
+      "invalid": "Saisissez un frais valide : un pourcentage inférieur à 100, ou un montant supérieur ou égal à 0.",
+      "ticketwaze_fee": "Frais Ticketwaze",
+      "included_note": "Les frais du fournisseur (Moncash, Natcash, carte) sont inclus dans ce frais : Ticketwaze les paie sur celui-ci.",
+      "percent_title": "Pourcentage",
+      "percent_body": "Une part de chaque paiement, par exemple 5 %.",
+      "fixed_title": "Montant fixe",
+      "fixed_body": "Le même montant sur chaque paiement, en HTG. Les paiements par carte sont facturés en USD, il est donc converti au taux actuel."
+    },
+    "picker": {
+      "label": "Organisation",
+      "search": "Rechercher par organisation ou e-mail du propriétaire",
+      "none": "Aucune organisation ne correspond. La personne doit d’abord créer une organisation.",
+      "hint": "Un partenaire est le compte d’une organisation : ce qu’il encaisse est versé à cette organisation.",
+      "suspended": "Suspendue",
+      "kyc": {
+        "approved": "Vérifiée",
+        "pending": "KYC en cours",
+        "unverified": "Non vérifiée",
+        "rejected": "KYC refusé"
+      }
+    }
   },
   "PrintOrders": {
     "title": "Commandes",
