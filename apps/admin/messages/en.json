@@ -154,7 +154,8 @@
         "organizers": "Organizers",
         "events": "Events",
         "partners": "Partners",
-        "print_orders": "Orders"
+        "print_orders": "Orders",
+        "badges": "Badges"
       },
       "badge": "Admin",
       "settings": "Settings"
@@ -903,7 +904,12 @@
         "wise_approve_title": "Approve — add the recipient",
         "wise_approve_hint": "Confirms the recipient in Wise. No money moves. You send the transfer yourself afterwards.",
         "wise_sent_title": "Successful — I sent it",
-        "wise_sent_hint": "You have already sent this transfer in Wise. Records it and debits the balance."
+        "wise_sent_hint": "You have already sent this transfer in Wise. Records it and debits the balance.",
+        "sent_label": "Amount you sent ({currency})",
+        "sent_asked": "They asked for {amount}.",
+        "sent_difference": "{amount} is not debited. It stays in their available balance.",
+        "sent_too_high": "You can't send more than they asked for.",
+        "sent_invalid": "Enter the amount you sent, greater than zero."
       }
     },
     "request_details": {
@@ -926,7 +932,8 @@
       "wise_approved_at": "Recipient approved",
       "cash_collector_name": "Collector Name",
       "cash_phone": "Phone Number",
-      "cash_note": "Paid in cash, by hand"
+      "cash_note": "Paid in cash, by hand",
+      "asked_amount": "Asked for"
     },
     "withdrawal_details": {
       "title": "Withdrawal Details",
@@ -1053,6 +1060,14 @@
       "collected": "Collected from organisations",
       "cost": "Printing cost",
       "profit": "Printing profit"
+    },
+    "pay": {
+      "title": "Ticketwaze Pay",
+      "intro": "Payments taken for partner organisations. The organisation is credited its share, the provider takes its fee (Moncash 2.5%, Natcash 4%, Stripe 2.9% + 30 cents), and what is left is ours.",
+      "collected": "Paid by payers",
+      "organisation": "Credited to organisations",
+      "processing": "Provider fees",
+      "kept": "Ticketwaze keeps"
     }
   },
   "Payments": {
@@ -2167,6 +2182,14 @@
       "admins": {
         "title": "Administrators",
         "description": "Invite admins and manage their roles and permissions."
+      },
+      "partners": {
+        "title": "Partners",
+        "description": "Partner organisations and their payments."
+      },
+      "badges": {
+        "title": "Badges",
+        "description": "Staff and member QR badges, with scan history."
       }
     }
   },
@@ -2482,7 +2505,7 @@
   },
   "PartnersList": {
     "title": "Partners",
-    "intro": "Payments Ticketwaze Pay collects on behalf of our partners and of the organisations that use it. This money is theirs: it is not counted in Payments, Finance or Analytics.",
+    "intro": "The platforms and organisations that take payments through Ticketwaze Pay. Open a partner to see its payments, fees and settings. This money is theirs: it is not counted in Payments, Finance or Analytics.",
     "collected": "Collected for {name}",
     "breakdown": "{count, plural, =0 {No payments} one {# payment} other {# payments}} · Moncash {moncash} · Card {stripe}",
     "unnotified": "{count, plural, one {# paid payment} other {# paid payments}} not yet confirmed to the partner",
@@ -2497,7 +2520,9 @@
       "PENDING": "Pending",
       "FAILED": "Failed",
       "CANCELLED": "Cancelled",
-      "search": "Reference, payer or transaction"
+      "search": "Reference, payer or transaction",
+      "active": "Active",
+      "paused": "Paused"
     },
     "status": {
       "SUCCESSFUL": "SUCCESSFUL",
@@ -2533,12 +2558,13 @@
       "balance": {
         "pending": "In the pending balance",
         "available": "Available to withdraw"
-      }
+      },
+      "fee_split": "{fee} fee · {provider} provider · {net} credited"
     },
     "manage": {
       "title": "Configuration",
       "intro": "The platforms allowed to take payments through Ticketwaze Pay: their API key, where we confirm each payment, and the sites a payer may return to.",
-      "new": "New partner",
+      "new": "Add partner",
       "empty": "No partners yet. Create one to get its API key.",
       "none": "None",
       "active": "Active",
@@ -2634,12 +2660,102 @@
         "INVALID_URL": "One of the addresses is not a valid URL.",
         "INVALID_FIELDS": "Check the name, identifier and addresses.",
         "PARTNER_HAS_PAYMENTS": "This partner has payments: pause it instead.",
-        "generic": "Something went wrong. Try again."
+        "generic": "Something went wrong. Try again.",
+        "ORGANISATION_REQUIRED": "Choose the organisation this partner belongs to.",
+        "ORGANISATION_NOT_FOUND": "This organisation no longer exists.",
+        "INVALID_FEE": "One of the fees is not valid.",
+        "PARTNER_NOT_FOUND": "Partner not found."
       },
       "owner": "Organisation: {name}"
     },
     "owner": "Organisation: {name}",
-    "after_fees": "Credited after fees: {owed}. Still pending: {held}."
+    "after_fees": "Credited after fees: {owed}. Still pending: {held}.",
+    "default_fees": "Default fees",
+    "summary": {
+      "collected": "Collected",
+      "net": "Net to partners",
+      "held": "In 3-day hold",
+      "partners": "Partners",
+      "collected_note": "{count, plural, =0 {No payments yet} one {# successful payment} other {# successful payments}}",
+      "net_note": "Fees {fees} · Ticketwaze keeps {margin}",
+      "held_note": "Not yet withdrawable",
+      "partners_note": "{active} active",
+      "hints": {
+        "collected": "Everything successfully paid to partners, in HTG at the rate of each payment.",
+        "net": "What partners were credited after Ticketwaze Pay fees.",
+        "held": "The part of the net still in the pending balance, before it can be withdrawn.",
+        "partners": "Every Ticketwaze Pay account."
+      }
+    },
+    "table": {
+      "title": "All partners",
+      "search": "Search partners",
+      "partner": "Partner",
+      "collected": "Collected",
+      "net": "Net",
+      "payments": "Payments",
+      "fees": "Fees",
+      "status": "Status",
+      "actions": "Actions",
+      "organisation": "Organisation: {name}",
+      "legacy": "Direct partner, no organisation",
+      "held": "{held} on hold",
+      "empty": "No partners yet. Add one for an organisation to give it an API key.",
+      "no_results": "No partner matches your search."
+    },
+    "fees_badge": {
+      "custom": "Custom",
+      "default": "Default"
+    },
+    "detail": {
+      "back": "Back",
+      "not_found": "Partner not found.",
+      "settings": "Settings",
+      "no_history": "This partner has not taken any payment yet.",
+      "tiles": {
+        "collected": "Collected",
+        "net": "Net to partner",
+        "held": "In 3-day hold",
+        "payments": "Payments"
+      }
+    },
+    "fees": {
+      "title": "Fees",
+      "intro": "Ticketwaze’s fee on this partner’s payments. It comes out of what the partner is credited; the payer is charged the price. The provider’s fees are inside it.",
+      "legacy": "This partner has no organisation: its payers pay the provider’s checkout fee on top of the price, so there is no fee to set.",
+      "edit": "Edit fees",
+      "partner_title": "Fees for {name}",
+      "default_title": "Default fees",
+      "partner_intro": "Follow the global fee, or set one fee for this partner: a percentage or a fixed amount in HTG. A change applies from the next payment.",
+      "default_intro": "Ticketwaze’s fee on every payment, whatever the method, unless a partner has its own: a percentage or a fixed amount in HTG. Both values are kept, so you can switch between them. A change applies from the next payment.",
+      "use_default": "Use the default fee ({fee})",
+      "value_percent": "Percentage (%)",
+      "value_fixed": "Amount (HTG)",
+      "example": "On a {amount} payment: Ticketwaze’s fee is {fee}, the partner is credited {net}.",
+      "save": "Save fees",
+      "saved": "Fees saved.",
+      "failed": "The fees could not be saved. Try again.",
+      "invalid": "Enter a valid fee: a percentage under 100, or an amount of 0 or more.",
+      "ticketwaze_fee": "Ticketwaze’s fee",
+      "included_note": "The provider’s fees (Moncash, Natcash, card) are inside this fee: Ticketwaze pays them out of it.",
+      "percent_title": "Percentage",
+      "percent_body": "A share of each payment, for example 5%.",
+      "fixed_title": "Fixed amount",
+      "fixed_body": "The same amount on every payment, in HTG. Card payments are charged in USD, so it is converted at the current rate."
+    },
+    "picker": {
+      "label": "Organisation",
+      "search": "Search by organisation or owner email",
+      "none": "No organisation matches. The person must create an organisation first.",
+      "hint": "A partner is an organisation’s account: what it collects is paid into this organisation.",
+      "suspended": "Suspended",
+      "kyc": {
+        "approved": "Verified",
+        "pending": "KYC pending",
+        "unverified": "Not verified",
+        "rejected": "KYC rejected"
+      }
+    }
   },
   "PrintOrders": {
     "title": "Orders",
@@ -2771,5 +2887,73 @@
         "confirm": "Start printing"
       }
     }
+  },
+  "Badges": {
+    "title": "Badges",
+    "intro": "QR badges for Ticketwaze employees, members and staff. One badge opens every activity: the door scanner checks it in and out like a ticket, and you can suspend or revoke it at any time.",
+    "roles": {
+      "employee": "Employee",
+      "member": "Member",
+      "staff": "Staff"
+    },
+    "status": {
+      "active": "Active",
+      "suspended": "Suspended",
+      "revoked": "Revoked"
+    },
+    "expires": "Expires",
+    "expired": "Expired",
+    "filters": {
+      "role_label": "Role",
+      "role": "All roles",
+      "status_label": "Status",
+      "status": "All statuses",
+      "search": "Search by name"
+    },
+    "actions": {
+      "create": "New badge",
+      "print": "Print",
+      "print_selected": "Print selected ({count})",
+      "select": "Select {name}",
+      "edit": "Edit",
+      "suspend": "Suspend",
+      "activate": "Activate",
+      "reissue": "New QR",
+      "revoke": "Revoke"
+    },
+    "confirm": {
+      "revoke": "Revoke the badge of {name}? This cannot be undone.",
+      "reissue": "Issue a new QR for {name}? The old printed badge will stop working immediately."
+    },
+    "form": {
+      "create_title": "New badge",
+      "edit_title": "Edit badge",
+      "full_name": "Full name",
+      "role": "Role",
+      "job_title": "Job title (optional)",
+      "expires": "Expires on (optional)",
+      "choose_photo": "Choose photo",
+      "change_photo": "Change photo",
+      "photo_hint": "A clear face photo. JPG, PNG or WebP.",
+      "photo_required": "Add a photo for the badge.",
+      "create": "Create badge",
+      "save": "Save changes",
+      "saving": "Saving…"
+    },
+    "print": {
+      "button": "Print badges",
+      "count": "{count} badge(s) ready to print.",
+      "skipped": "Suspended and revoked badges are not printed.",
+      "empty": "No active badge to print."
+    },
+    "toasts": {
+      "saved": "Saved",
+      "error": "Something went wrong"
+    },
+    "empty": "No badges yet. Create the first one for an employee, member or staff.",
+    "no_results": "No badge matches these filters.",
+    "load_error": "Could not load the badges.",
+    "prev": "Previous",
+    "next": "Next"
   }
 }

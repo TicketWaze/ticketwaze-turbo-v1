@@ -44,7 +44,7 @@ type Mode = "qr" | "ticket_id";
 
 /**
  * Mirrors the API's `getCheckingWindowStatus` in `services/ticket_checking.ts`:
- * the window opens an hour before the first day's start time and closes at the
+ * the window opens 3 hours before the first day's start time and closes at the
  * last day's end time, each in its own timezone.
  *
  * Only ever used to explain the answer without a round trip — the API decides.
@@ -69,7 +69,7 @@ export function getCheckingWindowStatus(event: Event): {
 
   const checkingOpens = DateTime.fromISO(`${firstDate}T${firstDay.startTime}`, {
     zone: firstDay.timezone,
-  }).minus({ hours: 1 });
+  }).minus({ hours: 3 });
 
   // An overnight last day (20:00 → 02:00) closes the next morning.
   const checkingCloses = DateTime.fromISO(`${lastDate}T${lastDay.endTime}`, {

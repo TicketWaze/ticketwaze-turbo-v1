@@ -4,6 +4,11 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "motion/react";
 import { MembershipTier } from "@ticketwaze/typescript-config";
+import { useSession } from "next-auth/react";
+import type { EventDraft } from "@/actions/EventActions";
+import { draftToDefaults, type DraftDefaults } from "@/lib/eventDraft";
+import AiDraftCard from "@/components/create/AiDraftCard";
+import AiBusyOverlay from "@/components/create/AiBusyOverlay";
 import { useRouter } from "@/i18n/navigation";
 import {
   Select,
@@ -48,7 +53,40 @@ export default function CreateEventFlow({
 }) {
   const t = useTranslations("Events.create_event");
   const router = useRouter();
+  const { data: session } = useSession();
+  const organisationId = session?.activeOrganisation?.organisationId;
   const [kind, setKind] = useState<Kind | null>(initialKind);
+
+  // "Draft with AI" (physical events). The text, flyer and results live here,
+  // not in the card, because each new draft remounts the form (new key) so the
+  // fields pick up the drafted values at mount.
+  const [aiText, setAiText] = useState("");
+  const [aiFlyer, setAiFlyer] = useState<File | null>(null);
+  const [aiNotes, setAiNotes] = useState<string[]>([]);
+  const [aiRemaining, setAiRemaining] = useState<number | null>(null);
+  // A draft request is in flight: the whole page is locked until it returns.
+  const [aiBusy, setAiBusy] = useState(false);
+  const [draft, setDraft] = useState<
+    (DraftDefaults & { image?: File }) | null
+  >(null);
+  const [draftKey, setDraftKey] = useState(0);
+  const applyDraft = (
+    next: EventDraft,
+    flyer: File | null,
+    remainingToday: number,
+  ) => {
+    setDraft({
+      ...draftToDefaults(next, membershipTier, {
+        general: "General",
+        generalDescription: t("general.description"),
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      }),
+      image: flyer ?? undefined,
+    });
+    setAiNotes(next.notes);
+    setAiRemaining(remainingToday);
+    setDraftKey((k) => k + 1);
+  };
   const exit = () => router.push("/events/create");
 
   const typeCard = (
@@ -70,6 +108,8 @@ export default function CreateEventFlow({
   );
 
   return (
+    <>
+    {aiBusy && <AiBusyOverlay />}
     <AnimatePresence mode="wait" initial={false}>
       {kind === "physical" ? (
         <motion.div
@@ -81,9 +121,28 @@ export default function CreateEventFlow({
           transition={{ duration: 0.2 }}
         >
           <CreateInPersonEventForm
+            key={draftKey}
             eventType={category}
             membershipTier={membershipTier}
-            topSlot={typeCard}
+            draft={draft ?? undefined}
+            topSlot={
+              <>
+                {typeCard}
+                {organisationId && (
+                  <AiDraftCard
+                    organisationId={organisationId}
+                    text={aiText}
+                    onTextChange={setAiText}
+                    flyer={aiFlyer}
+                    onFlyerChange={setAiFlyer}
+                    notes={aiNotes}
+                    remaining={aiRemaining}
+                    onBusyChange={setAiBusy}
+                    onDraft={applyDraft}
+                  />
+                )}
+              </>
+            }
             onExit={exit}
           />
         </motion.div>
@@ -137,5 +196,6 @@ export default function CreateEventFlow({
         </motion.div>
       )}
     </AnimatePresence>
+    </>
   );
 }

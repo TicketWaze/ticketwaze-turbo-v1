@@ -11,6 +11,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { PasswordInput } from "@/components/shared/Inputs";
 import { ButtonPrimary } from "@/components/shared/buttons";
 import LoadingCircleSmall from "@/components/shared/LoadingCircleSmall";
+import AuthLoadingSkeleton from "@/components/auth/AuthLoadingSkeleton";
 import {
   AuthHeading,
   AuthItem,
@@ -184,9 +185,9 @@ export default function InvitationWrapper({ token }: { token: string }) {
           <motion.div
             key="loading"
             exit={{ opacity: 0 }}
-            className="w-full h-full flex items-center justify-center"
+            className="w-full h-full"
           >
-            <LoadingCircleSmall />
+            <AuthLoadingSkeleton />
           </motion.div>
         )}
 

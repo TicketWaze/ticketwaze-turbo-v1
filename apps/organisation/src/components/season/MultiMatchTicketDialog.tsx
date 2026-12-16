@@ -10,6 +10,7 @@ import ModalShell from "@/components/shared/ModalShell";
 import { Input } from "@/components/shared/Inputs";
 import { ButtonPrimary, ButtonRed } from "@/components/shared/buttons";
 import LoadingCircleSmall from "@/components/shared/LoadingCircleSmall";
+import { SkField } from "@/components/shared/Skeleton";
 import {
   Select,
   SelectContent,
@@ -177,8 +178,17 @@ export default function MultiMatchTicketDialog({
         className="lg:w-[64rem] max-w-[64rem]"
       >
         {loading ? (
-          <div className="w-full flex justify-center py-16">
-            <LoadingCircleSmall />
+          <div aria-hidden className="w-full flex flex-col gap-8 pt-8">
+            <SkField />
+            <div className="flex flex-col lg:flex-row gap-6">
+              <div className="flex-1">
+                <SkField />
+              </div>
+              <div className="lg:w-[16rem]">
+                <SkField />
+              </div>
+            </div>
+            <SkField />
           </div>
         ) : (
           <div className="w-full flex flex-col gap-8 pt-8 min-w-0">

@@ -61,6 +61,8 @@ export function SettlePayoutDialog({
   resolvedName,
   recipientValue,
   amountUsd,
+  currency,
+  askedAmount,
 }: {
   trigger: React.ReactNode;
   withdrawalRequestId: string;
@@ -75,12 +77,17 @@ export function SettlePayoutDialog({
   resolvedName: string;
   recipientValue: string;
   amountUsd: number;
+  /** The payout's currency, and how much the organisation asked for in it. */
+  currency: string;
+  askedAmount: number;
 }) {
   const t = useTranslations("Payouts.dialogs");
   const [open, setOpen] = useState(false);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [reason, setReason] = useState("");
   const [note, setNote] = useState("");
+  // What was actually sent. Starts as what was asked; lower it if less went out.
+  const [sentText, setSentText] = useState(String(askedAmount));
   const [isLoading, setIsLoading] = useState(false);
   const { data: session } = useSession();
   const locale = useLocale();
@@ -92,8 +99,23 @@ export function SettlePayoutDialog({
       setOutcome(null);
       setReason("");
       setNote("");
+      setSentText(String(askedAmount));
     }
   }
+
+  const sentClean = sentText.trim().replace(",", ".");
+  const sentValue = /^(\d+(\.\d{1,2})?|\.\d{1,2})$/.test(sentClean)
+    ? Number(sentClean)
+    : NaN;
+  const sentError: string | null = !(sentValue > 0)
+    ? t("settle.sent_invalid")
+    : sentValue > askedAmount + 0.001
+      ? t("settle.sent_too_high")
+      : null;
+  const staysInBalance = Math.max(
+    0,
+    Math.round((askedAmount - (sentValue || 0)) * 100) / 100,
+  );
 
   const blockedFromSending = isWise && !canSendWise;
 
@@ -130,7 +152,14 @@ export function SettlePayoutDialog({
         ? await ApproveWisePayoutAction(token, locale, withdrawalRequestId)
         : isWise
           ? await ConfirmWiseSentAction(token, locale, withdrawalRequestId, note)
-          : await MarkPaidAction(token, locale, withdrawalRequestId, note);
+          : await MarkPaidAction(
+              token,
+              locale,
+              withdrawalRequestId,
+              note,
+              // Only when less than was asked, so a full payout stays exact.
+              sentValue < askedAmount - 0.001 ? sentValue : undefined,
+            );
 
     if (result.status === "success" || result.status === "sucess") {
       handleOpenChange(false);
@@ -151,7 +180,8 @@ export function SettlePayoutDialog({
     isLoading ||
     !outcome ||
     (outcome === "failed" && !reason.trim()) ||
-    (outcome === "successful" && blockedFromSending);
+    (outcome === "successful" && blockedFromSending) ||
+    (outcome === "successful" && !isWise && sentError !== null);
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -249,6 +279,48 @@ export function SettlePayoutDialog({
                   <span className="text-neutral-500 text-[1.3rem]">USD</span>
                 </span>
               </Field>
+            </div>
+          )}
+
+          {/* What was actually sent. It can be less than the ask; the difference
+              is not debited and stays in the organisation's balance. */}
+          {outcome === "successful" && !isWise && !blockedFromSending && (
+            <div className="flex flex-col gap-2">
+              <label className="text-[1.3rem] leading-6 text-neutral-500 uppercase font-medium tracking-wide px-2">
+                {t("settle.sent_label", { currency })}
+              </label>
+              <input
+                value={sentText}
+                inputMode="decimal"
+                autoComplete="off"
+                onChange={(e) =>
+                  setSentText(
+                    e.target.value
+                      .replace(/[^\d.,]/g, "")
+                      .replace(/,/g, ".")
+                      .replace(/^(\d*\.?\d{0,2}).*$/, "$1"),
+                  )
+                }
+                className="bg-neutral-100 rounded-[5rem] px-8 py-6 text-[1.5rem] leading-8 text-deep-200 outline-none border border-transparent focus:border-primary-500 transition-colors"
+              />
+              <p className="text-[1.3rem] leading-6 text-neutral-600 px-2">
+                {t("settle.sent_asked", {
+                  amount: `${askedAmount.toLocaleString()} ${currency}`,
+                })}
+              </p>
+              {sentError ? (
+                <p className="text-[1.3rem] leading-6 text-failure px-2">
+                  {sentError}
+                </p>
+              ) : (
+                staysInBalance > 0 && (
+                  <p className="text-[1.3rem] leading-6 text-[#EA961C] font-medium px-2">
+                    {t("settle.sent_difference", {
+                      amount: `${staysInBalance.toLocaleString()} ${currency}`,
+                    })}
+                  </p>
+                )
+              )}
             </div>
           )}
 

@@ -105,6 +105,10 @@ export default function PayoutRequestPageWrapper({
                 request.wiseRecipientValue ?? request.accountNumber
               }
               amountUsd={request.usdAmount}
+              currency={request.currency}
+              askedAmount={
+                request.currency === "USD" ? request.usdAmount : request.amount
+              }
               trigger={
                 <ButtonPrimary className="py-[7.5px]">
                   {request.status === "APPROVED"
@@ -175,6 +179,20 @@ export default function PayoutRequestPageWrapper({
                         {request.currency === "USD"
                           ? request.usdAmount.toLocaleString()
                           : request.amount.toLocaleString()}
+                      </span>{" "}
+                      <span className="text-neutral-500 text-[1.3rem]">
+                        {request.currency}
+                      </span>
+                    </span>,
+                  ],
+                  request.requestedAmount != null && [
+                    t("request_details.asked_amount"),
+                    <span key="asked">
+                      <span className="font-medium">
+                        {(request.currency === "USD"
+                          ? (request.requestedUsdAmount ?? 0)
+                          : request.requestedAmount
+                        ).toLocaleString()}
                       </span>{" "}
                       <span className="text-neutral-500 text-[1.3rem]">
                         {request.currency}

@@ -926,7 +926,8 @@
       "natcash_number_invalid": "Le numéro Natcash doit comporter exactement 8 chiffres",
       "cash_collector_name": "Saisissez le nom de la personne qui récupère l'argent",
       "cash_phone": "Saisissez un numéro de téléphone où vous joindre",
-      "cash_phone_invalid": "Le numéro de téléphone doit comporter exactement 8 chiffres"
+      "cash_phone_invalid": "Le numéro de téléphone doit comporter exactement 8 chiffres",
+      "amount_too_high": "Ce montant dépasse votre solde disponible."
     },
     "withdrawSuccess": "Votre demande de retrait a été soumise avec succès et est en cours de traitement.",
     "breakdown": "Répartition",
@@ -1086,7 +1087,12 @@
       "success_description": "Votre demande de retrait est en route. Notre équipe traite les paiements sous 1 à 3 jours ouvrables et vous recevrez une confirmation dès l’envoi des fonds.",
       "opening": "Ouverture de la page Finance…",
       "no_pin": "Créez d’abord votre code de retrait.",
-      "pin_locked": "Trop de codes incorrects. Les retraits sont bloqués pendant 30 minutes."
+      "pin_locked": "Trop de codes incorrects. Les retraits sont bloqués pendant 30 minutes.",
+      "amount_title": "Montant",
+      "amount_label": "Montant à retirer",
+      "amount_max": "Max",
+      "amount_available": "Disponible : {amount}",
+      "amount_hint": "Deux décimales au maximum. Ce que vous laissez reste dans votre solde."
     },
     "pay": {
       "title": "Ticketwaze Pay",
@@ -2256,7 +2262,37 @@
       "kick_off": "Coup d'envoi",
       "kick_off_hint": "Le match se termine automatiquement 3 heures après le coup d'envoi.",
       "sport_placeholder": "Choisissez le sport",
-      "past_venues": "Vos stades"
+      "past_venues": "Vos stades",
+      "ai_draft": {
+        "title": "Rédiger avec l’IA",
+        "intro": "Collez les détails ou ajoutez l’affiche, et nous remplissons le formulaire pour vous. Vous vérifiez et modifiez tout avant de publier.",
+        "placeholder": "Collez ce que vous avez : nom, date, lieu, prix des billets… (facultatif si vous ajoutez une affiche)",
+        "add_flyer": "Ajouter l’affiche",
+        "flyer_added": "Affiche ajoutée",
+        "flyer_remove": "Retirer l’affiche",
+        "draft": "Rédiger mon événement",
+        "drafting": "Lecture en cours… quelques secondes",
+        "done": "Brouillon prêt. Vérifiez chaque champ avant de continuer.",
+        "remaining": "{count, plural, =0 {Plus de brouillon aujourd’hui} one {# brouillon restant aujourd’hui} other {# brouillons restants aujourd’hui}}",
+        "check_title": "À vérifier",
+        "errors": {
+          "AI_COOLDOWN": "Patientez quelques secondes avant de rédiger à nouveau.",
+          "AI_COOLDOWN_WAIT": "Patientez {seconds} secondes avant de rédiger à nouveau.",
+          "AI_USER_DAILY": "Vous avez utilisé tous vos brouillons d’aujourd’hui. Réessayez demain, ou remplissez le formulaire vous-même.",
+          "AI_ORG_DAILY": "Votre organisation a utilisé tous ses brouillons d’aujourd’hui. Réessayez demain, ou remplissez le formulaire vous-même.",
+          "AI_BUDGET_MONTH": "La rédaction par IA est en pause pour le moment. Veuillez remplir le formulaire vous-même.",
+          "AI_UNAVAILABLE": "La rédaction par IA n’est pas disponible pour le moment. Veuillez remplir le formulaire vous-même.",
+          "AI_TEXT_TOO_LONG": "Ce texte est trop long. Gardez l’essentiel (3 000 caractères maximum).",
+          "AI_BAD_IMAGE": "Nous n’avons pas pu utiliser cette image. Utilisez une affiche JPG, PNG ou WebP.",
+          "AI_NO_INPUT": "Ajoutez d’abord du texte ou une affiche.",
+          "AI_REFUSED": "Nous n’avons pas pu rédiger à partir de cela. Veuillez remplir le formulaire vous-même.",
+          "AI_TOO_LONG": "C’était trop à lire d’un coup. Essayez un texte plus court ou une seule affiche.",
+          "AI_UNREADABLE": "Nous n’avons pas pu lire cela. Réessayez, ou remplissez le formulaire vous-même.",
+          "AI_FAILED": "Une erreur s’est produite. Réessayez dans un instant."
+        },
+        "busy_title": "Rédaction de votre événement…",
+        "busy_hint": "Patientez quelques secondes. La page est verrouillée pour que rien de ce que vous saisissez ne soit écrasé."
+      }
     },
     "sale_price_preview": {
       "title": "Ce que vos acheteurs paieront",

@@ -927,7 +927,8 @@
       "natcash_number_invalid": "The Natcash number must be exactly 8 digits",
       "cash_collector_name": "Enter the name of the person collecting the money",
       "cash_phone": "Enter a phone number we can reach you on",
-      "cash_phone_invalid": "The phone number must be exactly 8 digits"
+      "cash_phone_invalid": "The phone number must be exactly 8 digits",
+      "amount_too_high": "That is more than your available balance."
     },
     "withdrawSuccess": "Your withdrawal request has been successfully submitted and is now being processed.",
     "breakdown": "Breakdown",
@@ -1087,7 +1088,12 @@
       "success_description": "Your withdrawal request is on its way. Our team processes payouts within 1–3 business days, and you’ll get a confirmation once the money is sent.",
       "opening": "Opening finance page…",
       "no_pin": "Create your withdrawal PIN first.",
-      "pin_locked": "Too many incorrect PINs. Withdrawals are locked for 30 minutes."
+      "pin_locked": "Too many incorrect PINs. Withdrawals are locked for 30 minutes.",
+      "amount_title": "Amount",
+      "amount_label": "Amount to withdraw",
+      "amount_max": "Max",
+      "amount_available": "Available: {amount}",
+      "amount_hint": "Up to two decimals. Whatever you leave stays in your balance."
     },
     "pay": {
       "title": "Ticketwaze Pay",
@@ -2261,7 +2267,37 @@
       "kick_off": "Kick-off",
       "kick_off_hint": "The match is set to end 3 hours after kick-off.",
       "sport_placeholder": "Choose the sport",
-      "past_venues": "Your venues"
+      "past_venues": "Your venues",
+      "ai_draft": {
+        "title": "Draft with AI",
+        "intro": "Paste the details or add the flyer, and we fill in the form for you. You check and edit everything before publishing.",
+        "placeholder": "Paste anything you have: name, date, venue, ticket prices… (optional if you add a flyer)",
+        "add_flyer": "Add flyer",
+        "flyer_added": "Flyer added",
+        "flyer_remove": "Remove flyer",
+        "draft": "Draft my event",
+        "drafting": "Reading… this takes a few seconds",
+        "done": "Draft ready. Check every field before you continue.",
+        "remaining": "{count, plural, =0 {No drafts left today} one {# draft left today} other {# drafts left today}}",
+        "check_title": "Please check",
+        "errors": {
+          "AI_COOLDOWN": "Please wait a few seconds before drafting again.",
+          "AI_COOLDOWN_WAIT": "Please wait {seconds} seconds before drafting again.",
+          "AI_USER_DAILY": "You have used all your drafts for today. Try again tomorrow, or fill in the form yourself.",
+          "AI_ORG_DAILY": "Your organisation has used all its drafts for today. Try again tomorrow, or fill in the form yourself.",
+          "AI_BUDGET_MONTH": "AI drafting is paused for now. Please fill in the form yourself.",
+          "AI_UNAVAILABLE": "AI drafting is not available right now. Please fill in the form yourself.",
+          "AI_TEXT_TOO_LONG": "That text is too long. Keep the essentials (up to 3,000 characters).",
+          "AI_BAD_IMAGE": "We could not use that image. Use a JPG, PNG or WebP flyer.",
+          "AI_NO_INPUT": "Add some text or a flyer first.",
+          "AI_REFUSED": "We could not draft from that. Please fill in the form yourself.",
+          "AI_TOO_LONG": "That was too much to read at once. Try shorter text or one flyer.",
+          "AI_UNREADABLE": "We could not read that. Try again, or fill in the form yourself.",
+          "AI_FAILED": "Something went wrong. Try again in a moment."
+        },
+        "busy_title": "Drafting your event…",
+        "busy_hint": "Please wait a few seconds. The page is locked so nothing you type gets overwritten."
+      }
     },
     "price_preview": {
       "title": "What your attendees will pay",

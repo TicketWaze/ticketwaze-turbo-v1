@@ -7,6 +7,8 @@ export async function MarkPaidAction(
   locale: string,
   withdrawalRequestId: string,
   adminNote?: string,
+  /** What was actually sent, in the payout's currency. Left out = what was asked. */
+  sentAmount?: number,
 ) {
   try {
     const request = await fetch(
@@ -19,9 +21,10 @@ export async function MarkPaidAction(
           "Accept-Language": locale,
           origin: process.env.NEXT_PUBLIC_ADMIN_URL!,
         },
-        body: JSON.stringify(
-          adminNote?.trim() ? { adminNote: adminNote.trim() } : {},
-        ),
+        body: JSON.stringify({
+          ...(adminNote?.trim() ? { adminNote: adminNote.trim() } : {}),
+          ...(sentAmount !== undefined ? { sentAmount } : {}),
+        }),
       },
     );
     const data = await request.json();

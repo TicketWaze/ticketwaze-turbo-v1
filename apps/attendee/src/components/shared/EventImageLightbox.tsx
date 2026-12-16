@@ -70,7 +70,7 @@ export default function EventImageLightbox({
             onClick={() => setOpen(false)}
           >
             {/* Backdrop */}
-            <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
+            <div className="absolute inset-0 bg-black/80 backdrop-blur-[3px]" />
 
             {/* Close button */}
             <button

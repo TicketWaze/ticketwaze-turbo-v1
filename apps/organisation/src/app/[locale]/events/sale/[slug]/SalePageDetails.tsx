@@ -17,6 +17,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import SaleMoreComponent from "./components/SaleMoreComponent";
+import { SkTable } from "@/components/shared/Skeleton";
 
 /**
  * THE SELLER'S PAGE FOR ONE DIGITAL PRODUCT.
@@ -270,8 +271,8 @@ export default function SalePageDetails({ sale }: { sale: Sale }) {
             when the table is empty. */}
         <div className="relative min-h-40">
           {searching && (
-            <div className="absolute inset-0 z-10 flex items-start justify-center pt-20 bg-white/70">
-              <LoadingCircleSmall />
+            <div aria-hidden className="absolute inset-0 z-10 bg-white">
+              <SkTable rows={6} cols={4} />
             </div>
           )}
           <Table className={"mt-4"}>
