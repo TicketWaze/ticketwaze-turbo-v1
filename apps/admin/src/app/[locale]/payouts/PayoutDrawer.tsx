@@ -168,6 +168,8 @@ export default function PayoutDrawer({ row, onSettled }: { row: PayoutRow; onSet
               resolvedName={row.wise?.resolvedName ?? row.accountName ?? ""}
               recipientValue={row.wise?.recipientValue ?? row.accountNumber ?? ""}
               amountUsd={row.amount.usd}
+              currency={row.currency}
+              askedAmount={row.currency === "USD" ? row.amount.usd : row.amount.htg}
               trigger={
                 <ButtonPrimary className="w-full lg:flex-1">
                   {row.status === "APPROVED" ? t("drawer.confirm_sent") : t("drawer.approve")}

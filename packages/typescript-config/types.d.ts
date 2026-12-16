@@ -1030,6 +1030,10 @@ export interface WithdrawalRequest {
   accountNumber: string;
   amount: number;
   usdAmount: number;
+  /** What the organisation asked for, only when less than that was sent
+   *  (then amount / usdAmount hold what was actually sent). */
+  requestedAmount?: number | null;
+  requestedUsdAmount?: number | null;
   /**
    * "APPROVED" is Wise-only: the recipient has been confirmed on the Ticketwaze
    * Wise account and somebody is expected to make the transfer by hand. Still

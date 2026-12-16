@@ -897,7 +897,12 @@
         "wise_approve_title": "Approuver — ajouter le bénéficiaire",
         "wise_approve_hint": "Confirme le bénéficiaire chez Wise. Aucun montant n'est déplacé. Vous envoyez le virement vous-même ensuite.",
         "wise_sent_title": "Réussi — je l'ai envoyé",
-        "wise_sent_hint": "Vous avez déjà envoyé ce virement chez Wise. Enregistre l'opération et débite le solde."
+        "wise_sent_hint": "Vous avez déjà envoyé ce virement chez Wise. Enregistre l'opération et débite le solde.",
+        "sent_label": "Montant envoyé ({currency})",
+        "sent_asked": "Montant demandé : {amount}.",
+        "sent_difference": "{amount} n’est pas débité. Cela reste dans leur solde disponible.",
+        "sent_too_high": "Vous ne pouvez pas envoyer plus que le montant demandé.",
+        "sent_invalid": "Saisissez le montant envoyé, supérieur à zéro."
       }
     },
     "request_details": {
@@ -920,7 +925,8 @@
       "wise_approved_at": "Bénéficiaire approuvé",
       "cash_collector_name": "Nom du bénéficiaire",
       "cash_phone": "Numéro de téléphone",
-      "cash_note": "Payé en espèces, en main propre"
+      "cash_note": "Payé en espèces, en main propre",
+      "asked_amount": "Montant demandé"
     },
     "withdrawal_details": {
       "title": "Détails du retrait",

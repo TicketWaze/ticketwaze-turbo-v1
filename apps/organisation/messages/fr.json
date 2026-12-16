@@ -926,7 +926,8 @@
       "natcash_number_invalid": "Le numéro Natcash doit comporter exactement 8 chiffres",
       "cash_collector_name": "Saisissez le nom de la personne qui récupère l'argent",
       "cash_phone": "Saisissez un numéro de téléphone où vous joindre",
-      "cash_phone_invalid": "Le numéro de téléphone doit comporter exactement 8 chiffres"
+      "cash_phone_invalid": "Le numéro de téléphone doit comporter exactement 8 chiffres",
+      "amount_too_high": "Ce montant dépasse votre solde disponible."
     },
     "withdrawSuccess": "Votre demande de retrait a été soumise avec succès et est en cours de traitement.",
     "breakdown": "Répartition",
@@ -1086,7 +1087,12 @@
       "success_description": "Votre demande de retrait est en route. Notre équipe traite les paiements sous 1 à 3 jours ouvrables et vous recevrez une confirmation dès l’envoi des fonds.",
       "opening": "Ouverture de la page Finance…",
       "no_pin": "Créez d’abord votre code de retrait.",
-      "pin_locked": "Trop de codes incorrects. Les retraits sont bloqués pendant 30 minutes."
+      "pin_locked": "Trop de codes incorrects. Les retraits sont bloqués pendant 30 minutes.",
+      "amount_title": "Montant",
+      "amount_label": "Montant à retirer",
+      "amount_max": "Max",
+      "amount_available": "Disponible : {amount}",
+      "amount_hint": "Deux décimales au maximum. Ce que vous laissez reste dans votre solde."
     },
     "pay": {
       "title": "Ticketwaze Pay",

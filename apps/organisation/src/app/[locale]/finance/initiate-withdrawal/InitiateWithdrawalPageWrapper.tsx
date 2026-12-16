@@ -42,7 +42,8 @@ type Method = "bank" | "moncash" | "natcash" | "cash";
  * account details (saved ones pre-filled, with "Save details for future
  * payment") and the 4-digit PIN. With no PIN yet, the button reads "Create
  * withdrawal pin" and opens Create Withdrawal Pin first. The whole available
- * balance is withdrawn; only a bank payout picks HTG or USD.
+ * balance is the default amount; the organiser can type a smaller one (two
+ * decimals at most), and only a bank payout picks HTG or USD.
  */
 export default function InitiateWithdrawalPageWrapper({
   organisation,
@@ -99,10 +100,30 @@ export default function InitiateWithdrawalPageWrapper({
 
   // Moncash, Natcash and cash settle in gourdes; a bank payout picks.
   const payCurrency: "HTG" | "USD" = method === "bank" ? bankCurrency : "HTG";
+  // The whole available balance in that currency: the most that can be asked for.
   const payAmount =
     payCurrency === "USD"
       ? Number(organisation.usdAvailableBalance) || 0
       : Number(organisation.availableBalance) || 0;
+
+  // What to withdraw. Untouched, it follows the whole balance; once typed in,
+  // it belongs to the currency it was typed for, so switching HTG/USD on a
+  // bank payout starts again from that currency's full balance.
+  const fullText = String(Math.round(payAmount * 100) / 100);
+  const [typed, setTyped] = useState<{ currency: string; text: string } | null>(
+    null,
+  );
+  const amountText = typed && typed.currency === payCurrency ? typed.text : fullText;
+  const amountClean = amountText.trim().replace(",", ".");
+  const amountValue = /^(\d+(\.\d{1,2})?|\.\d{1,2})$/.test(amountClean)
+    ? Number(amountClean)
+    : NaN;
+  const amountError: string | null = !(amountValue > 0)
+    ? t("errors.invalidAmount")
+    : amountValue > payAmount + 0.001
+      ? t("errors.amount_too_high")
+      : null;
+  const [amountTouched, setAmountTouched] = useState(false);
 
   const destination: Record<Method, { holder: string; number: string }> = {
     bank: { holder: bank.holder, number: bank.number },
@@ -145,6 +166,11 @@ export default function InitiateWithdrawalPageWrapper({
       if (!eight(cash.number)) return fail("cash_phone_invalid");
     }
     if (payAmount <= 0) return fail("insufficient");
+    if (amountError) {
+      setAmountTouched(true);
+      toast.error(amountError);
+      return false;
+    }
     return true;
   }
 
@@ -167,6 +193,8 @@ export default function InitiateWithdrawalPageWrapper({
           accountName: holder.trim(),
           accountNumber: number.trim(),
           currency: payCurrency,
+          // Left out when it is the whole balance, so that stays exact.
+          ...(amountValue < payAmount - 0.001 ? { amount: amountValue } : {}),
           ...(method === "bank" ? { bankName: bank.name.trim() } : {}),
         },
       );
@@ -219,6 +247,8 @@ export default function InitiateWithdrawalPageWrapper({
         pin_locked: ti("pin_locked"),
         Unauthorized: t("errors.Unauthorized"),
         insufficient: t("errors.insufficient"),
+        amount_too_high: t("errors.amount_too_high"),
+        amount_invalid: t("errors.invalidAmount"),
         pending_exists: t("errors.pending_exists"),
       };
       if (code === "pin") {
@@ -545,9 +575,52 @@ export default function InitiateWithdrawalPageWrapper({
                           </span>
                         </label>
                       )}
+                    </Section>
+
+                    <Section title={ti("amount_title")}>
+                      <Input
+                        inputMode="decimal"
+                        autoComplete="off"
+                        value={amountText}
+                        onChange={(e) => {
+                          // Digits and one decimal separator, two decimals at most.
+                          const v = e.target.value
+                            .replace(/[^\d.,]/g, "")
+                            .replace(/,/g, ".")
+                            .replace(/^(\d*\.?\d{0,2}).*$/, "$1");
+                          setTyped({ currency: payCurrency, text: v });
+                          setAmountTouched(true);
+                        }}
+                        onBlur={() => setAmountTouched(true)}
+                        error={amountTouched ? (amountError ?? undefined) : undefined}
+                        trailing={
+                          <span className="flex items-center gap-4">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setTyped(null);
+                                setAmountTouched(true);
+                              }}
+                              className="text-[1.3rem] font-medium text-primary-500 cursor-pointer"
+                            >
+                              {ti("amount_max")}
+                            </button>
+                            <span className="text-[1.4rem] text-neutral-500">
+                              {payCurrency}
+                            </span>
+                          </span>
+                        }
+                      >
+                        {ti("amount_label")}
+                      </Input>
                       <p className="flex items-center gap-2 text-[1.3rem] text-neutral-600 px-2">
                         <TickCircle size="16" variant="Bulk" color="#349C2E" />
-                        {money(payAmount, payCurrency)}
+                        {ti("amount_available", {
+                          amount: money(payAmount, payCurrency),
+                        })}
+                      </p>
+                      <p className="text-[1.2rem] leading-6 text-neutral-600 px-2">
+                        {ti("amount_hint")}
                       </p>
                     </Section>
 
@@ -593,7 +666,11 @@ export default function InitiateWithdrawalPageWrapper({
         continueLabel={
           step === 0 ? undefined : hasPin ? t("withdraw") : ti("create_pin")
         }
-        disabled={step === 1 && hasPin && (!method || pin.length !== 4)}
+        disabled={
+          step === 1 &&
+          hasPin &&
+          (!method || pin.length !== 4 || amountError !== null)
+        }
         loading={submitting}
       />
 

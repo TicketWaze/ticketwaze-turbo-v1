@@ -904,7 +904,12 @@
         "wise_approve_title": "Approve — add the recipient",
         "wise_approve_hint": "Confirms the recipient in Wise. No money moves. You send the transfer yourself afterwards.",
         "wise_sent_title": "Successful — I sent it",
-        "wise_sent_hint": "You have already sent this transfer in Wise. Records it and debits the balance."
+        "wise_sent_hint": "You have already sent this transfer in Wise. Records it and debits the balance.",
+        "sent_label": "Amount you sent ({currency})",
+        "sent_asked": "They asked for {amount}.",
+        "sent_difference": "{amount} is not debited. It stays in their available balance.",
+        "sent_too_high": "You can't send more than they asked for.",
+        "sent_invalid": "Enter the amount you sent, greater than zero."
       }
     },
     "request_details": {
@@ -927,7 +932,8 @@
       "wise_approved_at": "Recipient approved",
       "cash_collector_name": "Collector Name",
       "cash_phone": "Phone Number",
-      "cash_note": "Paid in cash, by hand"
+      "cash_note": "Paid in cash, by hand",
+      "asked_amount": "Asked for"
     },
     "withdrawal_details": {
       "title": "Withdrawal Details",
