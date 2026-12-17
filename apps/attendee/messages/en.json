@@ -601,7 +601,7 @@
       "history": "You haven’t attended any activities yet. Explore our activities to find something you love!",
       "profile": "Set up your profile to enhance your Ticketwaze experience!",
       "preferences": "Customize your activity preferences to receive tailored recommendations.",
-      "wallet": "Log in to see your balance, tokens and purchases in one place.",
+      "wallet": "Log in to see your balance, bonus and purchases in one place.",
       "settings": "Adjust your account settings to personalize your experience.",
       "organisations": "Follow your favorite organisations to stay updated on their latest activities!",
       "saved": "Save activities you like and find them all here, on every device.",
@@ -674,12 +674,12 @@
       "available": "Available Balance",
       "pending": "Pending Balance"
     },
-    "ticketwazeToken": "Ticketwaze token",
+    "ticketwazeToken": "Ticketwaze bonus",
     "token": "token(s)",
     "invitedUser": "Invited User",
     "user": "user(s)",
     "referralTitle": "Invite Friends",
-    "referralDescription": "Grow Our Community Together Help your friends discover amazing tickets and experiences, and earn 20 Ticketwaze tokens for each successful referral!",
+    "referralDescription": "Grow Our Community Together Help your friends discover amazing tickets and experiences, and earn 10 HTG of Ticketwaze bonus for each successful referral!",
     "copy": "Copy",
     "filters": {
       "all": "All status",
@@ -786,7 +786,10 @@
       "success": "Withdrawal completed successfully",
       "error": "Something went wrong. Please try again.",
       "insufficient_balance": "Insufficient balance to complete this withdrawal"
-    }
+    },
+    "realMoneyTag": "Real money",
+    "bonusTag": "Bonus",
+    "bonusHint": "A gift from Ticketwaze. Spent first on tickets, cannot be withdrawn."
   },
   "Upcoming": {
     "title": "Upcoming Activities",
@@ -1066,7 +1069,7 @@
       "fees_waived_banner": "Waitlist perk applied. This first purchase carries no Ticketwaze fees and no transaction fees.",
       "waived": "Waived",
       "discount": "Discount",
-      "tokens": "Ticketwaze tokens ({tokens})",
+      "tokens": "Ticketwaze bonus ({tokens})",
       "you_saved": "You saved {amount}"
     },
     "footer": {
@@ -1109,12 +1112,13 @@
       "cancel": "Cancel"
     },
     "tokens": {
-      "title": "Ticketwaze tokens",
-      "balance": "{tokens} available",
-      "using": "Using {tokens} tokens",
+      "title": "Ticketwaze bonus",
+      "balance": "{tokens} HTG available",
+      "using": "Using {tokens} HTG of bonus",
       "max": "Use all",
       "none": "Use none",
-      "nothing_to_apply": "Your tokens cannot be applied to this order."
+      "nothing_to_apply": "Your bonus cannot be applied to this order.",
+      "badge": "Gift"
     },
     "success": {
       "sale": {
@@ -1149,7 +1153,7 @@
     "invitedUser": "Invited User",
     "user": "user(s)",
     "referralTitle": "Invite Friends",
-    "referralDescription": "Grow Our Community Together Help your friends discover amazing tickets and experiences, and earn 20 Ticketwaze tokens for each successful referral!",
+    "referralDescription": "Grow Our Community Together Help your friends discover amazing tickets and experiences, and earn 10 HTG of Ticketwaze bonus for each successful referral!",
     "copy": "Copy",
     "placeholders": {
       "firstname": "Firstname",
@@ -1596,7 +1600,7 @@
     },
     "waitlist_tokens": {
       "title": "Your waitlist gift",
-      "body": "You have {tokens} free tokens in your wallet, and your first purchase is free of fees."
+      "body": "You have {tokens} HTG of free bonus in your wallet, and your first purchase is free of fees."
     },
     "profile_incomplete": {
       "title": "Complete your profile",

@@ -581,7 +581,7 @@ export function getBuyerUnitTotal(
   return getUnitPriceBreakdown(currency, price, htgExchangeRate, route).total;
 }
 
-// ── Discount codes and Ticketwaze tokens ──────────────────────────────────────
+// ── Discount codes and Ticketwaze bonus ──────────────────────────────────────
 
 /**
  * TWO REDUCTIONS, FUNDED BY DIFFERENT PEOPLE — the browser's copy of the rule.
@@ -596,20 +596,24 @@ export function getBuyerUnitTotal(
  *   fee stack stays pinned to the FACE price — so the buyer's bill drops by
  *   exactly the headline discount and the fee category never changes.
  *
- *   TICKETWAZE TOKENS are OURS. They come off the grand total after fees.
+ *   TICKETWAZE BONUS is OURS. It comes off the grand total after fees. It is
+ *   held in gourdes (it used to be "tokens", two to the gourde), and the
+ *   functions below keep their old "token" names: read them as "bonus HTG".
  *
  * The order matters and is not interchangeable.
  */
 
-/** 200 tokens = 100 HTG, so a token is worth half a gourde. */
-export const TOKENS_PER_HTG = 2;
+/** The bonus is held in gourdes, one to one. */
+export const TOKENS_PER_HTG = 1;
+
+const floor2 = (n: number) => Math.floor(n * 100 + 1e-9) / 100;
 
 /**
- * What one token is worth, UNROUNDED, in the currency asked for.
+ * What one gourde of bonus is worth, UNROUNDED, in the currency asked for.
  *
- * Unrounded because a single token is worth about $0.0037 and rounding it to
- * the cent gives zero — which would make the clamp below conclude that no
- * number of tokens can be spent on a USD-priced activity.
+ * Unrounded because one gourde is worth about $0.0074 and rounding it to the
+ * cent gives zero — which would make the clamp below conclude that no bonus
+ * can be spent on a USD-priced activity.
  */
 export function unitTokenValue(
   currency: string,
@@ -621,23 +625,23 @@ export function unitTokenValue(
   return 1 / TOKENS_PER_HTG / rate;
 }
 
-/** What a whole number of tokens is worth as money, rounded to the cent. */
+/** What an amount of bonus is worth as money, floored to the cent like the API. */
 export function tokenValue(
   tokens: number,
   currency: string,
   htgExchangeRate: number = FALLBACK_HTG_EXCHANGE_RATE,
 ): number {
-  return round2(
-    Math.max(0, Math.floor(tokens)) * unitTokenValue(currency, htgExchangeRate),
+  return floor2(
+    Math.max(0, Number(tokens) || 0) * unitTokenValue(currency, htgExchangeRate),
   );
 }
 
 /**
- * The most tokens worth spending on a bill of `billAmount`.
+ * The most bonus (in HTG) worth spending on a bill of `billAmount`.
  *
  * Clamped at the bill as well as the balance, because the excess is not
- * refundable as money — spending 400 tokens to clear a 300-token bill would
- * quietly destroy the difference. The slider in the checkout uses this as its
+ * refundable as money — spending 400 to clear a 300 bill would quietly
+ * destroy the difference. The slider in the checkout uses this as its
  * maximum, so a buyer cannot even drag past the point of waste.
  */
 export function maxSpendableTokens(
@@ -646,10 +650,10 @@ export function maxSpendableTokens(
   currency: string,
   htgExchangeRate: number = FALLBACK_HTG_EXCHANGE_RATE,
 ): number {
-  const available = Math.max(0, Math.floor(availableTokens));
+  const available = floor2(Math.max(0, Number(availableTokens) || 0));
   const unit = unitTokenValue(currency, htgExchangeRate);
   if (available <= 0 || !(billAmount > 0) || !(unit > 0)) return 0;
-  return Math.min(available, Math.floor(billAmount / unit));
+  return Math.min(available, floor2(billAmount / unit));
 }
 
 export interface DiscountQuote {

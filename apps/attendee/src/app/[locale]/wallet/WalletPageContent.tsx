@@ -72,8 +72,19 @@ export default function WalletPageContent({
           }
         >
           <div className={"pb-[30px]"}>
-            <span className={"text-[14px] text-neutral-600 leading-8 pb-[5px]"}>
+            <span
+              className={
+                "text-[14px] text-neutral-600 leading-8 pb-[5px] flex items-center gap-2"
+              }
+            >
               {t("amounts.available")}
+              <span
+                className={
+                  "rounded-full bg-[#EAF7EE] text-[#1F9D55] text-[11px] font-medium leading-4 px-2 py-[1px]"
+                }
+              >
+                {t("realMoneyTag")}
+              </span>
             </span>
             <p
               className={
@@ -114,23 +125,38 @@ export default function WalletPageContent({
             </p>
           </div>
           <div className={"pb-[30px] lg:pl-[30px]"}>
-            <span className={"text-[14px] text-neutral-600 leading-8 pb-[5px]"}>
+            <span
+              className={
+                "text-[14px] text-neutral-600 leading-8 pb-[5px] flex items-center gap-2"
+              }
+            >
               {t("ticketwazeToken")}
+              <span
+                className={
+                  "rounded-full bg-primary-50 text-primary-500 text-[11px] font-medium leading-4 px-2 py-[1px] inline-flex items-center gap-1"
+                }
+              >
+                <Gift size="11" color="#E45B00" variant="Bold" />
+                {t("bonusTag")}
+              </span>
             </span>
             <p
               className={
                 "font-medium text-[1.6rem] lg:text-[25px] leading-[30px] font-primary"
               }
             >
-              {wallet.ticketwazeToken}{" "}
+              {Math.round(Number(wallet.ticketwazeToken ?? 0) * 100) / 100}{" "}
               <span
                 className={
                   "font-normal text-[1.6rem] lg:text-[20px] text-neutral-500"
                 }
               >
-                {t("token")}
+                HTG
               </span>
             </p>
+            <span className={"text-[12px] text-neutral-500 leading-5"}>
+              {t("bonusHint")}
+            </span>
           </div>
           <div className={"pb-[30px] pl-[30px] flex gap-6 items-start"}>
             <div className="">

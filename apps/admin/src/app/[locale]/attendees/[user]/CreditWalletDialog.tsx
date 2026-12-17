@@ -21,9 +21,6 @@ import {
 } from "@/actions/Attendee";
 import type { DialogControl } from "@/lib/dialogControl";
 
-/** 200 tokens = 100 HTG. Mirrors `TOKENS_PER_HTG` on the API. */
-const TOKENS_PER_HTG = 2;
-
 /** Money rounded to the cent, for display only — the server does its own. */
 function round2(value: number): number {
   return Math.round(value * 100) / 100;
@@ -148,7 +145,8 @@ export function CreditWalletDialog({
   }
 
   const typedAmount = Number(source === "USD" ? usd : htg) || 0;
-  const tokenCount = Math.floor(Number(tokens) || 0);
+  // Ticketwaze bonus, in HTG (the API field keeps its legacy name `tokens`).
+  const tokenCount = round2(Math.max(0, Number(tokens) || 0));
   const hasSomething = kind === "money" ? typedAmount > 0 : tokenCount > 0;
   const canSubmit = hasSomething && reason.trim().length >= 3 && !isLoading;
 
@@ -271,8 +269,8 @@ export function CreditWalletDialog({
                 <input
                   type="number"
                   min={0}
-                  step={1}
-                  inputMode="numeric"
+                  step={0.01}
+                  inputMode="decimal"
                   value={tokens}
                   onChange={(e) => setTokens(e.target.value)}
                   placeholder="0"
@@ -281,9 +279,7 @@ export function CreditWalletDialog({
                 <span className="text-[1.2rem] text-neutral-500">
                   {tokenCount > 0
                     ? t("tokens_worth", {
-                        amount: round2(
-                          tokenCount / TOKENS_PER_HTG,
-                        ).toLocaleString(),
+                        amount: tokenCount.toLocaleString(),
                       })
                     : t("tokens_note")}
                 </span>

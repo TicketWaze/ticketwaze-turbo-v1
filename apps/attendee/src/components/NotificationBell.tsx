@@ -287,7 +287,7 @@ function NotificationCard({
     data.amount && data.amount > 0
       ? `${new Intl.NumberFormat(locale).format(data.amount)}${data.currency ? ` ${data.currency}` : ""}`
       : data.tokens
-        ? `${data.tokens} tokens`
+        ? `${data.tokens} HTG bonus`
         : "";
   const date = data.deletionDate
     ? new Date(data.deletionDate).toLocaleDateString(locale, {

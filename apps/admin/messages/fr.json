@@ -1016,7 +1016,7 @@
         "organiser_credit": "Crédité à l'organisateur",
         "fees": "Nos frais (brut)",
         "processing": "Frais de traitement (est.)",
-        "tokens": "Jetons utilisés (à notre charge)",
+        "tokens": "Bonus utilisé (à notre charge)",
         "giveaways": "Billets offerts (à notre charge)",
         "refunds": "Coût des remboursements",
         "refunds_hint": "Remboursé {paid} · organisateur débité {debited}",
@@ -1044,7 +1044,7 @@
       "orders": {
         "title": "Dernières commandes",
         "empty": "Aucune commande sur cette période.",
-        "tokens": "dont {amount} en jetons"
+        "tokens": "dont {amount} HTG de bonus"
       }
     },
     "period_label": "Période",
@@ -1513,20 +1513,20 @@
         "trigger": "Créditer le portefeuille",
         "title": "Créditer ce portefeuille",
         "money_tab": "Argent",
-        "tokens_tab": "Jetons",
+        "tokens_tab": "Bonus",
         "money_description": "Ajoutez de l'argent à ce compte. L'utilisateur reçoit un e-mail et peut le dépenser immédiatement.",
-        "tokens_description": "Ajoutez des jetons Ticketwaze à ce compte. Les jetons ne sont pas de l'argent : ils ne s'utilisent que sur Ticketwaze.",
+        "tokens_description": "Ajoutez du bonus Ticketwaze à ce compte. Le bonus n'est pas de l'argent réel : il ne sert qu'à payer des achats sur Ticketwaze et ne peut pas être retiré.",
         "amount_label": "Montant",
         "rate_note": "Liés au taux actuel : 1 USD = {rate} HTG. Saisissez l'un ou l'autre champ.",
         "rate_unavailable": "Le taux de change est indisponible, les deux champs ne peuvent donc pas être liés. Saisissez le montant dans une seule devise.",
-        "tokens_label": "Jetons Ticketwaze",
-        "tokens_note": "200 jetons = 100 HTG.",
-        "tokens_worth": "Équivaut à {amount} HTG.",
+        "tokens_label": "Bonus Ticketwaze (HTG)",
+        "tokens_note": "Montant en HTG.",
+        "tokens_worth": "{amount} HTG de bonus.",
         "reason_label": "Motif",
         "reason_placeholder": "Pourquoi ce crédit est-il accordé ?",
         "cancel": "Annuler",
         "confirm_money": "Créditer l'argent",
-        "confirm_tokens": "Créditer les jetons",
+        "confirm_tokens": "Créditer le bonus",
         "success": "Le portefeuille a été crédité.",
         "error": "Le portefeuille n'a pas pu être crédité."
       },
@@ -1657,7 +1657,7 @@
       "partial": "Rappel envoyé à {sent}. {skipped} ignoré(s) — déjà inscrit(s) ou désabonné(s).",
       "error": "Échec de l'envoi du rappel. Veuillez réessayer.",
       "confirm_title": "Envoyer le rappel ?",
-      "confirm_body": "Ceci envoie un email à {count} membres de la liste d'attente qui n'ont jamais créé de compte, pour leur rappeler la valeur de leurs 200 jetons Ticketwaze et de leur premier achat sans frais. Les personnes déjà inscrites ou désabonnées sont ignorées automatiquement.",
+      "confirm_body": "Ceci envoie un email à {count} membres de la liste d'attente qui n'ont jamais créé de compte, pour leur rappeler la valeur de leurs 100 HTG de bonus Ticketwaze et de leur premier achat sans frais. Les personnes déjà inscrites ou désabonnées sont ignorées automatiquement.",
       "confirm_cta": "Envoyer",
       "cancel": "Annuler"
     },

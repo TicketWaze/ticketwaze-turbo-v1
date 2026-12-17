@@ -169,9 +169,10 @@ export default function ReductionsPanel({
         </div>
       )}
 
-      {/* ── Ticketwaze tokens ─────────────────────────────────────────────
-          Only for signed-in buyers with a balance. A guest has no wallet, and
-          an empty row explaining a currency they cannot hold is noise. */}
+      {/* ── Ticketwaze bonus ─────────────────────────────────────────────
+          Gourdes of bonus money Ticketwaze gave the buyer: spent before any
+          real balance and never withdrawable. Only for signed-in buyers with a
+          bonus. A guest has no wallet, so there is nothing to explain. */}
       {availableTokens > 0 && (
         <div className="rounded-[15px] border border-neutral-100 p-6 flex flex-col gap-4">
           <div className="flex items-center justify-between gap-4">
@@ -180,9 +181,12 @@ export default function ReductionsPanel({
               <span className="text-[1.5rem] font-medium text-deep-100">
                 {t("tokens.title")}
               </span>
+              <span className="rounded-full bg-primary-50 text-primary-500 text-[1.1rem] font-medium px-3 py-[2px]">
+                {t("tokens.badge")}
+              </span>
             </div>
             <span className="text-[1.3rem] text-neutral-500">
-              {t("tokens.balance", { tokens: availableTokens })}
+              {t("tokens.balance", { tokens: formatAmount(availableTokens) })}
             </span>
           </div>
 
@@ -200,7 +204,9 @@ export default function ReductionsPanel({
               />
               <div className="flex items-center justify-between gap-4">
                 <span className="text-[1.3rem] text-neutral-500">
-                  {t("tokens.using", { tokens: Math.min(tokens, maxTokens) })}
+                  {t("tokens.using", {
+                    tokens: formatAmount(Math.min(tokens, maxTokens)),
+                  })}
                 </span>
                 <div className="flex items-center gap-4">
                   <span className="text-[1.4rem] font-medium text-deep-100">

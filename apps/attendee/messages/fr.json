@@ -645,7 +645,7 @@
       "history": "Vous n’avez encore participé à aucune activité. Explorez nos activités pour trouver ce qui vous plaît !",
       "profile": "Configurez votre profil pour enrichir votre expérience Ticketwaze !",
       "preferences": "Personnalisez vos préférences pour recevoir des recommandations sur mesure.",
-      "wallet": "Connectez-vous pour voir votre solde, vos jetons et vos achats au même endroit.",
+      "wallet": "Connectez-vous pour voir votre solde, votre bonus et vos achats au même endroit.",
       "settings": "Ajustez les paramètres de votre compte pour personnaliser votre expérience.",
       "organisations": "Suivez vos organisations préférées pour ne rien manquer de leurs dernières activités !",
       "saved": "Enregistrez les activités qui vous plaisent et retrouvez-les ici, sur tous vos appareils.",
@@ -718,12 +718,12 @@
       "available": "Solde disponible",
       "pending": "Solde en attente"
     },
-    "ticketwazeToken": "Jeton Ticketwaze",
+    "ticketwazeToken": "Bonus Ticketwaze",
     "token": "jeton(s)",
     "invitedUser": "Utilisateur invité",
     "user": "utilisateur(s)",
     "referralTitle": "Invitez des amis",
-    "referralDescription": "Faisons grandir notre communauté ensemble. Aidez vos amis à découvrir des billets et des expériences exceptionnels, et gagnez 20 jetons Ticketwaze pour chaque recommandation réussie !",
+    "referralDescription": "Faisons grandir notre communauté ensemble. Aidez vos amis à découvrir des billets et des expériences exceptionnels, et gagnez 10 HTG de bonus Ticketwaze pour chaque recommandation réussie !",
     "copy": "Copier",
     "filters": {
       "all": "Tous les statuts",
@@ -830,7 +830,10 @@
       "success": "Retrait effectué avec succès",
       "error": "Une erreur est survenue. Veuillez réessayer.",
       "insufficient_balance": "Solde insuffisant pour effectuer ce retrait"
-    }
+    },
+    "realMoneyTag": "Argent réel",
+    "bonusTag": "Bonus",
+    "bonusHint": "Un cadeau de Ticketwaze. Dépensé en premier sur les billets, non retirable."
   },
   "Upcoming": {
     "title": "Activités à venir",
@@ -1110,7 +1113,7 @@
       "fees_waived_banner": "Avantage liste d’attente appliqué. Ce premier achat ne comporte aucun frais Ticketwaze ni frais de transaction.",
       "waived": "Offert",
       "discount": "Réduction",
-      "tokens": "Jetons Ticketwaze ({tokens})",
+      "tokens": "Bonus Ticketwaze ({tokens})",
       "you_saved": "Vous avez économisé {amount}"
     },
     "footer": {
@@ -1153,12 +1156,13 @@
       "cancel": "Annuler"
     },
     "tokens": {
-      "title": "Jetons Ticketwaze",
-      "balance": "{tokens} disponibles",
-      "using": "Utilisation de {tokens} jetons",
+      "title": "Bonus Ticketwaze",
+      "balance": "{tokens} HTG disponibles",
+      "using": "Utilisation de {tokens} HTG de bonus",
       "max": "Tout utiliser",
       "none": "Ne rien utiliser",
-      "nothing_to_apply": "Vos jetons ne peuvent pas être appliqués à cette commande."
+      "nothing_to_apply": "Votre bonus ne peut pas être appliqué à cette commande.",
+      "badge": "Cadeau"
     },
     "success": {
       "sale": {
@@ -1193,7 +1197,7 @@
     "invitedUser": "Utilisateur invité",
     "user": "utilisateur(s)",
     "referralTitle": "Invitez des amis",
-    "referralDescription": "Faisons grandir notre communauté ensemble. Aidez vos amis à découvrir des billets et des expériences exceptionnels, et gagnez 20 jetons Ticketwaze pour chaque recommandation réussie !",
+    "referralDescription": "Faisons grandir notre communauté ensemble. Aidez vos amis à découvrir des billets et des expériences exceptionnels, et gagnez 10 HTG de bonus Ticketwaze pour chaque recommandation réussie !",
     "copy": "Copier",
     "placeholders": {
       "firstname": "Prénom",
@@ -1640,7 +1644,7 @@
     },
     "waitlist_tokens": {
       "title": "Votre cadeau de la liste d’attente",
-      "body": "Vous avez {tokens} jetons offerts dans votre portefeuille, et votre premier achat est sans frais."
+      "body": "Vous avez {tokens} HTG de bonus offerts dans votre portefeuille, et votre premier achat est sans frais."
     },
     "profile_incomplete": {
       "title": "Complétez votre profil",

@@ -1023,7 +1023,7 @@
         "organiser_credit": "Credited to organiser",
         "fees": "Our fees (gross)",
         "processing": "Processor fees (est.)",
-        "tokens": "Tokens spent (our cost)",
+        "tokens": "Bonus spent (our cost)",
         "giveaways": "Giveaways (our cost)",
         "refunds": "Refund cost",
         "refunds_hint": "Refunded {paid} · organiser debited {debited}",
@@ -1051,7 +1051,7 @@
       "orders": {
         "title": "Latest orders",
         "empty": "No orders in this period.",
-        "tokens": "incl. {amount} tokens"
+        "tokens": "incl. {amount} HTG bonus"
       }
     },
     "period_label": "Period",
@@ -1520,20 +1520,20 @@
         "trigger": "Credit wallet",
         "title": "Credit this wallet",
         "money_tab": "Money",
-        "tokens_tab": "Tokens",
+        "tokens_tab": "Bonus",
         "money_description": "Add money to this account. The user is emailed and can spend it right away.",
-        "tokens_description": "Add Ticketwaze tokens to this account. Tokens are not money — they can only be spent inside Ticketwaze.",
+        "tokens_description": "Add Ticketwaze bonus to this account. Bonus is not real money — it can only be spent on purchases inside Ticketwaze and cannot be withdrawn.",
         "amount_label": "Amount",
         "rate_note": "Linked at the current rate: 1 USD = {rate} HTG. Enter either field.",
         "rate_unavailable": "The exchange rate is unavailable, so the two fields cannot be linked. Enter the amount in one currency.",
-        "tokens_label": "Ticketwaze tokens",
-        "tokens_note": "200 tokens = 100 HTG.",
-        "tokens_worth": "Worth {amount} HTG.",
+        "tokens_label": "Ticketwaze bonus (HTG)",
+        "tokens_note": "Amount in HTG.",
+        "tokens_worth": "{amount} HTG of bonus.",
         "reason_label": "Reason",
         "reason_placeholder": "Why is this credit being made?",
         "cancel": "Cancel",
         "confirm_money": "Credit money",
-        "confirm_tokens": "Credit tokens",
+        "confirm_tokens": "Credit bonus",
         "success": "The wallet has been credited.",
         "error": "The wallet could not be credited."
       },
@@ -1664,7 +1664,7 @@
       "partial": "Reminder sent to {sent}. {skipped} skipped — already signed up or unsubscribed.",
       "error": "Failed to send the reminder. Please try again.",
       "confirm_title": "Send the reminder?",
-      "confirm_body": "This emails {count} waitlist members who never created an account, telling them what their 200 Ticketwaze tokens and fee-free first purchase are worth. Anyone who has since signed up or unsubscribed is skipped automatically.",
+      "confirm_body": "This emails {count} waitlist members who never created an account, telling them what their 100 HTG Ticketwaze bonus and fee-free first purchase are worth. Anyone who has since signed up or unsubscribed is skipped automatically.",
       "confirm_cta": "Send it",
       "cancel": "Cancel"
     },
