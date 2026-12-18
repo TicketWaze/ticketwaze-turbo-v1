@@ -201,6 +201,7 @@ function Footer() {
               <div className={"flex gap-4"}>
                 <FooterLink href={"/contact"}>{t("help")}</FooterLink>
                 <FooterLink href={"/legals"}>{t("legal")}</FooterLink>
+                <FooterLink href={"/privacy"}>{t("privacy")}</FooterLink>
               </div>
               <div className={"flex gap-4"}>
                 <FooterLink href={"/media-kit"}>{t("mediaKit")}</FooterLink>
