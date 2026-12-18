@@ -8,9 +8,9 @@ import { useTranslations } from "next-intl";
 
 type Doc = "terms" | "privacy";
 
-const SECTION_COUNT: Record<Doc, number> = { terms: 15, privacy: 12 };
+const SECTION_COUNT: Record<Doc, number> = { terms: 15, privacy: 13 };
 // Sections whose text ends with the contact address.
-const MAIL_SECTIONS: Record<Doc, number[]> = { terms: [15], privacy: [5, 12] };
+const MAIL_SECTIONS: Record<Doc, number[]> = { terms: [15], privacy: [6, 13] };
 // A section counts as being read once its heading is this far from the top.
 const ACTIVE_OFFSET_PX = 200;
 
@@ -21,9 +21,14 @@ const ACTIVE_OFFSET_PX = 200;
  * the page scrolls; the section being read is highlighted, and clicking an
  * entry scrolls to it. Below lg the text is shown on its own.
  */
-export default function TermsSections() {
+export default function TermsSections({
+  initialDoc = "terms",
+}: {
+  /** The tab shown first. The privacy page opens on "privacy" so the policy is in the page itself, not behind a tab. */
+  initialDoc?: Doc;
+}) {
   const t = useTranslations("LegalPage.terms");
-  const [doc, setDoc] = useState<Doc>("terms");
+  const [doc, setDoc] = useState<Doc>(initialDoc);
   const [active, setActive] = useState(1);
   const reduceMotion = useReducedMotion();
 
@@ -96,7 +101,7 @@ export default function TermsSections() {
           <h3 className="font-bold mb-8">
             {number}. {title}
           </h3>
-          <p>
+          <p className="whitespace-pre-line break-words">
             {description}{" "}
             {MAIL_SECTIONS[current].includes(number) && (
               <Link

@@ -36,6 +36,10 @@
     "waitlist": {
       "title": "Join the Waitlist",
       "description": "Be among the first to experience Ticketwaze. Join the waitlist and get early access to the platform."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "How Ticketwaze collects, uses, shares and protects your personal information, including data received from Google when organisers connect Google Meet."
     }
   },
   "HomePage": {
@@ -172,7 +176,8 @@
       "others": "OTHERS",
       "help": "Help",
       "legal": "Legal notices",
-      "mediaKit": "Media kit"
+      "mediaKit": "Media kit",
+      "privacy": "Privacy policy"
     }
   },
   "WaitlistPage": {
@@ -674,7 +679,7 @@
       "privacy": {
         "1": {
           "title": "Information We Collect",
-          "description": "When you use Ticketwaze, we may collect personal information that you voluntarily provide, such as your name, email address, phone number, billing details, and any information you submit when creating an account, purchasing tickets, organizing activities, or contacting support. If you are an organizer, we may also collect information related to your organization, activities, and payout details. In addition to information you provide directly, we automatically collect certain technical and usage information when you access the Service. This may include your IP address, device type, browser information, operating system, pages visited, and interactions with the platform. This data helps us understand how the Service is used and improve performance and security. We may also collect approximate location information derived from your IP address in order to display relevant activities and improve user experience. Precise location data is only collected when you explicitly grant permission."
+          "description": "When you use Ticketwaze, we may collect personal information that you voluntarily provide, such as your name, email address, phone number, billing details, and any information you submit when creating an account, purchasing tickets, organizing activities, or contacting support. If you are an organizer, we may also collect information related to your organization, activities, and payout details. In addition to information you provide directly, we automatically collect certain technical and usage information when you access the Service. This may include your IP address, device type, browser information, operating system, pages visited, and interactions with the platform. This data helps us understand how the Service is used and improve performance and security. We may also collect approximate location information derived from your IP address in order to display relevant activities and improve user experience. Precise location data is only collected when you explicitly grant permission. If you sign in or connect with Google, we also receive the email address and basic profile details of that Google account. Organisers who connect Google Meet are covered in the “Google User Data and Google Meet” section."
         },
         "2": {
           "title": "How We Use Your Information",
@@ -682,41 +687,45 @@
         },
         "3": {
           "title": "Sharing and Disclosure",
-          "description": "We may share your information with trusted third-party service providers who help us operate the Service, such as payment processors, hosting providers, analytics services, and customer support tools. These providers are only authorized to use your data as necessary to perform services on our behalf. We may disclose personal information if required to comply with applicable laws, regulations, legal processes, or enforceable governmental requests. We may also share information to protect the rights, safety, and property of Ticketwaze, our users, activity organisation, or the public, including for fraud prevention and security purposes. In the event of a business transaction such as a merger, acquisition, or asset sale, user information may be transferred as part of that transaction, subject to applicable privacy protections."
+          "description": "We may share your information with trusted third-party service providers who help us operate the Service, such as payment processors, hosting providers, analytics services, and customer support tools. These providers are only authorized to use your data as necessary to perform services on our behalf. We may disclose personal information if required to comply with applicable laws, regulations, legal processes, or enforceable governmental requests. We may also share information to protect the rights, safety, and property of Ticketwaze, our users, activity organisation, or the public, including for fraud prevention and security purposes. In the event of a business transaction such as a merger, acquisition, or asset sale, user information may be transferred as part of that transaction, subject to applicable privacy protections. If you buy a ticket for an online activity hosted on Google Meet, we send your email address to Google so that Google lets you into the meeting."
         },
         "4": {
+          "title": "Google User Data and Google Meet",
+          "description": "Organisers who host an online activity on Google Meet can connect their Google account to Ticketwaze. When you do, Google asks for your permission, and we receive two things. First, your email address and whether your account is a personal Google account or a Google Workspace account; we use this only to show which account is connected and to apply the correct meeting limits. Second, permission to create Google Meet meetings on your behalf and to manage who may join them (the Google Meet permission “meetings.space.created”). We do not request or access your Google Calendar, Gmail, Drive, contacts, or any other Google data.\n\nHow we use it: we use this access only to create the Meet meeting for an online activity you publish, and to add or remove, as tickets are issued or returned, the email addresses of the ticket holders so they can enter that meeting. Those addresses are the ones ticket holders already use on Ticketwaze, and they are sent to Google only for this purpose.\n\nLimits on use and sharing: we do not use Google user data for advertising, we do not sell it, and we do not transfer it to anyone except as needed to provide this feature, to follow the law, or as part of a merger or sale of our business. No person at Ticketwaze reads it unless you ask us to for support, it is needed for security or abuse investigations, or the law requires it. We never use Google user data to develop, improve or train generalised artificial intelligence or machine learning models. Ticketwaze’s use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy (https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.\n\nStorage, retention and deletion: we keep the connected email address, the account type and a token that lets us act on your behalf on our servers, with access limited to the systems that need it. You can disconnect at any time in Settings, Integrations, in the Ticketwaze organisation dashboard: this deletes the token, the email address and the account type from our systems, and we can then no longer add new ticket holders to your Meet events. You can also revoke access from your Google Account at https://myaccount.google.com/permissions. Meetings already created stay in your Google account. To ask us to delete anything else, contact: "
+        },
+        "5": {
           "title": "Data Security",
           "description": "We implement appropriate technical and organisational measures to protect personal information against unauthorised access, loss, misuse, or alteration. While we strive to use commercially acceptable means to protect your data, no method of transmission or storage is completely secure, and we cannot guarantee absolute security. Please use strong passwords and protect your devices."
         },
-        "5": {
+        "6": {
           "title": "Your Rights and Choices",
           "description": "Depending on your location, you may have rights regarding your personal data, including the right to access, correct, or delete your information. You may also have the right to object to certain processing activities or request data portability. Requests can be made by contacting Ticketwaze using the information provided below. We may need to verify your identity before fulfilling such requests. To exercise these rights, contact: "
         },
-        "6": {
+        "7": {
           "title": "Cookies & Tracking",
           "description": "Ticketwaze uses cookies and similar technologies to ensure the proper functioning of the platform, remember user preferences, analyze traffic, and improve the overall experience. You can control or disable cookies through your browser settings, although doing so may affect certain features of the Service. Access is restricted to authorized personnel only."
         },
-        "7": {
-          "title": "Data Retention",
-          "description": "We retain personal information only for as long as necessary to provide the Service, comply with legal obligations, resolve disputes, enforce agreements, and support legitimate business operations. When data is no longer required, we take reasonable steps to delete or anonymize it."
-        },
         "8": {
+          "title": "Data Retention",
+          "description": "We retain personal information only for as long as necessary to provide the Service, comply with legal obligations, resolve disputes, enforce agreements, and support legitimate business operations. When data is no longer required, we take reasonable steps to delete or anonymize it. The Google connection of an organiser is kept until they disconnect it or close their account, and is then deleted."
+        },
+        "9": {
           "title": "Third-Party Services",
           "description": "The Service may contain links to third-party websites or services that are not operated by Ticketwaze. We are not responsible for the privacy practices or content of those third parties, and we encourage you to review their privacy policies separately."
         },
-        "9": {
+        "10": {
           "title": "Children’s Privacy",
           "description": "Ticketwaze is not intended for individuals under the age of 16. We do not knowingly collect personal information from children. If we become aware that personal data of a child has been collected, we will take steps to delete it promptly."
         },
-        "10": {
+        "11": {
           "title": "International Data Transfers",
           "description": "Your information may be stored and processed in countries outside of your country of residence. By using the Service, you consent to the transfer of your information to countries that may have different data protection laws than your own."
         },
-        "11": {
-          "title": "Policy Updates",
-          "description": "Ticketwaze may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date. Continued use of the Service after changes become effective constitutes acceptance of the revised policy. Last updated: 01 Jan, 2026."
-        },
         "12": {
+          "title": "Policy Updates",
+          "description": "Ticketwaze may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date. Continued use of the Service after changes become effective constitutes acceptance of the revised policy. Last updated: 18 Dec, 2026."
+        },
+        "13": {
           "title": "Contact Us",
           "description": "Have questions about this policy or how your data is handled?  Reach out to our privacy team through the official contact channels available on the platform or at "
         },
