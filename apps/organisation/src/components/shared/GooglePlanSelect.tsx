@@ -10,16 +10,19 @@ import {
 import {
   GOOGLE_PLANS,
   GOOGLE_PLAN_LIMITS,
+  WORKSPACE_PLANS,
+  type GoogleAccountType,
   type GooglePlan,
   sellableSeats,
 } from "@/lib/googleMeetPlans";
 
 /**
- * WHICH GOOGLE PLAN THIS ACCOUNT IS ON, ASKED RATHER THAN DETECTED.
+ * WHICH GOOGLE PLAN THIS ACCOUNT IS ON.
  *
- * Shared by the settings card and the create flow so an organiser is asked the
- * same question the same way in both places, and so the two cannot drift into
- * offering different plans.
+ * The sign-in tells us the account TYPE, so only what is left open is asked:
+ * a personal account has exactly one plan and is shown it, not asked; a
+ * Workspace account chooses among the Workspace tiers, because Google will not
+ * tell us the edition.
  *
  * The limits sit in the option text on purpose. The failure this exists to stop
  * is an organiser who does not know their free Gmail cuts a group call off after
@@ -31,12 +34,37 @@ export default function GooglePlanSelect({
   value,
   onChange,
   disabled,
+  accountType,
 }: {
   value: GooglePlan | null;
   onChange: (plan: GooglePlan) => void;
   disabled?: boolean;
+  /** Narrows the choices. Null or absent (an older connection): every plan. */
+  accountType?: GoogleAccountType | null;
 }) {
   const t = useTranslations("Settings.integrations.google.plans");
+  const plans: readonly GooglePlan[] =
+    accountType === "workspace"
+      ? WORKSPACE_PLANS
+      : accountType === "personal"
+        ? ["free"]
+        : GOOGLE_PLANS;
+
+  /**
+   * A personal account has nothing to choose, so it is not offered a dropdown:
+   * the line says what it gets and why, which is the point of showing it.
+   */
+  if (accountType === "personal") {
+    return (
+      <div className="bg-neutral-100 w-full rounded-[5rem] px-12 py-8 text-[1.5rem] leading-8 text-deep-200">
+        {t("option", {
+          name: t("free"),
+          seats: sellableSeats("free"),
+          duration: formatDuration(GOOGLE_PLAN_LIMITS.free.maxMeetingMinutes, t),
+        })}
+      </div>
+    );
+  }
 
   return (
     <Select
@@ -53,7 +81,7 @@ export default function GooglePlanSelect({
         360px-wide create dialog an unbounded menu would run off the screen.
       */}
       <SelectContent className="max-w-[min(90vw,480px)]">
-        {GOOGLE_PLANS.map((plan) => (
+        {plans.map((plan) => (
           <SelectItem
             key={plan}
             value={plan}

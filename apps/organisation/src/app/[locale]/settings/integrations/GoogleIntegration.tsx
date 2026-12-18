@@ -11,7 +11,7 @@ import PageLoader from "@/components/PageLoader";
 import GooglePlanSelect, {
   formatDuration,
 } from "@/components/shared/GooglePlanSelect";
-import type { GooglePlan } from "@/lib/googleMeetPlans";
+import type { GoogleAccountType, GooglePlan } from "@/lib/googleMeetPlans";
 import {
   Dialog,
   DialogClose,
@@ -27,7 +27,14 @@ export type GoogleStatus = {
   connected: boolean;
   /** False when the environment has no Google credentials at all. */
   available: boolean;
-  /** The declared plan, or null when the organiser has not said yet. */
+  /** 'personal' or 'workspace', from Google's sign-in. Null on an older connection. */
+  accountType?: GoogleAccountType | null;
+  /** The Google address that connected. */
+  email?: string | null;
+  /**
+   * The plan the limits come from: fixed for a personal account, the lowest
+   * Workspace tier until a Workspace organiser raises it. Null if unset.
+   */
   plan?: GooglePlan | null;
   /** Tickets this plan can cover, host's own place excluded. Null if undeclared. */
   seatLimit?: number | null;
@@ -44,10 +51,11 @@ export type GoogleStatus = {
  * the create flow linked straight past the Connect button and failed at submit.
  * Connecting again is offered here whether or not we think we are connected.
  *
- * **The plan is the second thing it exists for.** Google reports neither
- * participant capacity nor edition to the scopes we hold, so what an organiser
- * says here is the only source of the seat cap and the duration ceiling that
- * Meet events are checked against. It is editable while connected because a
+ * **The plan is the second thing it exists for.** Google's sign-in tells us
+ * whether the account is personal or Workspace. A personal account is held to
+ * the free plan's 60-minute group-call limit and cannot claim more; a Workspace
+ * account starts on the lowest tier and chooses its own here, because Google
+ * will not tell us the edition. It is editable while connected because a
  * Workspace plan can change, and correcting it must not mean tearing down a
  * working connection.
  */
@@ -108,21 +116,7 @@ export default function GoogleIntegration({
   }
 
   async function connect() {
-    /**
-     * The plan goes first, so an organiser who completes the Google consent
-     * screen comes back with everything needed to create an event. Refused
-     * rather than defaulted when unanswered: a guess here oversells or
-     * needlessly blocks, and only they know the answer.
-     */
-    if (!plan) {
-      toast.error(t("planRequired"));
-      return;
-    }
     setIsLoading(true);
-    if (!(await savePlan(plan))) {
-      setIsLoading(false);
-      return;
-    }
     try {
       const request = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/events/google/${organisationId}/authorize?locale=${locale}&origin=settings`,
@@ -199,13 +193,7 @@ export default function GoogleIntegration({
         ) : !google.connected ? (
           <>
             <StatusNote tone="info" text={t("notConnected")} />
-            <PlanField
-              plan={plan}
-              onChange={setPlan}
-              disabled={isLoading}
-              label={t("planLabel")}
-              hint={t("planHint")}
-            />
+            <StatusNote tone="info" text={t("accountNote")} />
             <ButtonPrimary
               onClick={connect}
               disabled={isLoading}
@@ -216,14 +204,14 @@ export default function GoogleIntegration({
           </>
         ) : (
           <>
-            <StatusNote tone="ok" text={t("connected")} />
-            {/*
-              Shown while connected, and editable, because a Workspace plan can
-              change and because organisations that connected before this
-              existed have nothing declared at all. An undeclared plan is
-              called out rather than left blank: creating a Meet event will
-              refuse until it is answered, and this is where it gets answered.
-            */}
+            <StatusNote
+              tone="ok"
+              text={
+                google.email
+                  ? t("connectedAs", { email: google.email })
+                  : t("connected")
+              }
+            />
             {google.plan && google.seatLimit && google.maxDurationMinutes ? (
               <StatusNote
                 tone="ok"
@@ -235,25 +223,31 @@ export default function GoogleIntegration({
                   ),
                 })}
               />
+            ) : null}
+            {google.accountType === "personal" ? (
+              /* Nothing to choose: a personal account has exactly one plan. */
+              <StatusNote tone="info" text={t("personalNote")} />
             ) : (
-              <StatusNote tone="info" text={t("planMissing")} />
+              <>
+                <PlanField
+                  plan={plan}
+                  onChange={setPlan}
+                  disabled={isLoading}
+                  label={t("planLabel")}
+                  hint={t("planHint")}
+                  accountType={google.accountType ?? null}
+                />
+                <div className="flex flex-col lg:flex-row lg:items-center gap-4">
+                  <ButtonPrimary
+                    onClick={onSavePlan}
+                    disabled={isLoading || !plan || plan === google.plan}
+                    className="w-full lg:w-fit"
+                  >
+                    {isLoading ? <LoadingCircleSmall /> : t("planSave")}
+                  </ButtonPrimary>
+                </div>
+              </>
             )}
-            <PlanField
-              plan={plan}
-              onChange={setPlan}
-              disabled={isLoading}
-              label={t("planLabel")}
-              hint={t("planHint")}
-            />
-            <div className="flex flex-col lg:flex-row lg:items-center gap-4">
-              <ButtonPrimary
-                onClick={onSavePlan}
-                disabled={isLoading || !plan || plan === google.plan}
-                className="w-full lg:w-fit"
-              >
-                {isLoading ? <LoadingCircleSmall /> : t("planSave")}
-              </ButtonPrimary>
-            </div>
             <div className="flex flex-col lg:flex-row lg:items-center gap-4">
               {/*
                 Offered even while connected. A revoked or expired token still
@@ -334,12 +328,14 @@ function PlanField({
   disabled,
   label,
   hint,
+  accountType,
 }: {
   plan: GooglePlan | null;
   onChange: (plan: GooglePlan) => void;
   disabled: boolean;
   label: string;
   hint: string;
+  accountType: GoogleAccountType | null;
 }) {
   return (
     <div className="flex flex-col gap-4">
@@ -354,6 +350,7 @@ function PlanField({
           value={plan}
           onChange={onChange}
           disabled={disabled}
+          accountType={accountType}
         />
       </div>
     </div>

@@ -20,8 +20,8 @@ export default function BuyTicketAuthDialog({
   isPrivate?: boolean;
   /**
    * An online activity (`eventCategory === 'meet'`, either provider). Guest
-   * checkout is closed for these: attending means a calendar invite and a call
-   * to join, which need an account to attach to. The API refuses it too.
+   * checkout is closed for these: attending means being let into a call under
+   * an account's email, which needs an account to attach to. The API refuses it too.
    */
   isOnline?: boolean;
 }) {

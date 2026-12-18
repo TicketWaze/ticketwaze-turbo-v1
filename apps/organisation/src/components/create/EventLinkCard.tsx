@@ -30,8 +30,8 @@ type Provider = "google_meet" | "custom";
 /**
  * Figma's "Event Link" card for virtual events.
  *
- * Google Meet keeps Ticketwaze creating the meeting for the organiser (a
- * calendar invite per buyer), so it needs a connected account; when it is
+ * Google Meet keeps Ticketwaze creating the meeting for the organiser (each
+ * buyer is let in as their ticket is issued), so it needs a connected account; when it is
  * missing the card says so and sends them to connect. "Other link" takes the design's pasted URL and optional
  * password, shown only to ticket holders.
  */

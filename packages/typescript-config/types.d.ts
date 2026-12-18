@@ -535,7 +535,6 @@ export interface Event {
   eventDocument?: EventDocument | null;
   eventTagId: string;
   googleMeetLink: string;
-  googleCalendarEventId: string;
   /**
    * Which platform hosts an online event. Null on in-person events; existing
    * online events are backfilled to "google_meet".

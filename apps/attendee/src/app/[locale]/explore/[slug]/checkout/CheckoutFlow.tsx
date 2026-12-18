@@ -166,8 +166,8 @@ export default function CheckoutFlow({
     }
   }, [isGuest, event, router, t]);
 
-  // Online activities cannot be purchased as a guest at all — a calendar invite
-  // and a call to join need an account to attach to. (The API enforces this too.)
+  // Online activities cannot be purchased as a guest at all — being let into the
+  // call under an email needs an account to attach to. (The API enforces this too.)
   useEffect(() => {
     if (isGuest && isMeet) {
       toast.error(t("online_login_required"));
@@ -321,7 +321,7 @@ export default function CheckoutFlow({
 
   /**
    * A Google Meet seat is one seat, for the account that will receive the
-   * calendar invite — so the recipient step is skipped for online activities as
+   * account that will be let into the meeting — so the recipient step is skipped for online activities as
    * well as for a free claim. The PAYMENT step is a separate question: an
    * online activity can still be paid, and must not be routed to the free flow.
    */

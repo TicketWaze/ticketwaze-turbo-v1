@@ -21,9 +21,7 @@ import {
 } from "@/components/ui/dialog";
 import LoadingCircleSmall from "@/components/shared/LoadingCircleSmall";
 import PageLoader from "@/components/PageLoader";
-import GooglePlanSelect from "@/components/shared/GooglePlanSelect";
-import type { GooglePlan } from "@/lib/googleMeetPlans";
-import { useRouter } from "@/i18n/navigation";
+import type { GoogleAccountType, GooglePlan } from "@/lib/googleMeetPlans";
 import OnlineCover from "@/assets/images/meet.jpg";
 import { meetFlowUrl } from "@/lib/meetFlowLinks";
 
@@ -31,13 +29,13 @@ export type GoogleStatus = {
   connected: boolean;
   /** False when the environment has no Google credentials at all. */
   available: boolean;
+  /** 'personal' or 'workspace', read from Google's sign-in. */
+  accountType?: GoogleAccountType | null;
   /**
-   * The plan the organiser declared, or null when they have not yet.
-   *
-   * Google reports no capacity or edition to the scopes we hold, so this is the
-   * only source of the Meet seat cap and duration ceiling. Connected-without-a-
-   * plan is a real state — every organisation connected before plans existed is
-   * in it — and the card asks rather than walking them into a form the API will
+   * The plan the Meet seat cap and duration ceiling come from. Set when the
+   * account connects — fixed for a personal account, the lowest Workspace tier
+   * for a Workspace one — so a connection without one is an old one, and the
+   * card sends it back through Google rather than into a form the API would
    * refuse at submit.
    */
   plan?: GooglePlan | null;
@@ -55,87 +53,25 @@ export default function OnlineProviderPicker({
 }) {
   const t = useTranslations("Events.create_event.list.online");
   const locale = useLocale();
-  const router = useRouter();
   const { data: session } = useSession();
   const [isLoading, setIsLoading] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const [googlePlan, setGooglePlan] = useState<GooglePlan | null>(
-    google.plan ?? null,
-  );
 
   const organisationId = session?.activeOrganisation?.organisationId;
 
   /**
-   * Google Meet is on every Ticketwaze plan, but two things gate the card: the
-   * connection, and the declared Google plan the seat and duration limits are
-   * read from. Both have to be answered before the form is worth opening.
+   * Google Meet is on every Ticketwaze plan. The card is gated on the
+   * connection and on the plan it sets, which together give the seat and
+   * duration limits the form checks against.
    */
   const googleReady = google.connected && Boolean(google.plan);
 
-  /** Store the declared plan. Shared by the connect path and the declare path. */
-  async function saveGooglePlan(next: GooglePlan): Promise<boolean> {
-    try {
-      const request = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/events/google/${organisationId}/plan`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${session?.user.accessToken}`,
-          },
-          body: JSON.stringify({ plan: next }),
-        },
-      );
-      const response = await request.json();
-      if (response.status === "success") return true;
-      toast.error(response.message ?? t("googleMeet.planFailed"));
-      return false;
-    } catch {
-      toast.error(t("googleMeet.planFailed"));
-      return false;
-    }
-  }
-
   /**
-   * Already connected, just never asked. Declares the plan and carries straight
-   * on into the category list, so an organisation that connected before plans
-   * existed answers one question instead of being sent to settings mid-task.
+   * Send the organiser to Google's consent screen. Nothing is asked first: the
+   * plan is worked out from the account they sign in with.
    */
-  async function declareGooglePlanAndContinue() {
-    if (!googlePlan) {
-      toast.error(t("googleMeet.planRequired"));
-      return;
-    }
-    setIsLoading(true);
-    if (!(await saveGooglePlan(googlePlan))) {
-      setIsLoading(false);
-      return;
-    }
-    closeRef.current?.click();
-    router.push(
-      meetFlowUrl("/events/create/meet/categories", {
-        code,
-        provider: "google_meet",
-      }),
-    );
-  }
-
-  /** Send the organiser to Google's consent screen, plan declared first. */
   async function connectGoogle() {
-    if (!googlePlan) {
-      toast.error(t("googleMeet.planRequired"));
-      return;
-    }
     setIsLoading(true);
-    /**
-     * Declared BEFORE leaving for Google, because after the redirect this
-     * component is gone and the answer with it. A plan stored against a connect
-     * the organiser then abandons is still true about their account.
-     */
-    if (!(await saveGooglePlan(googlePlan))) {
-      setIsLoading(false);
-      return;
-    }
     try {
       const request = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/events/google/${organisationId}/authorize?locale=${locale}&origin=create`,
@@ -186,11 +122,10 @@ export default function OnlineProviderPicker({
             </Link>
           ) : (
             /**
-             * Either not connected, or connected with no plan declared. Both
-             * ask a question here rather than walking the organiser into a form
-             * that would be refused on submit — the connection is stored when
-             * they come back from Google, and the plan is what the seat and
-             * duration limits are read from.
+             * Not connected, or connected before the plan was set from the
+             * account type. Either way the fix is to sign in with Google, which
+             * sets the plan, rather than walking the organiser into a form that
+             * would be refused on submit.
              */
             <Dialog>
               <DialogTrigger asChild>
@@ -201,7 +136,7 @@ export default function OnlineProviderPicker({
                       !google.available
                         ? t("googleMeet.unavailable")
                         : google.connected
-                          ? t("googleMeet.planNeeded")
+                          ? t("googleMeet.reconnectNeeded")
                           : t("googleMeet.notConnected")
                     }
                   />
@@ -253,42 +188,19 @@ export default function OnlineProviderPicker({
                     {!google.available
                       ? t("googleMeet.unavailableBody")
                       : google.connected
-                        ? t("googleMeet.planBody")
+                        ? t("googleMeet.reconnectBody")
                         : t("googleMeet.warning")}
                   </p>
-                  {/*
-                    Asked in both states, because Google tells us neither the
-                    participant capacity nor the edition and this is the only
-                    place the answer can come from. Shown with each plan's
-                    limits beside it: an organiser who does not know a free
-                    Gmail cuts group calls at 60 minutes would otherwise pick
-                    the right plan and still schedule a three-hour event.
-                  */}
-                  {google.available && (
-                    <div className="w-full">
-                      <GooglePlanSelect
-                        value={googlePlan}
-                        onChange={setGooglePlan}
-                        disabled={isLoading}
-                      />
-                    </div>
-                  )}
                 </div>
                 <DialogFooter>
                   {google.available && (
                     <ButtonPrimary
-                      onClick={
-                        google.connected
-                          ? declareGooglePlanAndContinue
-                          : connectGoogle
-                      }
-                      disabled={isLoading || !googlePlan}
+                      onClick={connectGoogle}
+                      disabled={isLoading}
                       className="w-full"
                     >
                       {isLoading ? (
                         <LoadingCircleSmall />
-                      ) : google.connected ? (
-                        t("googleMeet.planContinue")
                       ) : (
                         t("googleMeet.connect")
                       )}

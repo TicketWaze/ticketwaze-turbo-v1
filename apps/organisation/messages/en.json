@@ -1634,7 +1634,7 @@
         "cancel_success": "Deletion cancelled successfully."
       },
       "start_meeting": "Start meeting",
-      "start_meeting_failed": "We could not open the meeting. Please try again, or start it from your Google Calendar.",
+      "start_meeting_failed": "We could not open the meeting. Please try again, or open the Google Meet link from your event page.",
       "forms": {
         "title": "Checkout questions",
         "subtitle": "Questions for your buyers",
@@ -1925,7 +1925,7 @@
         "meet": {
           "title": "Online",
           "description": "Host it on Google Meet, or share your own link.",
-          "warning": "To create a Google Meet event, we’ll use your Google account and request access to your calendar. If you proceed, you agree to grant us permission to access and manage your calendar events through your Google account. Please note that if you remove this access, users will no longer be able to purchase tickets for your Meet events.",
+          "warning": "To create a Google Meet event, sign in with your Google account. We only ask for permission to create Meet meetings and manage who can join them, never your calendar, mail or files. If you remove this access later, new buyers can no longer be added to your Meet events.",
           "fetchFailedError": "We couldn’t retrieve the requested data at the moment. Please check your internet connection and try again. If the error persit, reach out support."
         },
         "private": {
@@ -1962,19 +1962,16 @@
           "connectFailed": "We could not reach Google at the moment. Please check your internet connection and try again.",
           "googleMeet": {
             "title": "Google Meet",
-            "hint": "Buyers are added to the calendar invite and Google emails them the link.",
+            "hint": "Buyers are let into the meeting with their Ticketwaze email, which must be a Google account.",
             "back": "Back to platforms",
             "connect": "Connect Google",
             "connectFailed": "We could not reach Google at the moment. Please check your internet connection and try again. If the error persists, reach out to support.",
             "notConnected": "Connect your Google account to use Google Meet.",
             "unavailable": "Google Meet is not available yet.",
             "unavailableBody": "Google Meet events are not available on this environment yet. Create the event with your own link instead.",
-            "warning": "To create a Google Meet event, we will use your Google account to add the meeting to your calendar and invite each buyer, so they receive the link. We only ask for permission to manage calendar events we create. If you disconnect this access later, buyers will no longer be able to purchase tickets for your Google Meet events.",
-            "planNeeded": "Tell us which Google plan you are on.",
-            "planBody": "Your Google account is connected. Before creating the event, tell us which plan it is on: Google does not report that to us, and it decides how many people can join the call and how long the call can run. A free personal account ends any call with three or more people after 60 minutes.",
-            "planContinue": "Continue",
-            "planRequired": "Choose your Google plan first.",
-            "planFailed": "We could not save your Google plan. Please try again."
+            "warning": "To create a Google Meet event, sign in with your Google account. We only ask for permission to create Meet meetings and manage who can join them, never your calendar, mail or files. Each buyer is let in with the email they use on Ticketwaze, so they join without waiting to be admitted. If you disconnect later, new buyers can no longer be added to your Google Meet events.",
+            "reconnectNeeded": "Sign in with Google again to continue.",
+            "reconnectBody": "Your Google connection needs to be renewed with the Meet permission. Sign in with Google again to continue."
           },
           "upgrade": "Upgrade"
         },
@@ -2031,7 +2028,7 @@
         "other": "Other link",
         "ready": "Your account is connected.",
         "ready_as": "Connected as {account}.",
-        "connect_google_hint": "Connect your Google account and we will create the Meet and invite each buyer.",
+        "connect_google_hint": "Connect your Google account and we will create the Meet and let each buyer in.",
         "auto_link_hint": "The meeting is created for you when the event is saved.",
         "connect": "Connect account",
         "link_placeholder": "Streaming / meeting link",
@@ -3199,20 +3196,18 @@
         "reconnect": "Reconnect Google",
         "connectFailed": "We could not reach Google at the moment. Please check your internet connection and try again. If the error persists, reach out to support.",
         "notConnected": "No Google account is connected. Connect one to host online events on Google Meet. You can also connect while creating an online event.",
-        "connected": "Connected. Buyers are added to the calendar invite and Google emails them the link. If creating an event says your connection has expired, reconnect here.",
+        "connected": "Connected. Buyers are let into the meeting with their Ticketwaze email. If creating an event says your connection has expired, reconnect here.",
         "unavailable": "Google Meet is not available on this environment yet.",
         "disconnect": "Disconnect",
-        "disconnectWarning": "Your Google account will be unlinked and you will no longer be able to create Google Meet events. Events you have already published keep working and buyers keep their calendar invites, so this does not cancel anything you have sold. You can reconnect at any time.",
+        "disconnectWarning": "Your Google account will be unlinked and you will no longer be able to create Google Meet events. Events you have already published keep working and buyers keep their access, so this does not cancel anything you have sold. New buyers of those events cannot be added while Google is disconnected. You can reconnect at any time.",
         "disconnected": "Your Google account has been disconnected.",
         "disconnectFailed": "We could not disconnect your Google account. Please try again.",
         "planLabel": "Your Google plan",
-        "planHint": "Google does not tell us which plan an account is on, and it decides how many people can join a Meet call and how long the call can run. Choose yours so we can check your events against it before you publish them.",
-        "planRequired": "Choose your Google plan first.",
+        "planHint": "Google does not tell us which Workspace plan you are on, and it decides how many people can join a Meet call. We start you on Business Starter. Choose yours so your events are checked against the right limit.",
         "planSave": "Save plan",
         "planSaved": "Your Google plan has been saved.",
         "planFailed": "We could not save your Google plan. Please try again.",
         "planCurrent": "On {name}: up to {seats} tickets, and a call can run {duration}.",
-        "planMissing": "No plan chosen yet. Creating a Google Meet event will ask for one, because it decides how many tickets you can sell and how long the call can run.",
         "plans": {
           "placeholder": "Choose your Google plan",
           "option": "{name} · {seats} tickets · {duration}",
@@ -3223,7 +3218,10 @@
           "enterprise": "Workspace Enterprise",
           "durationMinutes": "{minutes} minutes",
           "durationHours": "{hours} hours"
-        }
+        },
+        "connectedAs": "Connected as {email}. Buyers are let into the meeting with their Ticketwaze email. If creating an event says your connection has expired, reconnect here.",
+        "accountNote": "We check whether it is a personal or a Workspace account to set your limits. A personal account is limited by Google to 60-minute group calls. A Workspace account starts on Business Starter, and you can choose your plan.",
+        "personalNote": "Personal Google accounts are limited by Google to 60-minute group calls, so events longer than an hour cannot be created. Connect a Google Workspace account to host longer events."
       }
     },
     "back": "Back",

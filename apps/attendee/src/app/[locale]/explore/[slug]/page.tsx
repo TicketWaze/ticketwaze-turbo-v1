@@ -386,6 +386,12 @@ export default async function EventPage({
         ))}
       </ul>
       {isOnline && <OnlinePlatform provider={event.onlineProvider} />}
+      {/* Google Meet lets buyers in by their Ticketwaze email, so say so before they pay. */}
+      {isOnline && event.onlineProvider !== "custom" && (
+        <p className="text-[1.3rem] leading-7 text-neutral-600 max-w-[34rem]">
+          {t("meet_access_note")}
+        </p>
+      )}
       {!isOnline && locationLabel && (
         <div className="flex items-center gap-4">
           <span className="w-14 h-14 shrink-0 flex items-center justify-center bg-neutral-100 rounded-full">

@@ -7,9 +7,11 @@
  * 60 minutes" while choosing, before anything has been declared and so before
  * the API has anything to report back.
  *
- * Google publishes no capacity or edition API we can reach, so the plan is
- * declared by the organiser and these numbers are what that declaration means.
- * If Google changes them, both copies move together.
+ * Google publishes no capacity or edition API we can reach. The sign-in does
+ * tell us whether the account is personal or Workspace, so a personal account
+ * is fixed on the free plan and a Workspace account chooses among the paid
+ * ones. These numbers are what that choice means. If Google changes them, both
+ * copies move together.
  */
 
 export const GOOGLE_PLANS = [
@@ -21,6 +23,12 @@ export const GOOGLE_PLANS = [
 ] as const;
 
 export type GooglePlan = (typeof GOOGLE_PLANS)[number];
+
+/** The plans a Workspace account can be on — everything but the personal tier. */
+export const WORKSPACE_PLANS = GOOGLE_PLANS.filter((plan) => plan !== "free");
+
+/** 'personal' or 'workspace', read by the API from Google's sign-in. */
+export type GoogleAccountType = "personal" | "workspace";
 
 export interface GoogleMeetLimits {
   /** People in the call, INCLUDING the host. See `sellableSeats`. */
@@ -60,7 +68,7 @@ export const GOOGLE_PLAN_LIMITS: Record<GooglePlan, GoogleMeetLimits> = {
 
 /**
  * The organiser's own place in the call, which is not for sale. Only the host
- * is reserved — the Ticketwaze address on the invite never joins.
+ * is reserved: nothing of Ticketwaze's is ever in the call.
  */
 export const GOOGLE_RESERVED_SEATS = 1;
 

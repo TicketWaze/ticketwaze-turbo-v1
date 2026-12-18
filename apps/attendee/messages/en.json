@@ -989,7 +989,8 @@
     "previous": "Previous ticket",
     "next": "Next ticket",
     "noTickets": "No tickets available",
-    "eventPassword": "Password"
+    "eventPassword": "Password",
+    "meet_access_note": "You are let into this meeting with the email address you sign in to Ticketwaze with, so it must be a Google account."
   },
   "Checkout": {
     "back": "Back",
@@ -1090,7 +1091,7 @@
       "view_event_cta": "View event"
     },
     "online_login_required": "Online activities require an account. Please sign in or create one to buy a ticket.",
-    "google_mail_required": "This activity is hosted on Google Meet, so tickets can only be bought with a Gmail address. Please sign in with a Google account to purchase.",
+    "google_mail_required": "This activity is hosted on Google Meet. You are let into the meeting with the email address you sign in to Ticketwaze with, so it must be a Google account (a Gmail address). Please sign in with a Google account to purchase.",
     "questions": {
       "title": "A few questions",
       "intro_one": "The organiser would like to know a little more before you continue.",

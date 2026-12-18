@@ -1633,7 +1633,7 @@
         "cancel_success": "Suppression annulée avec succès."
       },
       "start_meeting": "Démarrer la réunion",
-      "start_meeting_failed": "Nous n’avons pas pu ouvrir la réunion. Veuillez réessayer, ou la démarrer depuis votre Google Agenda.",
+      "start_meeting_failed": "Nous n’avons pas pu ouvrir la réunion. Veuillez réessayer, ou ouvrir le lien Google Meet depuis la page de votre événement.",
       "forms": {
         "title": "Questions au paiement",
         "subtitle": "Questions pour vos acheteurs",
@@ -1924,7 +1924,7 @@
         "meet": {
           "title": "En ligne",
           "description": "Organisez-le sur Google Meet, ou partagez votre propre lien.",
-          "warning": "Pour créer un événement Google Meet, nous utiliserons votre compte Google et demanderons l’accès à votre calendrier. En poursuivant, vous acceptez de nous accorder la permission d’accéder et de gérer vos événements de calendrier via votre compte Google. Veuillez noter que si vous retirez cet accès, les utilisateurs ne pourront plus acheter de billets pour vos événements Meet.",
+          "warning": "Pour créer un événement Google Meet, connectez-vous avec votre compte Google. Nous demandons uniquement l’autorisation de créer des réunions Meet et de gérer qui peut les rejoindre, jamais votre agenda, vos e-mails ni vos fichiers. Si vous retirez cet accès plus tard, de nouveaux acheteurs ne pourront plus être ajoutés à vos événements Meet.",
           "fetchFailedError": "Impossible de récupérer les données demandées pour le moment. Vérifiez votre connexion internet et réessayez. Si l’erreur persiste, contactez le support."
         },
         "private": {
@@ -1961,19 +1961,16 @@
           "connectFailed": "Nous ne parvenons pas à joindre Google pour le moment. Veuillez vérifier votre connexion internet puis réessayer.",
           "googleMeet": {
             "title": "Google Meet",
-            "hint": "Les acheteurs sont ajoutés à l’invitation agenda et Google leur envoie le lien.",
+            "hint": "Les acheteurs entrent dans la réunion avec leur e-mail Ticketwaze, qui doit être un compte Google.",
             "back": "Retour aux plateformes",
             "connect": "Connecter Google",
             "connectFailed": "Nous ne parvenons pas à joindre Google pour le moment. Veuillez vérifier votre connexion Internet et réessayer. Si l’erreur persiste, contactez le support.",
             "notConnected": "Connectez votre compte Google pour utiliser Google Meet.",
             "unavailable": "Google Meet n’est pas encore disponible.",
             "unavailableBody": "Les événements Google Meet ne sont pas encore disponibles sur cet environnement. Créez plutôt l’événement avec votre propre lien.",
-            "warning": "Pour créer un événement Google Meet, nous utiliserons votre compte Google afin d’ajouter la réunion à votre agenda et d’y inviter chaque acheteur, qui recevra ainsi le lien. Nous demandons uniquement l’autorisation de gérer les événements d’agenda que nous créons. Si vous retirez cet accès plus tard, les acheteurs ne pourront plus acheter de billets pour vos événements Google Meet.",
-            "planNeeded": "Indiquez-nous votre forfait Google.",
-            "planBody": "Votre compte Google est connecté. Avant de créer l’événement, indiquez-nous son forfait : Google ne nous le communique pas, et c’est lui qui détermine combien de personnes peuvent rejoindre l’appel et combien de temps il peut durer. Un compte personnel gratuit met fin à tout appel de trois personnes ou plus après 60 minutes.",
-            "planContinue": "Continuer",
-            "planRequired": "Choisissez d’abord votre forfait Google.",
-            "planFailed": "Nous n’avons pas pu enregistrer votre forfait Google. Veuillez réessayer."
+            "warning": "Pour créer un événement Google Meet, connectez-vous avec votre compte Google. Nous demandons uniquement l’autorisation de créer des réunions Meet et de gérer qui peut les rejoindre, jamais votre agenda, vos e-mails ni vos fichiers. Chaque acheteur entre avec l’e-mail qu’il utilise sur Ticketwaze, sans attendre d’être admis. Si vous vous déconnectez plus tard, de nouveaux acheteurs ne pourront plus être ajoutés à vos événements Google Meet.",
+            "reconnectNeeded": "Reconnectez-vous avec Google pour continuer.",
+            "reconnectBody": "Votre connexion Google doit être renouvelée avec l’autorisation Meet. Reconnectez-vous avec Google pour continuer."
           },
           "upgrade": "Passer à la version supérieure"
         },
@@ -2030,7 +2027,7 @@
         "other": "Autre lien",
         "ready": "Votre compte est connecté.",
         "ready_as": "Connecté en tant que {account}.",
-        "connect_google_hint": "Connectez votre compte Google : nous créerons le Meet et inviterons chaque acheteur.",
+        "connect_google_hint": "Connectez votre compte Google et nous créerons le Meet et ferons entrer chaque acheteur.",
         "auto_link_hint": "La réunion est créée pour vous à l’enregistrement de l’événement.",
         "connect": "Connecter le compte",
         "link_placeholder": "Lien de diffusion / de réunion",
@@ -3194,20 +3191,18 @@
         "reconnect": "Reconnecter Google",
         "connectFailed": "Nous ne parvenons pas à joindre Google pour le moment. Veuillez vérifier votre connexion Internet et réessayer. Si l’erreur persiste, contactez le support.",
         "notConnected": "Aucun compte Google n’est connecté. Connectez-en un pour organiser des événements en ligne sur Google Meet. Vous pouvez également le faire pendant la création d’un événement en ligne.",
-        "connected": "Connecté. Les acheteurs sont ajoutés à l’invitation agenda et Google leur envoie le lien. Si la création d’un événement indique que votre connexion a expiré, reconnectez-vous ici.",
+        "connected": "Connecté. Les acheteurs entrent dans la réunion avec leur e-mail Ticketwaze. Si la création d’un événement indique que votre connexion a expiré, reconnectez-vous ici.",
         "unavailable": "Google Meet n’est pas encore disponible sur cet environnement.",
         "disconnect": "Déconnecter",
-        "disconnectWarning": "Votre compte Google sera dissocié et vous ne pourrez plus créer d’événements Google Meet. Les événements déjà publiés continuent de fonctionner et les acheteurs conservent leurs invitations : cela n’annule rien de ce que vous avez vendu. Vous pouvez vous reconnecter à tout moment.",
+        "disconnectWarning": "Votre compte Google sera dissocié et vous ne pourrez plus créer d’événements Google Meet. Les événements déjà publiés continuent de fonctionner et les acheteurs gardent leur accès : cela n’annule donc aucune vente. De nouveaux acheteurs de ces événements ne pourront pas être ajoutés tant que Google est déconnecté. Vous pouvez vous reconnecter à tout moment.",
         "disconnected": "Votre compte Google a été déconnecté.",
         "disconnectFailed": "Nous n’avons pas pu déconnecter votre compte Google. Veuillez réessayer.",
         "planLabel": "Votre forfait Google",
-        "planHint": "Google ne nous indique pas le forfait d’un compte, et c’est lui qui détermine combien de personnes peuvent rejoindre un appel Meet et combien de temps l’appel peut durer. Choisissez le vôtre pour que nous puissions vérifier vos événements avant leur publication.",
-        "planRequired": "Choisissez d’abord votre forfait Google.",
+        "planHint": "Google ne nous indique pas votre offre Workspace, et elle détermine combien de personnes peuvent rejoindre un appel Meet. Nous vous plaçons sur Business Starter. Choisissez la vôtre pour que vos événements soient vérifiés selon la bonne limite.",
         "planSave": "Enregistrer le forfait",
         "planSaved": "Votre forfait Google a été enregistré.",
         "planFailed": "Nous n’avons pas pu enregistrer votre forfait Google. Veuillez réessayer.",
         "planCurrent": "Sur {name} : jusqu’à {seats} billets, et un appel peut durer {duration}.",
-        "planMissing": "Aucun forfait choisi pour l’instant. La création d’un événement Google Meet vous le demandera, car il détermine combien de billets vous pouvez vendre et combien de temps l’appel peut durer.",
         "plans": {
           "placeholder": "Choisissez votre forfait Google",
           "option": "{name} · {seats} billets · {duration}",
@@ -3218,7 +3213,10 @@
           "enterprise": "Workspace Enterprise",
           "durationMinutes": "{minutes} minutes",
           "durationHours": "{hours} heures"
-        }
+        },
+        "connectedAs": "Connecté en tant que {email}. Les acheteurs entrent dans la réunion avec leur e-mail Ticketwaze. Si la création d’un événement indique que votre connexion a expiré, reconnectez-vous ici.",
+        "accountNote": "Nous vérifions s’il s’agit d’un compte personnel ou Workspace pour définir vos limites. Google limite un compte personnel à des appels de groupe de 60 minutes. Un compte Workspace commence sur Business Starter, et vous pouvez choisir votre offre.",
+        "personalNote": "Google limite les comptes Google personnels à des appels de groupe de 60 minutes : les événements de plus d’une heure ne peuvent donc pas être créés. Connectez un compte Google Workspace pour organiser des événements plus longs."
       }
     },
     "back": "Retour",
