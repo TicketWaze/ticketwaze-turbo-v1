@@ -125,9 +125,9 @@ export default function EventTypeList({
 
   /*
     The Google connect flow used to live here, behind a dialog on the "Online"
-    card. It now belongs to the platform picker at `create/meet`, alongside
-    Zoom's, so both providers are connected the same way and at the same point
-    in the flow. This card just opens that picker.
+    card. It now belongs to the platform picker at `create/meet`, so it is
+    connected at the same point in the flow every time. This card just opens
+    that picker.
   */
 
   return (

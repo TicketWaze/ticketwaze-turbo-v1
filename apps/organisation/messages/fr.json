@@ -1633,7 +1633,7 @@
         "cancel_success": "Suppression annulée avec succès."
       },
       "start_meeting": "Démarrer la réunion",
-      "start_meeting_failed": "Nous n’avons pas pu ouvrir la réunion. Veuillez réessayer, ou la démarrer depuis votre compte Zoom ou Google Agenda.",
+      "start_meeting_failed": "Nous n’avons pas pu ouvrir la réunion. Veuillez réessayer, ou la démarrer depuis votre Google Agenda.",
       "forms": {
         "title": "Questions au paiement",
         "subtitle": "Questions pour vos acheteurs",
@@ -1923,7 +1923,7 @@
         },
         "meet": {
           "title": "En ligne",
-          "description": "Organisez-le sur Google Meet ou Zoom, où que soit votre public.",
+          "description": "Organisez-le sur Google Meet, ou partagez votre propre lien.",
           "warning": "Pour créer un événement Google Meet, nous utiliserons votre compte Google et demanderons l’accès à votre calendrier. En poursuivant, vous acceptez de nous accorder la permission d’accéder et de gérer vos événements de calendrier via votre compte Google. Veuillez noter que si vous retirez cet accès, les utilisateurs ne pourront plus acheter de billets pour vos événements Meet.",
           "fetchFailedError": "Impossible de récupérer les données demandées pour le moment. Vérifiez votre connexion internet et réessayez. Si l’erreur persiste, contactez le support."
         },
@@ -1958,7 +1958,7 @@
         "online": {
           "back": "Retour",
           "title": "Sélectionnez une plateforme en ligne",
-          "connectFailed": "Nous ne parvenons pas à joindre Zoom pour le moment. Veuillez vérifier votre connexion Internet et réessayer. Si l’erreur persiste, contactez le support.",
+          "connectFailed": "Nous ne parvenons pas à joindre Google pour le moment. Veuillez vérifier votre connexion internet puis réessayer.",
           "googleMeet": {
             "title": "Google Meet",
             "hint": "Les acheteurs sont ajoutés à l’invitation agenda et Google leur envoie le lien.",
@@ -1967,29 +1967,13 @@
             "connectFailed": "Nous ne parvenons pas à joindre Google pour le moment. Veuillez vérifier votre connexion Internet et réessayer. Si l’erreur persiste, contactez le support.",
             "notConnected": "Connectez votre compte Google pour utiliser Google Meet.",
             "unavailable": "Google Meet n’est pas encore disponible.",
-            "unavailableBody": "Les événements Google Meet ne sont pas encore disponibles sur cet environnement. Créez plutôt l’événement sur Zoom.",
+            "unavailableBody": "Les événements Google Meet ne sont pas encore disponibles sur cet environnement. Créez plutôt l’événement avec votre propre lien.",
             "warning": "Pour créer un événement Google Meet, nous utiliserons votre compte Google afin d’ajouter la réunion à votre agenda et d’y inviter chaque acheteur, qui recevra ainsi le lien. Nous demandons uniquement l’autorisation de gérer les événements d’agenda que nous créons. Si vous retirez cet accès plus tard, les acheteurs ne pourront plus acheter de billets pour vos événements Google Meet.",
             "planNeeded": "Indiquez-nous votre forfait Google.",
             "planBody": "Votre compte Google est connecté. Avant de créer l’événement, indiquez-nous son forfait : Google ne nous le communique pas, et c’est lui qui détermine combien de personnes peuvent rejoindre l’appel et combien de temps il peut durer. Un compte personnel gratuit met fin à tout appel de trois personnes ou plus après 60 minutes.",
             "planContinue": "Continuer",
             "planRequired": "Choisissez d’abord votre forfait Google.",
             "planFailed": "Nous n’avons pas pu enregistrer votre forfait Google. Veuillez réessayer."
-          },
-          "zoom": {
-            "title": "Zoom",
-            "back": "Retour aux plateformes",
-            "connect": "Connecter Zoom",
-            "connectFailed": "Nous ne parvenons pas à joindre Zoom pour le moment. Veuillez vérifier votre connexion Internet et réessayer. Si l’erreur persiste, contactez le support.",
-            "connectedAs": "Connecté en tant que {email}. Chaque acheteur reçoit son propre lien.",
-            "notConnected": "Connectez votre compte Zoom pour utiliser Zoom.",
-            "needsPaidPlan": "Nécessite un forfait Zoom payant.",
-            "unavailable": "Zoom n’est pas encore disponible.",
-            "unavailableBody": "Les événements Zoom ne sont pas encore disponibles sur cet environnement. Créez plutôt l’événement sur Google Meet.",
-            "warning": "Pour créer un événement Zoom, nous utiliserons votre compte Zoom afin de planifier la réunion et d’inscrire chaque acheteur, pour que chacun reçoive son propre lien. Les événements Zoom nécessitent un forfait Zoom payant. Si vous retirez cet accès plus tard, les acheteurs ne pourront plus acheter de billets pour vos événements Zoom.",
-            "paidPlanBody": "Votre compte Zoom utilise le forfait gratuit Basic. Les événements Zoom nécessitent un forfait payant, car attribuer à chaque acheteur son propre lien repose sur l’inscription aux réunions, absente du forfait gratuit. Le forfait gratuit met également fin aux réunions après 40 minutes. Passez à un forfait Zoom payant, ou créez plutôt l’événement sur Google Meet.",
-            "plan": "Disponible à partir du forfait Pro.",
-            "proFeature": "Les événements Zoom sont disponibles à partir du forfait Pro. Passez à un forfait supérieur pour organiser des événements payants sur Zoom, où chaque acheteur reçoit son propre lien.",
-            "connectedGeneric": "Connecté. Chaque acheteur reçoit son propre lien."
           },
           "upgrade": "Passer à la version supérieure"
         },
@@ -2046,7 +2030,6 @@
         "other": "Autre lien",
         "ready": "Votre compte est connecté.",
         "ready_as": "Connecté en tant que {account}.",
-        "connect_zoom_hint": "Connectez un compte Zoom sous licence : nous créerons la réunion et enverrons à chaque acheteur son propre lien.",
         "connect_google_hint": "Connectez votre compte Google : nous créerons le Meet et inviterons chaque acheteur.",
         "auto_link_hint": "La réunion est créée pour vous à l’enregistrement de l’événement.",
         "connect": "Connecter le compte",
@@ -2059,7 +2042,6 @@
         }
       },
       "leave_blank": "*Laissez vide pour des billets gratuits",
-      "zoom": "En faire une réunion Zoom",
       "select_platform": "Sélectionnez une plateforme en ligne",
       "streaming_link": "Lien de diffusion/réunion",
       "password": "Mot de passe (si nécessaire)",
@@ -2124,7 +2106,6 @@
           "invalidTimezone": "Fuseau horaire invalide",
           "endSameAsStart": "L’heure de fin doit être différente de l’heure de début. Une heure de fin plus tôt signifie que l’événement se termine le lendemain.",
           "endsNextDay": "Se termine le lendemain",
-          "exceedsZoomDuration": "Cet événement dure plus longtemps que les {hours} heures autorisées par votre forfait Zoom : Zoom y mettrait fin avant la fin. Raccourcissez-le ou répartissez-le sur plusieurs jours.",
           "exceedsGoogleDuration": "Cet événement dure plus longtemps que les {hours} heures autorisées par Google Meet sur votre forfait : Google y mettrait fin avant la fin. Raccourcissez-le ou répartissez-le sur plusieurs jours.",
           "exceedsGoogleDurationMinutes": "Votre forfait Google met fin à tout appel Meet de trois personnes ou plus après {minutes} minutes : Google interromprait donc cet événement en cours de route. Raccourcissez-le, répartissez-le sur plusieurs jours, ou connectez un compte Google Workspace."
         },
@@ -2138,7 +2119,6 @@
             "empty": "La quantité ne peut pas être vide",
             "decimal": "La quantité ne peut pas contenir de décimales ni de zéro final",
             "exceedsLimit": "La quantité ne peut pas dépasser la limite de {limit} billets gratuits de votre forfait",
-            "exceedsZoomSeats": "Le nombre total de billets ne peut pas dépasser les {limit} places de votre forfait Zoom.",
             "exceedsGoogleSeats": "Le nombre total de billets ne peut pas dépasser les {limit} personnes que votre forfait Google peut accueillir, une fois votre propre place d’hôte comptée."
           },
           "salesWindow": "La fin des ventes doit suivre leur début."
@@ -3207,21 +3187,6 @@
     "integrations": {
       "title": "Intégrations",
       "back": "Retour",
-      "zoom": {
-        "title": "Zoom",
-        "description": "Organisez vos événements en ligne sur votre propre compte Zoom.",
-        "connect": "Connecter Zoom",
-        "connectFailed": "Nous ne parvenons pas à joindre Zoom pour le moment. Veuillez vérifier votre connexion Internet et réessayer. Si l’erreur persiste, contactez le support.",
-        "notConnected": "Aucun compte Zoom n’est connecté. Connectez-en un pour organiser des événements en ligne sur Zoom. Vous pouvez également le faire pendant la création d’un événement en ligne.",
-        "connectedAs": "Connecté en tant que {email}. Votre forfait compte {seats} places, un événement en ligne sur Zoom peut donc vendre jusqu’à {seats} billets au total.",
-        "connectedButFree": "Connecté en tant que {email}, sur le forfait gratuit Basic. Les événements Zoom nécessitent un forfait payant, car attribuer à chaque acheteur son propre lien repose sur l’inscription aux réunions, absente du forfait gratuit. Passez à un forfait payant pour organiser des événements sur Zoom.",
-        "unavailable": "Zoom n’est pas encore disponible sur cet environnement.",
-        "disconnect": "Déconnecter",
-        "disconnectWarning": "Votre compte Zoom sera dissocié et vous ne pourrez plus créer d’événements Zoom. Les événements déjà publiés continuent de fonctionner et les acheteurs conservent leurs liens : cela n’annule rien de ce que vous avez vendu. Vous pouvez vous reconnecter à tout moment.",
-        "disconnected": "Votre compte Zoom a été déconnecté.",
-        "disconnectFailed": "Nous n’avons pas pu déconnecter votre compte Zoom. Veuillez réessayer.",
-        "reconnect": "Reconnecter Zoom"
-      },
       "google": {
         "title": "Google Meet",
         "description": "Organisez vos événements en ligne sur votre propre compte Google.",

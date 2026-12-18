@@ -107,11 +107,9 @@ export default function EditInPersonEventForm({
     // The cap this event was actually built against, which is what the API
     // measures an edit by. An older Google Meet event has none, and falls back
     // to what the organisation's declared plan allows today.
-    event.onlineProvider === "zoom"
-      ? (event.zoomSeatLimit ?? null)
-      : (event.googleSeatLimit ?? googleSeatLimit),
+    event.googleSeatLimit ?? googleSeatLimit,
     maxMeetingMinutes,
-    event.onlineProvider === "zoom" ? "zoom" : "google_meet",
+    "google_meet",
   );
   type TForm = z.infer<typeof FormDataSchema>;
 

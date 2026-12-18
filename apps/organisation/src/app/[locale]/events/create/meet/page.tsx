@@ -3,23 +3,18 @@ import UnauthorizedView from "@/components/Layouts/UnauthorizedView";
 import { OrganisationPolicy } from "@/lib/role/organisationPolicy";
 import { auth } from "@/lib/auth";
 import { getLocale } from "next-intl/server";
-import FetchFailedErrorView from "@/components/shared/FetchFailedErrorView";
-import OnlineProviderPicker, {
-  GoogleStatus,
-  ZoomStatus,
-} from "./OnlineProviderPicker";
+import OnlineProviderPicker, { GoogleStatus } from "./OnlineProviderPicker";
 
 /**
- * WHICH PLATFORM HOSTS THE CALL.
+ * THE GOOGLE MEET STEP OF AN ONLINE EVENT.
  *
- * An online event is one activity type with two backends, so this is a step in
- * the existing flow rather than a separate create tree: pick the platform, then
- * carry on through the same category list and the same three-step form. Only
- * the link creation and the way a buyer receives it differ.
+ * A step in the existing flow rather than a separate create tree: connect
+ * Google and declare the plan, then carry on through the same category list and
+ * the same three-step form.
  *
- * The Zoom connection is read here rather than in the browser so the card can
- * already say what it is — connect, upgrade, or go — instead of flashing a
- * generic button and correcting itself.
+ * The connection is read here rather than in the browser so the card can
+ * already say what it is — connect, or go — instead of flashing a generic
+ * button and correcting itself.
  */
 export default async function OnlinePlatformPage({
   searchParams,
@@ -38,55 +33,6 @@ export default async function OnlinePlatformPage({
   }
 
   const organisationId = session?.activeOrganisation?.organisationId;
-
-  /**
-   * The Ticketwaze plan, which gates Zoom as a Pro+ feature. Read here so the
-   * card can show the upgrade path instead of a connect button that would
-   * strand a free organiser at publish time.
-   */
-  // Started, not awaited: the plan and both statuses below load together.
-  const tierPending = fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/organisations/me/${organisationId}`,
-    {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${session?.user.accessToken}`,
-        "Accept-Language": locale,
-        origin: process.env.NEXT_PUBLIC_ORGANISATION_URL!,
-      },
-    },
-  );
-  /**
-   * A Zoom read that fails is reported as "not connected", never as an error
-   * page: Google Meet is still a perfectly good answer on this screen, and
-   * blocking both platforms because one status call timed out would be worse
-   * than offering the one that works.
-   */
-  const zoomPending = (async (): Promise<ZoomStatus> => {
-    try {
-      const request = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/events/zoom/${organisationId}/status`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${session?.user.accessToken}`,
-            "Accept-Language": locale,
-            origin: process.env.NEXT_PUBLIC_ORGANISATION_URL!,
-          },
-          cache: "no-store",
-        },
-      );
-      const response = await request.json();
-      if (response.status === "success" && response.zoom) {
-        return response.zoom;
-      }
-    } catch (error) {
-      console.error("Failed to read the Zoom connection status:", error);
-    }
-    return { connected: false, available: false };
-  })();
 
   /**
    * Google's connection state has to come from the API now: the refresh token
@@ -118,26 +64,11 @@ export default async function OnlinePlatformPage({
     return { connected: false, available: false };
   })();
 
-  const tierRequest = await tierPending;
-  const tierResponse = await tierRequest.json().catch(() => null);
-  const membershipTier = tierResponse?.membershipTier;
-  if (!tierRequest.ok || !membershipTier) {
-    return (
-      <OrganizerLayout title="OnlinePlatformPage">
-        <FetchFailedErrorView />
-      </OrganizerLayout>
-    );
-  }
-  const [zoom, googleStatus] = await Promise.all([zoomPending, googlePending]);
+  const googleStatus = await googlePending;
 
   return (
     <OrganizerLayout title="OnlinePlatformPage">
-      <OnlineProviderPicker
-        code={code}
-        zoom={zoom}
-        google={googleStatus}
-        membershipTier={membershipTier}
-      />
+      <OnlineProviderPicker code={code} google={googleStatus} />
     </OrganizerLayout>
   );
 }

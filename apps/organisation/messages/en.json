@@ -1634,7 +1634,7 @@
         "cancel_success": "Deletion cancelled successfully."
       },
       "start_meeting": "Start meeting",
-      "start_meeting_failed": "We could not open the meeting. Please try again, or start it from your Zoom or Google Calendar account.",
+      "start_meeting_failed": "We could not open the meeting. Please try again, or start it from your Google Calendar.",
       "forms": {
         "title": "Checkout questions",
         "subtitle": "Questions for your buyers",
@@ -1924,7 +1924,7 @@
         },
         "meet": {
           "title": "Online",
-          "description": "Host it on Google Meet or Zoom, wherever your audience is.",
+          "description": "Host it on Google Meet, or share your own link.",
           "warning": "To create a Google Meet event, we’ll use your Google account and request access to your calendar. If you proceed, you agree to grant us permission to access and manage your calendar events through your Google account. Please note that if you remove this access, users will no longer be able to purchase tickets for your Meet events.",
           "fetchFailedError": "We couldn’t retrieve the requested data at the moment. Please check your internet connection and try again. If the error persit, reach out support."
         },
@@ -1959,7 +1959,7 @@
         "online": {
           "back": "Back",
           "title": "Select Online Platform",
-          "connectFailed": "We could not reach Zoom at the moment. Please check your internet connection and try again. If the error persists, reach out to support.",
+          "connectFailed": "We could not reach Google at the moment. Please check your internet connection and try again.",
           "googleMeet": {
             "title": "Google Meet",
             "hint": "Buyers are added to the calendar invite and Google emails them the link.",
@@ -1968,29 +1968,13 @@
             "connectFailed": "We could not reach Google at the moment. Please check your internet connection and try again. If the error persists, reach out to support.",
             "notConnected": "Connect your Google account to use Google Meet.",
             "unavailable": "Google Meet is not available yet.",
-            "unavailableBody": "Google Meet events are not available on this environment yet. Create the event on Zoom instead.",
+            "unavailableBody": "Google Meet events are not available on this environment yet. Create the event with your own link instead.",
             "warning": "To create a Google Meet event, we will use your Google account to add the meeting to your calendar and invite each buyer, so they receive the link. We only ask for permission to manage calendar events we create. If you disconnect this access later, buyers will no longer be able to purchase tickets for your Google Meet events.",
             "planNeeded": "Tell us which Google plan you are on.",
             "planBody": "Your Google account is connected. Before creating the event, tell us which plan it is on: Google does not report that to us, and it decides how many people can join the call and how long the call can run. A free personal account ends any call with three or more people after 60 minutes.",
             "planContinue": "Continue",
             "planRequired": "Choose your Google plan first.",
             "planFailed": "We could not save your Google plan. Please try again."
-          },
-          "zoom": {
-            "title": "Zoom",
-            "back": "Back to platforms",
-            "connect": "Connect Zoom",
-            "connectFailed": "We could not reach Zoom at the moment. Please check your internet connection and try again. If the error persists, reach out to support.",
-            "connectedAs": "Connected as {email}. Each buyer gets their own join link.",
-            "notConnected": "Connect your Zoom account to use Zoom.",
-            "needsPaidPlan": "Requires a paid Zoom plan.",
-            "unavailable": "Zoom is not available yet.",
-            "unavailableBody": "Zoom events are not available on this environment yet. Create the event on Google Meet instead.",
-            "warning": "To create a Zoom event, we will use your Zoom account to schedule the meeting and register each buyer, so everyone gets their own join link. Zoom events require a paid Zoom plan. If you disconnect this access later, buyers will no longer be able to purchase tickets for your Zoom events.",
-            "paidPlanBody": "Your Zoom account is on the free Basic plan. Zoom events need a paid plan, because giving each buyer their own join link relies on meeting registration, which the free plan does not include. The free plan also ends meetings after 40 minutes. Upgrade your Zoom plan, or create the event on Google Meet instead.",
-            "plan": "Available on Pro and above.",
-            "proFeature": "Zoom events are available on the Pro plan and above. Upgrade to host ticketed events on Zoom, where every buyer gets their own join link.",
-            "connectedGeneric": "Connected. Each buyer gets their own join link."
           },
           "upgrade": "Upgrade"
         },
@@ -2047,7 +2031,6 @@
         "other": "Other link",
         "ready": "Your account is connected.",
         "ready_as": "Connected as {account}.",
-        "connect_zoom_hint": "Connect a licensed Zoom account and we will create the meeting and send each buyer their own link.",
         "connect_google_hint": "Connect your Google account and we will create the Meet and invite each buyer.",
         "auto_link_hint": "The meeting is created for you when the event is saved.",
         "connect": "Connect account",
@@ -2060,7 +2043,6 @@
         }
       },
       "leave_blank": "*Leave blank for free tickets",
-      "zoom": "Make it a zoom meeting",
       "select_platform": "Select Online Platform",
       "streaming_link": "Streaming/meeting Link",
       "password": "Password (if needed)",
@@ -2125,7 +2107,6 @@
           "invalidTimezone": "Invalid timezone",
           "endSameAsStart": "End time must be different from start time. An earlier end time means the event finishes the next day.",
           "endsNextDay": "Ends the next day",
-          "exceedsZoomDuration": "This event runs longer than the {hours} hours your Zoom plan allows, so Zoom would end it early. Shorten it or split it across days.",
           "exceedsGoogleDuration": "This event runs longer than the {hours} hours Google Meet allows on your plan, so Google would end it early. Shorten it or split it across days.",
           "exceedsGoogleDurationMinutes": "Your Google plan ends any Meet call with three or more people after {minutes} minutes, so Google would cut this event off partway through. Shorten it, split it across days, or connect a Google Workspace account."
         },
@@ -2143,7 +2124,6 @@
             "empty": "Quantity cannot be empty",
             "decimal": "Quantity cannot have decimal or trailling zero",
             "exceedsLimit": "Quantity cannot exceed your plan limit of {limit} free tickets",
-            "exceedsZoomSeats": "The total number of tickets cannot exceed your Zoom plan’s {limit} seats.",
             "exceedsGoogleSeats": "The total number of tickets cannot exceed the {limit} people your Google plan can seat, once your own place as the host is counted."
           },
           "salesWindow": "Sales must end after they start."
@@ -3212,21 +3192,6 @@
     "integrations": {
       "title": "Integrations",
       "back": "Back",
-      "zoom": {
-        "title": "Zoom",
-        "description": "Host online events on your own Zoom account.",
-        "connect": "Connect Zoom",
-        "connectFailed": "We could not reach Zoom at the moment. Please check your internet connection and try again. If the error persists, reach out to support.",
-        "notConnected": "No Zoom account is connected. Connect one to host online events on Zoom. You can also connect while creating an online event.",
-        "connectedAs": "Connected as {email}. Your plan seats {seats} people, so an online event on Zoom can sell up to {seats} tickets in total.",
-        "connectedButFree": "Connected as {email}, on the free Basic plan. Zoom events need a paid plan, because giving each buyer their own join link relies on meeting registration, which the free plan does not include. Upgrade your Zoom plan to host events on Zoom.",
-        "unavailable": "Zoom is not available on this environment yet.",
-        "disconnect": "Disconnect",
-        "disconnectWarning": "Your Zoom account will be unlinked and you will no longer be able to create Zoom events. Events you have already published keep working and buyers keep their join links, so this does not cancel anything you have sold. You can reconnect at any time.",
-        "disconnected": "Your Zoom account has been disconnected.",
-        "disconnectFailed": "We could not disconnect your Zoom account. Please try again.",
-        "reconnect": "Reconnect Zoom"
-      },
       "google": {
         "title": "Google Meet",
         "description": "Host online events on your own Google account.",

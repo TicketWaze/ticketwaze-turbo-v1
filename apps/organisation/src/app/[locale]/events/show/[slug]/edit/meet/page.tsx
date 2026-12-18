@@ -88,9 +88,8 @@ export default async function EditEvent({
   let maxMeetingMinutes: number | null = null;
   let googleSeatLimit: number | null = null;
   try {
-    const provider = event.onlineProvider === "zoom" ? "zoom" : "google";
     const statusRequest = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/events/${provider}/${session?.activeOrganisation?.organisationId}/status`,
+      `${process.env.NEXT_PUBLIC_API_URL}/events/google/${session?.activeOrganisation?.organisationId}/status`,
       {
         method: "GET",
         headers: {
@@ -103,16 +102,11 @@ export default async function EditEvent({
       },
     );
     const statusResponse = await statusRequest.json();
-    const status =
-      provider === "zoom" ? statusResponse.zoom : statusResponse.google;
+    const status = statusResponse.google;
     if (statusResponse.status === "success" && status?.maxDurationMinutes) {
       maxMeetingMinutes = Number(status.maxDurationMinutes);
     }
-    if (
-      provider === "google" &&
-      statusResponse.status === "success" &&
-      status?.seatLimit
-    ) {
+    if (statusResponse.status === "success" && status?.seatLimit) {
       googleSeatLimit = Number(status.seatLimit);
     }
   } catch (error) {

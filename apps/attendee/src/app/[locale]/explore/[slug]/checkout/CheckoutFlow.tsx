@@ -130,12 +130,8 @@ export default function CheckoutFlow({
   // `eventType`, which only ever holds public/private, so every check below was
   // dead and online events were run through the full in-person checkout.
   const isMeet = event.eventCategory === "meet";
-  // Mirrors the API's `isGoogleMeetEvent`: online, and not hosted by Zoom.
-  // Online events created before Zoom existed carry no provider and are Google.
-  const isGoogleMeet =
-    isMeet &&
-    event.onlineProvider !== "zoom" &&
-    event.onlineProvider !== "custom";
+  // Mirrors the API's `isGoogleMeetEvent`: online, and not an organiser's own link.
+  const isGoogleMeet = isMeet && event.onlineProvider !== "custom";
   const [currentStep, setCurrentStep] = useState(0);
   const [previousStep, setPreviousStep] = useState(0);
   const [isLoading, setIsLoading] = useState(false);

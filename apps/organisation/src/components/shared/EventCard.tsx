@@ -1,5 +1,5 @@
 "use client";
-import { Calendar2, Global, Google, Location, Video } from "iconsax-reactjs";
+import { Calendar2, Global, Google, Location } from "iconsax-reactjs";
 import { useLocale, useTranslations } from "next-intl";
 import { slugify } from "@/lib/Slugify";
 import { Event } from "@ticketwaze/typescript-config";
@@ -60,18 +60,14 @@ function EventCard({ event, ongoing }: { event: Event; ongoing?: boolean }) {
     event.eventCategory === "meet" ? (
       <CardMeta
         icon={
-          event.onlineProvider === "zoom" ? (
-            <Video {...ICON} />
-          ) : event.onlineProvider === "custom" ? (
+          event.onlineProvider === "custom" ? (
             <Global {...ICON} />
           ) : (
             <Google {...ICON} />
           )
         }
       >
-        {event.onlineProvider === "zoom" ? (
-          "Zoom"
-        ) : event.onlineProvider === "custom" ? (
+        {event.onlineProvider === "custom" ? (
           t("online_link_label")
         ) : (
           <>

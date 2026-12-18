@@ -1,6 +1,6 @@
 "use client";
 import { Link } from "@/i18n/navigation";
-import { Calendar2, Global, Google, Location, Video } from "iconsax-reactjs";
+import { Calendar2, Global, Google, Location } from "iconsax-reactjs";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { Event } from "@ticketwaze/typescript-config";
@@ -78,9 +78,7 @@ function EventCard({ event, aside }: { event: Event; aside?: boolean }) {
           </div>
           {event.eventCategory === "meet" ? (
             <div className={"flex items-center gap-[5px]"}>
-              {event.onlineProvider === "zoom" ? (
-                <Video size="15" color="#2e3237" variant="Bulk" />
-              ) : event.onlineProvider === "custom" ? (
+              {event.onlineProvider === "custom" ? (
                 <Global size="15" color="#2e3237" variant="Bulk" />
               ) : (
                 <Google size="15" color="#2e3237" variant="Bulk" />
@@ -90,9 +88,7 @@ function EventCard({ event, aside }: { event: Event; aside?: boolean }) {
                   "font-medium text-[1rem] text-deep-100 leading-[15px]"
                 }
               >
-                {event.onlineProvider === "zoom" ? (
-                  <span className={"text-neutral-700"}>Zoom</span>
-                ) : event.onlineProvider === "custom" ? (
+                {event.onlineProvider === "custom" ? (
                   <span className={"text-neutral-700"}>{locale.startsWith("fr") ? "En ligne" : "Online"}</span>
                 ) : (
                   <>

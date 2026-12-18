@@ -1,6 +1,6 @@
 "use client";
 import { Link } from "@/i18n/navigation";
-import { Crown, InfoCircle } from "iconsax-reactjs";
+import { InfoCircle } from "iconsax-reactjs";
 import { useLocale, useTranslations } from "next-intl";
 import Image, { StaticImageData } from "next/image";
 import { useRef, useState } from "react";
@@ -9,7 +9,6 @@ import { toast } from "sonner";
 import BackButton from "@/components/shared/BackButton";
 import TopBar from "@/components/shared/TopBar";
 import { ButtonPrimary } from "@/components/shared/buttons";
-import { LinkPrimary } from "@/components/shared/Links";
 import {
   Dialog,
   DialogClose,
@@ -22,39 +21,12 @@ import {
 } from "@/components/ui/dialog";
 import LoadingCircleSmall from "@/components/shared/LoadingCircleSmall";
 import PageLoader from "@/components/PageLoader";
-import { MembershipTier } from "@ticketwaze/typescript-config";
 import GooglePlanSelect from "@/components/shared/GooglePlanSelect";
 import type { GooglePlan } from "@/lib/googleMeetPlans";
 import { useRouter } from "@/i18n/navigation";
-// Placeholder: both providers share the online cover for now.
 import OnlineCover from "@/assets/images/meet.jpg";
-import Zoom from "@/assets/images/zoom.webp";
 import { meetFlowUrl } from "@/lib/meetFlowLinks";
 
-export type ZoomStatus = {
-  connected: boolean;
-  /** False when the environment has no Zoom credentials at all. */
-  available: boolean;
-  email?: string;
-  isLicensed?: boolean;
-  seatLimit?: number;
-  maxDurationMinutes?: number;
-};
-
-/**
- * Google Meet or Zoom, as one step in the online-event flow.
- *
- * Two gates sit on the Zoom card and they are different things, which is why
- * they are reported separately rather than collapsed into "unavailable":
- *
- * - The TICKETWAZE plan. Zoom events are Pro+, so a free organiser is shown the
- *   upgrade path, not a connect button that would strand them at publish time.
- * - The ZOOM plan. Per-buyer join links rely on meeting registration, which
- *   Zoom does not offer on Basic.
- *
- * Said here, at the point of choosing, rather than at publish time when the
- * organiser has already filled in three steps of a form.
- */
 export type GoogleStatus = {
   connected: boolean;
   /** False when the environment has no Google credentials at all. */
@@ -73,16 +45,13 @@ export type GoogleStatus = {
   maxDurationMinutes?: number | null;
 };
 
+/** The Google Meet step of the online-event flow: connect, declare the plan, go. */
 export default function OnlineProviderPicker({
   code,
-  zoom,
   google,
-  membershipTier,
 }: {
   code: string | undefined;
-  zoom: ZoomStatus;
   google: GoogleStatus;
-  membershipTier: MembershipTier;
 }) {
   const t = useTranslations("Events.create_event.list.online");
   const locale = useLocale();
@@ -95,49 +64,6 @@ export default function OnlineProviderPicker({
   );
 
   const organisationId = session?.activeOrganisation?.organisationId;
-
-  /**
-   * Pro+, with a trial counting — the same rule private events
-   * use. A trial exists to show the paid features off.
-   */
-  const isProLocked = membershipTier.membershipName === "free";
-
-  /**
-   * Send the organiser to Zoom's consent screen.
-   *
-   * The locale and origin go along because Zoom returns to one fixed,
-   * locale-less URL — `state` is the only thing it echoes back, so it is the
-   * only way an organiser comes back to the right language and the right place.
-   */
-  async function connectZoom() {
-    setIsLoading(true);
-    try {
-      const request = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/events/zoom/${organisationId}/authorize?locale=${locale}&origin=create`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${session?.user.accessToken}`,
-          },
-        },
-      );
-      const response = await request.json();
-      if (response.status === "success") {
-        closeRef.current?.click();
-        // Leaving the app entirely, so a full navigation rather than the
-        // locale-aware router.
-        window.location.href = response.authorizationUrl;
-      } else {
-        toast.error(response.message);
-        setIsLoading(false);
-      }
-    } catch {
-      closeRef.current?.click();
-      toast.error(t("connectFailed"));
-      setIsLoading(false);
-    }
-  }
 
   /**
    * Google Meet is on every Ticketwaze plan, but two things gate the card: the
@@ -235,20 +161,6 @@ export default function OnlineProviderPicker({
       setIsLoading(false);
     }
   }
-
-  const zoomReady = !isProLocked && zoom.connected && zoom.isLicensed;
-
-  /**
-   * The blocking reason, in the order the organiser can act on them: upgrade
-   * Ticketwaze, then make Zoom reachable, then connect, then upgrade Zoom.
-   */
-  const zoomBlocker = isProLocked
-    ? "plan"
-    : !zoom.available
-      ? "unavailable"
-      : !zoom.connected
-        ? "notConnected"
-        : "needsPaidPlan";
 
   return (
     <div className="flex flex-col gap-8 overflow-y-scroll">
@@ -381,106 +293,6 @@ export default function OnlineProviderPicker({
                         t("googleMeet.connect")
                       )}
                     </ButtonPrimary>
-                  )}
-                  <DialogClose ref={closeRef} className="sr-only"></DialogClose>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
-          )}
-        </li>
-        <li>
-          {zoomReady ? (
-            <Link
-              href={`/events/create/meet/categories?provider=zoom`}
-              className="block relative cursor-pointer group"
-            >
-              <ProviderCard
-                title={t("zoom.title")}
-                description={
-                  // Zoom can report a connection whose account read failed, and
-                  // "Connected as ." is worse than saying nothing about who.
-                  zoom.email
-                    ? t("zoom.connectedAs", { email: zoom.email })
-                    : t("zoom.connectedGeneric")
-                }
-                image={Zoom}
-              />
-            </Link>
-          ) : (
-            <Dialog>
-              <DialogTrigger asChild>
-                <div className="block relative cursor-pointer group">
-                  <ProviderCard
-                    title={t("zoom.title")}
-                    description={t(`zoom.${zoomBlocker}`)}
-                    image={Zoom}
-                  />
-                </div>
-              </DialogTrigger>
-              <DialogContent className={"w-[360px] lg:w-[520px] "}>
-                <DialogHeader>
-                  <DialogTitle
-                    className={
-                      "font-medium border-b border-neutral-100 pb-8 text-[2.6rem] leading-12 text-black font-primary"
-                    }
-                  >
-                    {t("zoom.title")}
-                  </DialogTitle>
-                  <DialogDescription className={"sr-only"}>
-                    <span>{t("zoom.title")}</span>
-                  </DialogDescription>
-                </DialogHeader>
-                <div className="py-8 flex flex-col gap-8 items-center">
-                  <div
-                    className={
-                      "w-[100px] h-[100px] rounded-full flex items-center justify-center bg-neutral-100"
-                    }
-                  >
-                    <div
-                      className={
-                        "w-[70px] h-[70px] rounded-full flex items-center justify-center bg-neutral-200"
-                      }
-                    >
-                      {isProLocked ? (
-                        <Crown size="30" color="#0d0d0d" variant="Bulk" />
-                      ) : (
-                        <InfoCircle size="30" color="#0d0d0d" variant="Bulk" />
-                      )}
-                    </div>
-                  </div>
-                  <p
-                    className={`font-sans text-[1.4rem] leading-[25px] text-deep-100 text-center w-[320px] lg:w-full`}
-                  >
-                    {isProLocked
-                      ? t("zoom.proFeature")
-                      : zoomBlocker === "unavailable"
-                        ? t("zoom.unavailableBody")
-                        : zoomBlocker === "notConnected"
-                          ? t("zoom.warning")
-                          : t("zoom.paidPlanBody")}
-                  </p>
-                </div>
-                <DialogFooter>
-                  {isProLocked ? (
-                    <div className="flex-1 p-[2px] rounded-[30px] bg-gradient-to-r from-primary-500 via-[#E752AE] to-[#DD068B]">
-                      <LinkPrimary
-                        className="bg-transparent gap-4 py-2 items-center"
-                        href="/settings/subscriptions/upgrade"
-                      >
-                        <Crown size="24" color="#fff" variant="Bulk" />
-                        {t("upgrade")}
-                      </LinkPrimary>
-                    </div>
-                  ) : (
-                    zoomBlocker === "notConnected" && (
-                      <ButtonPrimary
-                        onClick={connectZoom}
-                        disabled={isLoading}
-                        className="w-full"
-                      >
-                        {isLoading ? <LoadingCircleSmall /> : t("zoom.connect")}
-                      </ButtonPrimary>
-                    )
                   )}
                   <DialogClose ref={closeRef} className="sr-only"></DialogClose>
                 </DialogFooter>

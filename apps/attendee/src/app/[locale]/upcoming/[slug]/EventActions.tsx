@@ -133,22 +133,13 @@ export default function EventActions({
   /**
    * WHERE THIS VIEWER JOINS FROM.
    *
-   * Google Meet is one link for the whole event, held on the event. Zoom is
-   * one link PER BUYER, issued when they were registered and held on their own
-   * ticket — so for a Zoom event the event's own `zoomJoinUrl` is the wrong
-   * one to hand out and is deliberately ignored here.
-   *
-   * A Zoom ticket with no link yet is a registration that has not landed. The
-   * hourly retry sweep is still working on it, so the button stays disabled
-   * rather than sending the holder somewhere that will turn them away.
+   * Google Meet is one link for the whole event, held on the event; an
+   * organiser's own link is held on the event too.
    */
   const onlineJoinUrl =
-    event.onlineProvider === "zoom"
-      ? (event.tickets?.find((ticket) => ticket.zoomJoinUrl)?.zoomJoinUrl ??
-        null)
-      : event.onlineProvider === "custom"
-        ? (event.onlineLink ?? null)
-        : event.googleMeetLink;
+    event.onlineProvider === "custom"
+      ? (event.onlineLink ?? null)
+      : event.googleMeetLink;
 
   // In-person events have a null link, and passing null to <Link> crashes it
   // ("Cannot read properties of null (reading 'pathname')").

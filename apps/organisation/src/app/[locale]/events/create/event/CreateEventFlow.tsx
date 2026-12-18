@@ -45,7 +45,7 @@ export default function CreateEventFlow({
 }: {
   initialKind: Kind | null;
   category: string;
-  provider?: "zoom" | "google_meet" | "custom";
+  provider?: "google_meet" | "custom";
   code?: string;
   providers: OnlineProviders;
   membershipTier: MembershipTier;

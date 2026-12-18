@@ -6,14 +6,14 @@ import { auth } from "@/lib/auth";
 import { getLocale } from "next-intl/server";
 import CreateEventFlow from "./CreateEventFlow";
 import type { OnlineProviders } from "@/components/create/EventLinkCard";
-import type { GoogleStatus, ZoomStatus } from "../meet/OnlineProviderPicker";
+import type { GoogleStatus } from "../meet/OnlineProviderPicker";
 
 /**
  * CREATE EVENT — one page for physical and virtual events (Figma › Events ›
  * Create Event). The type is the first field rather than a page before the
  * form, and the category is chosen inside Event Details.
  *
- * Everything the virtual path needs to know about Zoom and Google is read
+ * Everything the virtual path needs to know about Google is read
  * here, so switching Physical ⇄ Virtual never waits on the network.
  */
 export default async function CreateEventPage({
@@ -43,7 +43,7 @@ export default async function CreateEventPage({
   };
 
   const readStatus = async <T,>(
-    provider: "zoom" | "google",
+    provider: "google",
   ): Promise<T | null> => {
     try {
       const request = await fetch(
@@ -56,11 +56,8 @@ export default async function CreateEventPage({
       return null;
     }
   };
-  // Neither status depends on the plan: all three requests run together.
-  const statusesPending = Promise.all([
-    readStatus<ZoomStatus>("zoom"),
-    readStatus<GoogleStatus>("google"),
-  ]);
+  // The status does not depend on the plan: both requests run together.
+  const googlePending = readStatus<GoogleStatus>("google");
 
   const meRequest = await fetch(
     `${process.env.NEXT_PUBLIC_API_URL}/organisations/me/${organisationId}`,
@@ -76,19 +73,10 @@ export default async function CreateEventPage({
     );
   }
 
-  const [zoom, google] = await statusesPending;
+  const google = await googlePending;
 
   // Same readiness rules as the platform picker (meet/OnlineProviderPicker).
-  const isProLocked = me.membershipTier.membershipName === "free";
   const providers: OnlineProviders = {
-    zoom: {
-      ready: Boolean(!isProLocked && zoom?.connected && zoom?.isLicensed),
-      seatLimit: zoom?.seatLimit ? Number(zoom.seatLimit) : null,
-      maxMinutes: zoom?.maxDurationMinutes
-        ? Number(zoom.maxDurationMinutes)
-        : null,
-      account: zoom?.email ?? null,
-    },
     google_meet: {
       ready: Boolean(google?.connected && google?.plan),
       seatLimit: google?.seatLimit ? Number(google.seatLimit) : null,
@@ -99,7 +87,6 @@ export default async function CreateEventPage({
   };
 
   const provider =
-    params.provider === "zoom" ||
     params.provider === "google_meet" ||
     params.provider === "custom"
       ? params.provider

@@ -611,13 +611,11 @@ function Separator() {
 /**
  * The "where" line for an online event.
  *
- * `eventCategory === "meet"` only says the event is online — Zoom was added as
- * a provider on that same category, so it is true of Zoom events too and does
- * not tell you which platform to name. That is `onlineProvider`. Anything other
- * than Zoom is Google Meet, which is what an online event meant before Zoom.
+ * `eventCategory === "meet"` only says the event is online; which platform to
+ * name is `onlineProvider`. Anything that is not an organiser's own link is
+ * Google Meet.
  */
 function OnlinePlatform({ provider }: { provider: string | null | undefined }) {
-  const isZoom = provider === "zoom";
   // An organiser's own link: we only know it is online, not which tool.
   const isCustom = provider === "custom";
   return (
@@ -627,9 +625,7 @@ function OnlinePlatform({ provider }: { provider: string | null | undefined }) {
           "w-14 h-14 flex items-center justify-center bg-neutral-100 rounded-full"
         }
       >
-        {isZoom ? (
-          <Video size="20" color="#737c8a" variant="Bulk" />
-        ) : isCustom ? (
+        {isCustom ? (
           <Global size="20" color="#737c8a" variant="Bulk" />
         ) : (
           <Google size="20" color="#737c8a" variant="Bulk" />
@@ -640,7 +636,7 @@ function OnlinePlatform({ provider }: { provider: string | null | undefined }) {
           "font-normal text-[1.4rem] leading-8 text-deep-200 max-w-[29.3rem]"
         }
       >
-        {isZoom ? "Zoom" : isCustom ? "Online" : "Meet, Google"}
+        {isCustom ? "Online" : "Meet, Google"}
       </span>
     </div>
   );

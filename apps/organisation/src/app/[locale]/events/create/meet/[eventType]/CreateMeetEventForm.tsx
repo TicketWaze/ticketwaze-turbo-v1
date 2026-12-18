@@ -84,8 +84,8 @@ export default function CreateMeetEventForm({
 
   // The hosted platform's plan limits; an "other link" has none we can know.
   const limits =
-    provider === "zoom" || provider === "google_meet"
-      ? providers[provider]
+    provider === "google_meet"
+      ? providers.google_meet
       : { seatLimit: null, maxMinutes: null };
 
   const FormDataSchema = makeMeetPersonSchema(
@@ -94,7 +94,7 @@ export default function CreateMeetEventForm({
     membershipTier.freeTickets,
     limits.seatLimit,
     limits.maxMinutes,
-    provider || "zoom",
+    provider || "google_meet",
   );
   type TForm = z.infer<typeof FormDataSchema>;
 

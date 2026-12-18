@@ -18,11 +18,9 @@ export default function UpcomingTicket({
   const locale = useLocale();
   const joinUrl =
     event.eventCategory === "meet"
-      ? event.onlineProvider === "zoom"
-        ? (ticket.zoomJoinUrl ?? null)
-        : event.onlineProvider === "custom"
-          ? (event.onlineLink ?? null)
-          : (event.googleMeetLink ?? null)
+      ? event.onlineProvider === "custom"
+        ? (event.onlineLink ?? null)
+        : (event.googleMeetLink ?? null)
       : null;
   const isFree = ticket.ticketPrice === 0 || ticket.ticketUsdPrice === 0;
   /**
@@ -121,7 +119,7 @@ export default function UpcomingTicket({
               </span>
             </div>
             {/* Online: where to join (Figma "Event link"). Google Meet is one
-                link on the event; Zoom issues one per ticket holder. */}
+                link on the event. */}
             {joinUrl && (
               <div className={"flex items-center justify-between gap-4 w-full"}>
                 <span className="text-neutral-600">{t("eventLink")}</span>

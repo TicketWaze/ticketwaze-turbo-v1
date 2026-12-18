@@ -32,8 +32,8 @@ export function makeEditMeetSchema(
    * whatever today's plan allows.
    */
   maxMeetingMinutes: number | null = null,
-  /** Only used to word the two messages above. */
-  provider: OnlineProvider = "zoom",
+  /** Which platform hosts the call. */
+  provider: OnlineProvider = "google_meet",
 ) {
   return z
     .object({
@@ -162,7 +162,6 @@ export function makeEditMeetSchema(
         data.eventDays,
         maxMeetingMinutes,
         t,
-        provider,
       );
 
       // Across ALL ticket types combined: three 50-seat tiers on a 100-seat plan
@@ -175,12 +174,9 @@ export function makeEditMeetSchema(
         if (total > seatLimit) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: t(
-              provider === "zoom"
-                ? "errors.ticketClass.quantity.exceedsZoomSeats"
-                : "errors.ticketClass.quantity.exceedsGoogleSeats",
-              { limit: seatLimit },
-            ),
+            message: t("errors.ticketClass.quantity.exceedsGoogleSeats", {
+              limit: seatLimit,
+            }),
             path: [
               "ticketTypes",
               Math.max(0, data.ticketTypes.length - 1),

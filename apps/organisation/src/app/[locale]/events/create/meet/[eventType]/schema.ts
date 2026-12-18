@@ -23,8 +23,8 @@ export function minutesBetween(
   return end > start ? end - start : end + 24 * 60 - start;
 }
 
-/** Which platform hosts the call. Both have plan limits; they differ in wording. */
-export type OnlineProvider = "zoom" | "google_meet" | "custom";
+/** Which platform hosts the call. */
+export type OnlineProvider = "google_meet" | "custom";
 
 /**
  * Refuse a first day longer than the provider's plan allows.
@@ -34,16 +34,14 @@ export type OnlineProvider = "zoom" | "google_meet" | "custom";
  * server exactly. A client stricter than the server would block saves the API
  * would have accepted.
  *
- * Both providers cap meeting length by plan and neither reports it through an
- * API — Zoom's comes from the account tier, Google's from what the organiser
- * declared — so the check is identical and only the message differs.
+ * Google caps meeting length by plan and does not report it through an API, so
+ * the limit is what the organiser declared.
  */
 export function addMeetingDurationIssue(
   ctx: z.RefinementCtx,
   eventDays: { dayNumber: number; startTime: string; endTime: string }[],
   maxMeetingMinutes: number | null,
   t: TranslateFn,
-  provider: OnlineProvider = "zoom",
 ) {
   if (maxMeetingMinutes === null) return;
 
@@ -61,17 +59,13 @@ export function addMeetingDurationIssue(
    * a bug rather than as the rule it is.
    */
   const message =
-    provider === "zoom"
-      ? t("errors.dateAndTime.exceedsZoomDuration", {
-          hours: Math.floor(maxMeetingMinutes / 60),
+    maxMeetingMinutes < 120
+      ? t("errors.dateAndTime.exceedsGoogleDurationMinutes", {
+          minutes: maxMeetingMinutes,
         })
-      : maxMeetingMinutes < 120
-        ? t("errors.dateAndTime.exceedsGoogleDurationMinutes", {
-            minutes: maxMeetingMinutes,
-          })
-        : t("errors.dateAndTime.exceedsGoogleDuration", {
-            hours: Math.floor(maxMeetingMinutes / 60),
-          });
+      : t("errors.dateAndTime.exceedsGoogleDuration", {
+          hours: Math.floor(maxMeetingMinutes / 60),
+        });
 
   ctx.addIssue({
     code: z.ZodIssueCode.custom,
@@ -96,22 +90,22 @@ export function makeMeetPersonSchema(
    * on submit, three steps in. The API is still the authority — this exists so
    * the organiser is told before they have filled in a form they must redo.
    *
-   * Read from the Zoom account for Zoom, and from the plan the organiser
-   * declared for Google Meet, which is the only way to know: Google reports
-   * neither capacity nor edition to the scopes we hold.
+   * Read from the plan the organiser declared for Google Meet, which is the
+   * only way to know: Google reports neither capacity nor edition to the
+   * scopes we hold.
    */
   seatLimit: number | null = null,
   /**
    * How long a call may run on that plan, or null when it is not known.
    *
-   * Both providers cut a call off at the plan's limit whether or not the event
-   * has finished, which would put every attendee out of a call they paid for,
+   * Google cuts a call off at the plan's limit whether or not the event has
+   * finished, which would put every attendee out of a call they paid for,
    * partway through. A free personal Google account is the sharpest case at 60
    * minutes.
    */
   maxMeetingMinutes: number | null = null,
-  /** Chosen two steps back, and only used to word the two messages above. */
-  provider: OnlineProvider = "zoom",
+  /** Chosen two steps back; an "other link" has no limits we can know. */
+  provider: OnlineProvider = "google_meet",
 ) {
   return z
     .object({
@@ -241,7 +235,6 @@ export function makeMeetPersonSchema(
         data.eventDays,
         maxMeetingMinutes,
         t,
-        provider,
       );
 
       /**
@@ -259,12 +252,9 @@ export function makeMeetPersonSchema(
         if (total > seatLimit) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: t(
-              provider === "zoom"
-                ? "errors.ticketClass.quantity.exceedsZoomSeats"
-                : "errors.ticketClass.quantity.exceedsGoogleSeats",
-              { limit: seatLimit },
-            ),
+            message: t("errors.ticketClass.quantity.exceedsGoogleSeats", {
+              limit: seatLimit,
+            }),
             path: [
               "ticketTypes",
               Math.max(0, data.ticketTypes.length - 1),

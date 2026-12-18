@@ -14,7 +14,7 @@ export default async function OnlineEventPage({
   const { eventType } = await params;
   const { code, provider } = await searchParams;
   const query = new URLSearchParams({ type: "virtual", category: eventType });
-  query.set("provider", provider === "zoom" ? "zoom" : "google_meet");
+  query.set("provider", "google_meet");
   if (code) query.set("code", code);
   redirect(`/events/create/event?${query}`);
 }

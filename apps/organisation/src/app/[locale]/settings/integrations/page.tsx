@@ -4,14 +4,13 @@ import { SettingsHeader } from "../parts";
 import { OrganisationPolicy } from "@/lib/role/organisationPolicy";
 import { auth } from "@/lib/auth";
 import { getLocale, getTranslations } from "next-intl/server";
-import ZoomIntegration, { ZoomStatus } from "./ZoomIntegration";
 import GoogleIntegration, { GoogleStatus } from "./GoogleIntegration";
 
 /**
  * THE ACCOUNTS THIS ORGANISATION HAS LINKED.
  *
- * Zoom can also be connected inline while creating an event, which is where an
- * organiser actually hits the need — being sent here mid-task to go and set
+ * Google can also be connected inline while creating an event, which is where
+ * an organiser actually hits the need — being sent here mid-task to go and set
  * something up would be the wrong shape. This page is the calm version of the
  * same thing, and the only place a connection can be REMOVED: disconnecting is
  * never something an organiser wants to do halfway through creating an event.
@@ -38,31 +37,6 @@ export default async function IntegrationsPage() {
    * The connect button still works, and an organiser who genuinely is connected
    * sees the truth on the next load — which is better than a dead screen.
    */
-  const readZoom = async (): Promise<ZoomStatus> => {
-    try {
-      const request = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/events/zoom/${organisationId}/status`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${session?.user.accessToken}`,
-            "Accept-Language": locale,
-            origin: process.env.NEXT_PUBLIC_ORGANISATION_URL!,
-          },
-          cache: "no-store",
-        },
-      );
-      const response = await request.json();
-      if (response.status === "success" && response.zoom) {
-        return response.zoom;
-      }
-    } catch (error) {
-      console.error("Failed to read the Zoom connection status:", error);
-    }
-    return { connected: false, available: false };
-  };
-
   const readGoogle = async (): Promise<GoogleStatus> => {
     try {
       const request = await fetch(
@@ -87,8 +61,7 @@ export default async function IntegrationsPage() {
     }
     return { connected: false, available: false };
   };
-  // Independent reads: run them side by side.
-  const [zoom, google] = await Promise.all([readZoom(), readGoogle()]);
+  const google = await readGoogle();
 
   return (
     <OrganizerLayout title="">
@@ -104,7 +77,6 @@ export default async function IntegrationsPage() {
         }
       >
         <GoogleIntegration google={google} />
-        <ZoomIntegration zoom={zoom} />
         <div></div>
       </div>
     </OrganizerLayout>

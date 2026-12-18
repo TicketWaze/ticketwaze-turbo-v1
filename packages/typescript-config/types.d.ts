@@ -198,14 +198,6 @@ export interface Ticket {
   isRefundable: boolean;
   status: "PENDING" | "CHECKED" | "RETURNED";
   /**
-   * THIS holder's own Zoom join link, set only on tickets for an online event
-   * whose `onlineProvider` is "zoom". Null on Google Meet events, where access
-   * comes from the calendar invite instead, and null while a registration is
-   * still outstanding. Never the event's generic `zoomJoinUrl`.
-   */
-  zoomJoinUrl?: string | null;
-  zoomRegistrantId?: string | null;
-  /**
    * Only ever populated for EVENT tickets — a raffle entry hangs off an activity
    * with no `events` row. Prefer `activity` on any endpoint that sends it.
    */
@@ -286,11 +278,11 @@ export interface Organisation {
   /**
    * OAuth tokens are deliberately ABSENT from this type.
    *
-   * `google_*` and `zoom_*` access and refresh tokens are `serializeAs: null`
-   * on the API model — they used to be serialized into responses that reach
-   * attendees, which was a live credential leak. Nothing client-side may know
-   * them, so connection state is read from `GET /events/zoom/:id/status`
-   * rather than by checking whether a token is present.
+   * `google_*` access and refresh tokens are `serializeAs: null` on the API
+   * model — they used to be serialized into responses that reach attendees,
+   * which was a live credential leak. Nothing client-side may know them, so
+   * connection state is read from `GET /events/google/:id/status` rather than
+   * by checking whether a token is present.
    */
   events: Event[];
   followers: User[];
@@ -548,21 +540,13 @@ export interface Event {
    * Which platform hosts an online event. Null on in-person events; existing
    * online events are backfilled to "google_meet".
    */
-  onlineProvider?: "google_meet" | "zoom" | "custom" | null;
+  onlineProvider?: "google_meet" | "custom" | null;
   /**
    * "Other link" events: the organiser's own URL and optional password. Only
    * present for ticket holders and the organiser, never on the public event.
    */
   onlineLink?: string | null;
   onlinePassword?: string | null;
-  /**
-   * The event's GENERIC Zoom link. Deliberately not what a buyer joins with —
-   * each buyer is registered separately and gets their own link on their
-   * ticket. Present for the organiser's own reference only.
-   */
-  zoomJoinUrl?: string | null;
-  zoomMeetingId?: string | null;
-  zoomSeatLimit?: number | null;
   /**
    * Seats this Google Meet event was built against, from the plan the organiser
    * had declared at the time. Absent on events created before plans were

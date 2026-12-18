@@ -14,15 +14,13 @@ import LoadingCircleSmall from "@/components/shared/LoadingCircleSmall";
  * Takes the place the scan-tickets button occupies for in-person events, which
  * is free here because check-in is disabled for online activities.
  *
- * **Why a button and not a schedule.** Neither Zoom nor Google Meet can be
- * started remotely — there is no API for it on either. A host has to open the
- * call, so the useful thing a platform can do is put that link one click away
- * at the moment it is needed, rather than leave the organiser hunting for it in
- * Zoom's own app while attendees wait.
+ * **Why a button and not a schedule.** Google Meet cannot be started remotely —
+ * there is no API for it. A host has to open the call, so the useful thing a
+ * platform can do is put that link one click away at the moment it is needed,
+ * rather than leave the organiser hunting for it while attendees wait.
  *
- * The link is requested per click rather than embedded in the page: Zoom's host
- * URL carries host control in an embedded token and is short-lived, so it is
- * never stored, cached or rendered into HTML.
+ * The link is requested per click rather than embedded in the page, so it is
+ * never rendered into HTML for anyone but someone allowed to edit the event.
  */
 export default function StartMeetingButton({
   event,

@@ -24,16 +24,15 @@ export type ProviderInfo = {
   /** The connected account, when known, e.g. an email. */
   account?: string | null;
 };
-export type OnlineProviders = { zoom: ProviderInfo; google_meet: ProviderInfo };
-type Provider = "zoom" | "google_meet" | "custom";
+export type OnlineProviders = { google_meet: ProviderInfo };
+type Provider = "google_meet" | "custom";
 
 /**
  * Figma's "Event Link" card for virtual events.
  *
- * Zoom and Google Meet keep Ticketwaze creating the meeting for the organiser
- * (one private link per buyer on Zoom, a calendar invite on Meet), so they
- * need a connected account; when it is missing the card says so and sends
- * them to connect. "Other link" takes the design's pasted URL and optional
+ * Google Meet keeps Ticketwaze creating the meeting for the organiser (a
+ * calendar invite per buyer), so it needs a connected account; when it is
+ * missing the card says so and sends them to connect. "Other link" takes the design's pasted URL and optional
  * password, shown only to ticket holders.
  */
 export default function EventLinkCard({
@@ -55,7 +54,7 @@ export default function EventLinkCard({
   error?: string;
 }) {
   const t = useTranslations("Events.create_event.event_link");
-  const hosted = provider === "zoom" || provider === "google_meet" ? providers[provider] : null;
+  const hosted = provider === "google_meet" ? providers.google_meet : null;
 
   return (
     <Section title={t("title")}>
@@ -65,9 +64,6 @@ export default function EventLinkCard({
             <SelectValue placeholder={t("platform_placeholder")} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="zoom" className="text-[1.4rem] text-deep-100">
-              Zoom
-            </SelectItem>
             <SelectItem value="google_meet" className="text-[1.4rem] text-deep-100">
               Google Meet
             </SelectItem>
@@ -100,7 +96,7 @@ export default function EventLinkCard({
                   ? hosted.account
                     ? t("ready_as", { account: hosted.account })
                     : t("ready")
-                  : t(provider === "zoom" ? "connect_zoom_hint" : "connect_google_hint")}
+                  : t("connect_google_hint")}
               </p>
               {hosted.ready ? (
                 <p className="text-[1.2rem] text-neutral-600">{t("auto_link_hint")}</p>

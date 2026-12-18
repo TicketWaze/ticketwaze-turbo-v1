@@ -4,8 +4,7 @@ import { routing } from "@/i18n/routing";
 /**
  * THE LOCALE-LESS LANDING GOOGLE REDIRECTS TO.
  *
- * The twin of `events/create/zoom-connected`, and it exists for the same
- * reason: the redirect URI registered with Google is one fixed URL, every page
+ * It exists because the redirect URI registered with Google is one fixed URL, every page
  * in this dashboard lives under `/[locale]`, and there is no middleware to
  * rewrite a locale-less path. A redirect straight into `/[locale]/...` would
  * 404 — with the authorisation code already spent.
