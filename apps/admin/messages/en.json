@@ -2672,19 +2672,21 @@
     "after_fees": "Credited after fees: {owed}. Still pending: {held}.",
     "default_fees": "Default fees",
     "summary": {
-      "collected": "Collected",
-      "net": "Net to partners",
-      "held": "In 3-day hold",
-      "partners": "Partners",
-      "collected_note": "{count, plural, =0 {No payments yet} one {# successful payment} other {# successful payments}}",
-      "net_note": "Fees {fees} · Ticketwaze keeps {margin}",
-      "held_note": "Not yet withdrawable",
+      "payers": "Paid by payers",
+      "organisations": "Paid to organisations",
+      "earnings": "Ticketwaze earns",
+      "partners": "Organisation partners",
+      "payers_note": "{count, plural, =0 {No payments in this period} one {# successful payment} other {# successful payments}}",
+      "organisations_note": "After Ticketwaze’s fee",
+      "organisations_note_held": "After our fee · {held} still held for 3 days",
+      "earnings_note": "{fees} fees − {costs} provider costs",
       "partners_note": "{active} active",
+      "partners_note_legacy": "{active} active · {legacy} legacy",
       "hints": {
-        "collected": "Everything successfully paid to partners, in HTG at the rate of each payment.",
-        "net": "What partners were credited after Ticketwaze Pay fees.",
-        "held": "The part of the net still in the pending balance, before it can be withdrawn.",
-        "partners": "Every Ticketwaze Pay account."
+        "payers": "Everything payers paid through Ticketwaze Pay in this period, before any fee. HTG, each payment at the rate it was paid.",
+        "organisations": "What was credited to the partners’ organisations after our fee. The part paid in the last 3 days is held and cannot be withdrawn yet.",
+        "earnings": "Our fees minus what Moncash, Natcash and Stripe charge us. This is what is left for Ticketwaze.",
+        "partners": "The organisations taking payments through Ticketwaze Pay. Accounts without an organisation (legacy) are not counted."
       }
     },
     "table": {
@@ -2754,6 +2756,20 @@
         "pending": "KYC pending",
         "unverified": "Not verified",
         "rejected": "KYC rejected"
+      }
+    },
+    "period": {
+      "label": "Period",
+      "from": "From",
+      "to": "To",
+      "hint": "Figures cover payments made in this period.",
+      "options": {
+        "7d": "Last 7 days",
+        "month": "This month",
+        "30d": "Last 30 days",
+        "year": "This year",
+        "all": "All time",
+        "custom": "Custom range"
       }
     }
   },

@@ -97,6 +97,11 @@ export type PartnersSummary = {
   payments: number;
   partners: number;
   activePartners: number;
+  /** What the providers took out of the fees (HTG). */
+  providerCosts: number;
+  /** Accounts that pay into an organisation, apart from legacy ones. */
+  organisationPartners: number;
+  activeOrganisationPartners: number;
 };
 
 export type PartnersData = {

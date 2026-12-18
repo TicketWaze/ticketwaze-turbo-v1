@@ -2665,19 +2665,21 @@
     "after_fees": "Crédité après frais : {owed}. Encore en attente : {held}.",
     "default_fees": "Frais par défaut",
     "summary": {
-      "collected": "Encaissé",
-      "net": "Net pour les partenaires",
-      "held": "En attente (3 jours)",
-      "partners": "Partenaires",
-      "collected_note": "{count, plural, =0 {Aucun paiement} one {# paiement réussi} other {# paiements réussis}}",
-      "net_note": "Frais {fees} · Ticketwaze garde {margin}",
-      "held_note": "Pas encore retirable",
-      "partners_note": "{active} actifs",
+      "payers": "Payé par les payeurs",
+      "organisations": "Versé aux organisations",
+      "earnings": "Ticketwaze gagne",
+      "partners": "Organisations partenaires",
+      "payers_note": "{count, plural, =0 {Aucun paiement sur cette période} one {# paiement réussi} other {# paiements réussis}}",
+      "organisations_note": "Après les frais de Ticketwaze",
+      "organisations_note_held": "Après nos frais · {held} encore retenus 3 jours",
+      "earnings_note": "{fees} de frais − {costs} de coûts fournisseurs",
+      "partners_note": "{active} actives",
+      "partners_note_legacy": "{active} actives · {legacy} ancien(s)",
       "hints": {
-        "collected": "Tout ce qui a été payé avec succès aux partenaires, en HTG au taux de chaque paiement.",
-        "net": "Ce qui a été crédité aux partenaires après les frais Ticketwaze Pay.",
-        "held": "La part du net encore dans le solde en attente, avant de pouvoir être retirée.",
-        "partners": "Tous les comptes Ticketwaze Pay."
+        "payers": "Tout ce que les payeurs ont payé via Ticketwaze Pay sur cette période, avant tout frais. En HTG, chaque paiement au taux du jour où il a été payé.",
+        "organisations": "Ce qui a été crédité aux organisations des partenaires après nos frais. La part payée ces 3 derniers jours est retenue et ne peut pas encore être retirée.",
+        "earnings": "Nos frais moins ce que Moncash, Natcash et Stripe nous facturent. C’est ce qui reste à Ticketwaze.",
+        "partners": "Les organisations qui encaissent via Ticketwaze Pay. Les comptes sans organisation (anciens) ne sont pas comptés."
       }
     },
     "table": {
@@ -2747,6 +2749,20 @@
         "pending": "KYC en cours",
         "unverified": "Non vérifiée",
         "rejected": "KYC refusé"
+      }
+    },
+    "period": {
+      "label": "Période",
+      "from": "Du",
+      "to": "Au",
+      "hint": "Les chiffres couvrent les paiements faits sur cette période.",
+      "options": {
+        "7d": "7 derniers jours",
+        "month": "Ce mois-ci",
+        "30d": "30 derniers jours",
+        "year": "Cette année",
+        "all": "Depuis toujours",
+        "custom": "Période personnalisée"
       }
     }
   },

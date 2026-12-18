@@ -24,6 +24,8 @@ import { Metric, Unit } from "../analytics/parts";
 import { AddPartnerButton } from "./PartnerManager";
 import FeeEditorDialog from "./FeeEditorDialog";
 import { type DefaultFees, type PartnersData } from "./partnerShared";
+import PartnersPeriodFilter from "./PartnersPeriodFilter";
+import type { PartnerRange } from "./partnerPeriod";
 
 /**
  * Admin › Partners (Ticketwaze Pay): the platforms and organisations taking
@@ -41,10 +43,12 @@ export default function PartnersPageContent({
   data,
   defaultFees,
   canManage,
+  range,
 }: {
   data: PartnersData | null;
   defaultFees: DefaultFees | null;
   canManage: boolean;
+  range: PartnerRange;
 }) {
   const t = useTranslations("PartnersList");
   const locale = useLocale();
@@ -69,12 +73,47 @@ export default function PartnersPageContent({
   const number = (n: number) => n.toLocaleString(locale, { maximumFractionDigits: 2 });
   const filtering = term.trim() !== "" || status !== "all";
 
+  // Four questions, in the order they are asked of this page: what did payers
+  // pay, what did the organisations get, what did WE keep, and how many
+  // organisations are on it. The period filter applies to all of them.
   const tiles = summary
     ? [
-        { key: "collected", value: number(summary.collected), unit: "HTG", note: t("summary.collected_note", { count: summary.payments }) },
-        { key: "net", value: number(summary.owed), unit: "HTG", note: t("summary.net_note", { fees: formatMoney(summary.fees, "HTG", locale), margin: formatMoney(summary.margin, "HTG", locale) }) },
-        { key: "held", value: number(summary.held), unit: "HTG", note: t("summary.held_note") },
-        { key: "partners", value: summary.partners.toLocaleString(locale), unit: null, note: t("summary.partners_note", { active: summary.activePartners }) },
+        {
+          key: "payers",
+          value: number(summary.collected),
+          unit: "HTG",
+          note: t("summary.payers_note", { count: summary.payments }),
+        },
+        {
+          key: "organisations",
+          value: number(summary.owed),
+          unit: "HTG",
+          note:
+            summary.held > 0
+              ? t("summary.organisations_note_held", { held: formatMoney(summary.held, "HTG", locale) })
+              : t("summary.organisations_note"),
+        },
+        {
+          key: "earnings",
+          value: number(summary.margin),
+          unit: "HTG",
+          note: t("summary.earnings_note", {
+            fees: formatMoney(summary.fees, "HTG", locale),
+            costs: formatMoney(summary.providerCosts, "HTG", locale),
+          }),
+        },
+        {
+          key: "partners",
+          value: summary.organisationPartners.toLocaleString(locale),
+          unit: null,
+          note:
+            summary.partners > summary.organisationPartners
+              ? t("summary.partners_note_legacy", {
+                  active: summary.activeOrganisationPartners,
+                  legacy: summary.partners - summary.organisationPartners,
+                })
+              : t("summary.partners_note", { active: summary.activeOrganisationPartners }),
+        },
       ]
     : [];
 
@@ -103,7 +142,12 @@ export default function PartnersPageContent({
         )}
       </div>
 
-      <Reveal className="grid grid-cols-2 lg:grid-cols-4 border-b border-neutral-100">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-6">
+        <PartnersPeriodFilter range={range} />
+        <p className="text-[1.3rem] leading-6 text-neutral-500">{t("period.hint")}</p>
+      </div>
+
+      <Reveal className="grid grid-cols-2 lg:grid-cols-4 border-t border-b border-neutral-100">
         {tiles.map((tile, i) => (
           <div
             key={tile.key}
