@@ -27,12 +27,11 @@ export function minutesBetween(
 export type OnlineProvider = "google_meet" | "custom";
 
 /**
- * Refuse a first day longer than the provider's plan allows.
+ * Refuse any day longer than the provider's plan allows.
  *
- * Shared by the create and edit schemas so the two cannot drift, and scoped to
- * day 1 because that is the day the meeting is created from — matching the
- * server exactly. A client stricter than the server would block saves the API
- * would have accepted.
+ * Shared by the create and edit schemas so the two cannot drift, and matching
+ * the server exactly. A client stricter than the server would block saves the
+ * API would have accepted.
  *
  * Google caps meeting length by plan and does not report it through an API, so
  * the limit is what the organiser declared.
@@ -45,13 +44,12 @@ export function addMeetingDurationIssue(
 ) {
   if (maxMeetingMinutes === null) return;
 
-  const firstDay = eventDays.find((day) => day.dayNumber === 1);
-  if (!firstDay) return;
-
-  const minutes = minutesBetween(firstDay.startTime, firstDay.endTime);
-  if (minutes === null || minutes <= maxMeetingMinutes) return;
-
-  const index = eventDays.indexOf(firstDay);
+  // One meeting serves every day, so each day has to fit.
+  const index = eventDays.findIndex(
+    (day) =>
+      (minutesBetween(day.startTime, day.endTime) ?? 0) > maxMeetingMinutes,
+  );
+  if (index === -1) return;
 
   /**
    * Stated in minutes below two hours, because the limit that bites here is a

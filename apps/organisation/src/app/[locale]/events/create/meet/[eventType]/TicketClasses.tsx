@@ -73,6 +73,10 @@ export default function StepTicket({
           ?.length ?? 0,
     ),
   );
+  const freeQuantity = useWatch({
+    control,
+    name: "ticketTypes.0.ticketTypeQuantity",
+  });
   const absorbFees = Boolean(useWatch({ control, name: "absorbFees" }));
   const canEditFreeQuantity = membershipTier.membershipName !== "free";
 
@@ -199,7 +203,7 @@ export default function StepTicket({
                 </span>
               </div>
             ) : (
-              <Input defaultValue={membershipTier.freeTickets} readOnly disabled>
+              <Input value={freeQuantity || membershipTier.freeTickets} readOnly disabled>
                 {t("quantity")}
               </Input>
             )}

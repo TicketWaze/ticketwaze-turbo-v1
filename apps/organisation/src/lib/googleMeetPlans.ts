@@ -82,3 +82,19 @@ export function isGooglePlan(value: unknown): value is GooglePlan {
     (GOOGLE_PLANS as readonly string[]).includes(value)
   );
 }
+
+/**
+ * What a new Meet event starts with: the seats every plan can sell (the
+ * smallest plan's 100, less the host), and a length no plan cuts off.
+ */
+export const MEET_DEFAULT_SEATS = sellableSeats("free");
+export const MEET_DEFAULT_MINUTES = GOOGLE_PLAN_LIMITS.free.maxMeetingMinutes;
+
+/** "HH:mm" plus the default length, wrapping past midnight. "" for no time. */
+export function defaultEndTime(startTime: string): string {
+  const [h, m] = startTime.split(":").map(Number);
+  if (!Number.isFinite(h) || !Number.isFinite(m)) return "";
+  const end = (h * 60 + m + MEET_DEFAULT_MINUTES) % (24 * 60);
+  const two = (n: number) => String(n).padStart(2, "0");
+  return `${two(Math.floor(end / 60))}:${two(end % 60)}`;
+}

@@ -1,9 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React from "react";
-import { Control, UseFormRegister, UseFormSetValue } from "react-hook-form";
+import React, { useRef } from "react";
+import {
+  Control,
+  UseFormGetValues,
+  UseFormRegister,
+  UseFormSetValue,
+} from "react-hook-form";
 import { AnimatePresence, motion } from "motion/react";
 import NextDayHint from "@/components/shared/NextDayHint";
+import { defaultEndTime } from "@/lib/googleMeetPlans";
 import type { CreateMeetFormValues, EventDay } from "./types";
 import { AddCircle, Trash } from "iconsax-reactjs";
 import { toast } from "sonner";
@@ -17,6 +23,7 @@ type Props = {
   eventDays: EventDay[];
   setEventDays: React.Dispatch<React.SetStateAction<EventDay[]>>;
   setValue: UseFormSetValue<CreateMeetFormValues>;
+  getValues: UseFormGetValues<CreateMeetFormValues>;
   t: (s: string) => string;
   control: Control<any>;
   membershipTier: MembershipTier;
@@ -29,10 +36,23 @@ export default function StepDateTime({
   eventDays,
   setEventDays,
   setValue,
+  getValues,
   t,
   control,
   membershipTier,
 }: Props) {
+  // The start each end was last filled from, so a hand-picked end is kept.
+  const lastStart = useRef<string[]>(eventDays.map((day) => day.startTime));
+  const fillEndTime = (index: number, startTime: string) => {
+    const end = getValues(`eventDays.${index}.endTime`);
+    const previous = defaultEndTime(lastStart.current[index] ?? "");
+    lastStart.current[index] = startTime;
+    if (end && end !== previous) return;
+    setValue(`eventDays.${index}.endTime`, defaultEndTime(startTime), {
+      shouldValidate: Boolean(end),
+    });
+  };
+
   const addDay = () => {
     if (membershipTier.membershipName === "free") {
       toast.info(t("pro"));
@@ -99,7 +119,9 @@ export default function StepDateTime({
                 <PickerField
                   label={t("start_time")}
                   type="time"
-                  inputProps={register(`eventDays.${index}.startTime`)}
+                  inputProps={register(`eventDays.${index}.startTime`, {
+                    onChange: (e) => fillEndTime(index, e.target.value),
+                  })}
                   error={errors.eventDays?.[index]?.startTime?.message}
                 />
                 <div className="flex-1 min-w-0">

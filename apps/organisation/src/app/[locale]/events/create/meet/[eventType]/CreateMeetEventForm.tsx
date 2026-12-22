@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence } from "motion/react";
 import resizeImage from "@/lib/ResizeImage";
+import { MEET_DEFAULT_SEATS } from "@/lib/googleMeetPlans";
 import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -150,6 +151,13 @@ function MeetEventForm({
     provider === "google_meet"
       ? providers.google_meet
       : { seatLimit: null, maxMinutes: null };
+
+  // What a free class holds here: the plan's allowance, and on Meet never more
+  // than the call can seat.
+  const freeSeats =
+    provider === "google_meet"
+      ? Math.min(membershipTier.freeTickets, MEET_DEFAULT_SEATS)
+      : membershipTier.freeTickets;
 
   const FormDataSchema = makeMeetPersonSchema(
     isFree,
@@ -435,6 +443,26 @@ function MeetEventForm({
     input.value = "";
   };
 
+  // A Meet event starts with 99 seats. A number the organiser typed is kept;
+  // only an empty field or the untouched free default is filled in.
+  useEffect(() => {
+    const current = getValues("ticketTypes.0.ticketTypeQuantity");
+    const untouchedFree =
+      isFree &&
+      [membershipTier.freeTickets, MEET_DEFAULT_SEATS].includes(
+        Number(current),
+      );
+    let next: number | null = null;
+    if (provider === "google_meet" && !current) {
+      next = isFree ? freeSeats : MEET_DEFAULT_SEATS;
+    } else if (untouchedFree) {
+      next = freeSeats;
+    }
+    if (next !== null && String(next) !== current) {
+      setValue("ticketTypes.0.ticketTypeQuantity", String(next));
+    }
+  }, [provider, isFree, freeSeats, membershipTier.freeTickets, getValues, setValue]);
+
   const [eventDays, setEventDays] = useState<EventDay[]>(
     (draft?.values.eventDays as EventDay[] | undefined) ?? [
     {
@@ -614,6 +642,7 @@ function MeetEventForm({
                   setEventDays as React.Dispatch<React.SetStateAction<EventDay[]>>
                 }
                 setValue={setValue}
+                getValues={getValues}
                 t={(k) => t(k)}
                 membershipTier={membershipTier}
               />
