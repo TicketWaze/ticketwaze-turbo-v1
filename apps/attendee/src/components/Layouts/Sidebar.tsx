@@ -2,6 +2,7 @@
 import Logo from "@ticketwaze/ui/assets/images/logo-horizontal-orange.svg";
 import Image from "next/image";
 import {
+  Briefcase,
   Building,
   Clock,
   I24Support,
@@ -20,6 +21,7 @@ import { usePathname } from "@/i18n/navigation";
 import { signOut, useSession } from "next-auth/react";
 import { useAuthInterceptor } from "@/hooks/useAuthInterceptor";
 import { cn } from "@/lib/utils";
+import { useWorkspaceLink } from "@/hooks/useWorkspaceLink";
 
 type NavLink = {
   label: string;
@@ -66,6 +68,7 @@ function Sidebar({ className }: { className: string }) {
   const t = useTranslations("Layout.sidebar");
   const pathname = usePathname();
   useAuthInterceptor();
+  const workspace = useWorkspaceLink();
 
   const eventsLinks: NavLink[] = [
     {
@@ -172,6 +175,23 @@ function Sidebar({ className }: { className: string }) {
                 active={isActive("/organisations")}
               />
             </li>
+            {workspace && (
+              <li>
+                <a
+                  href={workspace.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex w-full items-center gap-4 py-4 text-[1.5rem] leading-8 text-neutral-700 hover:text-primary-500"
+                >
+                  <Briefcase
+                    size="20"
+                    className="transition-all duration-500 stroke-neutral-900 fill-neutral-900 group-hover:stroke-primary-500 group-hover:fill-primary-500"
+                    variant="Bulk"
+                  />
+                  <span>{t(workspace.labelKey)}</span>
+                </a>
+              </li>
+            )}
           </ul>
         </nav>
         <nav>

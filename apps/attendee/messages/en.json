@@ -552,7 +552,9 @@
         "more": "More",
         "profile": "Profile",
         "preferences": "Preference",
-        "settings": "Settings"
+        "settings": "Settings",
+        "workspace": "My workspace",
+        "sellTickets": "Sell tickets"
       }
     },
     "topbar": {

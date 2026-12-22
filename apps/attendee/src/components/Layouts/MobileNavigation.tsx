@@ -3,6 +3,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link, usePathname } from "@/i18n/navigation";
 import {
+  Briefcase,
   Building,
   Clock,
   HamburgerMenu,
@@ -21,6 +22,7 @@ import { signOut, useSession } from "next-auth/react";
 import { authHref } from "@/lib/authRedirect";
 import { useAuthInterceptor } from "@/hooks/useAuthInterceptor";
 import { cn } from "@/lib/utils";
+import { useWorkspaceLink } from "@/hooks/useWorkspaceLink";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 
 type NavIcon = typeof Ticket;
@@ -39,6 +41,7 @@ export default function MobileNavigation({
   const t = useTranslations("Layout.sidebar");
   const pathname = usePathname();
   useAuthInterceptor();
+  const workspace = useWorkspaceLink();
   const locale = useLocale();
   const { status } = useSession();
   // "loading" counts as neither, so a signed-in user never sees Log in flash.
@@ -130,6 +133,21 @@ export default function MobileNavigation({
                           {label}
                         </span>
                       </Link>
+                      {/* Right after Organisations, as in the sidebar. */}
+                      {path === "/organisations" && workspace && (
+                        <a
+                          href={workspace.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setMoreOpen(false)}
+                          className="flex items-center gap-4 px-[10px] py-[10px] rounded-[7.5px] hover:bg-neutral-100 transition-colors"
+                        >
+                          <Briefcase size="20" variant="Bulk" color="#737C8A" />
+                          <span className="text-[1.5rem] leading-8 text-neutral-700">
+                            {t(workspace.labelKey)}
+                          </span>
+                        </a>
+                      )}
                     </MenuItem>
                   ))}
                   <li className="my-2 mx-[10px] h-px bg-neutral-100" />

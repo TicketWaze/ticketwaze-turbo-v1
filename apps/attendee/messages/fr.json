@@ -596,7 +596,9 @@
         "more": "Plus",
         "profile": "Profil",
         "preferences": "Préférences",
-        "settings": "Paramètres"
+        "settings": "Paramètres",
+        "workspace": "Mon espace",
+        "sellTickets": "Vendre des billets"
       }
     },
     "topbar": {
