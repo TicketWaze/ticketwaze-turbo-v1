@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { TickCircle, Warning2 } from "iconsax-reactjs";
 import type { UseFormRegisterReturn } from "react-hook-form";
-import { Link } from "@/i18n/navigation";
+import LoadingCircleSmall from "@/components/shared/LoadingCircleSmall";
 import {
   Select,
   SelectContent,
@@ -43,7 +43,12 @@ export default function EventLinkCard({
   passwordProps,
   linkError,
   error,
+  onConnect,
+  connecting,
 }: {
+  /** Goes straight to Google's consent screen. */
+  onConnect: () => void;
+  connecting: boolean;
   provider: Provider | "";
   onProviderChange: (value: Provider) => void;
   providers: OnlineProviders;
@@ -58,7 +63,7 @@ export default function EventLinkCard({
 
   return (
     <Section title={t("title")}>
-      <div>
+      <div id="event-link-card">
         <Select value={provider || undefined} onValueChange={(v) => onProviderChange(v as Provider)}>
           <SelectTrigger className="bg-neutral-100 w-full rounded-[5rem] data-[size=default]:h-[6rem] shadow-none focus-visible:ring-0 focus-visible:border-primary-500 px-8 text-[1.5rem] leading-8 text-deep-200 outline-none border border-transparent focus:border-primary-500 data-[placeholder]:text-neutral-600">
             <SelectValue placeholder={t("platform_placeholder")} />
@@ -101,12 +106,14 @@ export default function EventLinkCard({
               {hosted.ready ? (
                 <p className="text-[1.2rem] text-neutral-600">{t("auto_link_hint")}</p>
               ) : (
-                <Link
-                  href={`/events/create/meet?provider=${provider}`}
-                  className="w-fit font-medium text-primary-500 underline underline-offset-4"
+                <button
+                  type="button"
+                  onClick={onConnect}
+                  disabled={connecting}
+                  className="w-fit cursor-pointer font-medium text-primary-500 underline underline-offset-4 disabled:cursor-wait"
                 >
-                  {t("connect")}
-                </Link>
+                  {connecting ? <LoadingCircleSmall /> : t("connect")}
+                </button>
               )}
             </div>
           </motion.div>

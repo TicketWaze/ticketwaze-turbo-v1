@@ -65,7 +65,14 @@ export default function StepTicket({
   // Read from the form so remounting the step never resets it to HTG.
   const currency = useWatch({ control, name: "eventCurrency" }) || "HTG";
   const setCurrency = (next: string) => setValue("eventCurrency", next);
-  const [wordCounts, setWordCounts] = useState<number[]>(fields.map(() => 0));
+  const [wordCounts, setWordCounts] = useState<number[]>(() =>
+    // From the values, so a restored draft shows its counts.
+    fields.map(
+      (field) =>
+        (field as { ticketTypeDescription?: string }).ticketTypeDescription
+          ?.length ?? 0,
+    ),
+  );
   const absorbFees = Boolean(useWatch({ control, name: "absorbFees" }));
   const canEditFreeQuantity = membershipTier.membershipName !== "free";
 

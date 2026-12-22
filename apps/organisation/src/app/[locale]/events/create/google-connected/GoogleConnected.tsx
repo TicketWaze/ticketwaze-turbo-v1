@@ -77,7 +77,7 @@ export default function GoogleConnected({
         router.replace(
           origin === "settings"
             ? "/settings/integrations?connected=google"
-            : "/events/create/meet/categories?provider=google_meet",
+            : "/events/create/event?type=virtual&provider=google_meet",
         );
       } catch {
         setFailure(t("connectFailed"));
@@ -120,7 +120,7 @@ export default function GoogleConnected({
           href={
             origin === "settings"
               ? "/settings/integrations"
-              : "/events/create/meet"
+              : "/events/create/event?type=virtual&provider=google_meet"
           }
         >
           {t("back")}

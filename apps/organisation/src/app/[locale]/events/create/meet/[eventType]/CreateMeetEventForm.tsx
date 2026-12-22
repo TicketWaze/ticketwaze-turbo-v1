@@ -5,7 +5,12 @@ import { AnimatePresence } from "motion/react";
 import resizeImage from "@/lib/ResizeImage";
 import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, SubmitHandler, FieldErrors } from "react-hook-form";
+import {
+  useForm,
+  useWatch,
+  SubmitHandler,
+  FieldErrors,
+} from "react-hook-form";
 import { CreateGoogleMeetEvent } from "@/actions/EventActions";
 import useEventNameAvailability from "@/hooks/useEventNameAvailability";
 import { useSession } from "next-auth/react";
@@ -30,17 +35,14 @@ import EventLinkCard, {
   type OnlineProviders,
 } from "@/components/create/EventLinkCard";
 import { slugify } from "@/lib/Slugify";
+import {
+  clearMeetDraft,
+  loadMeetDraft,
+  saveMeetDraft,
+  type MeetDraft,
+} from "@/lib/meetDraft";
 
-export default function CreateMeetEventForm({
-  eventType,
-  code,
-  providers,
-  initialProvider,
-  membershipTier,
-  paidTierName,
-  topSlot,
-  onExit,
-}: {
+type FormProps = {
   /** Initial category; chosen in Event Details when empty. */
   eventType: string;
   /** Google's OAuth code, when we just came back from connecting. */
@@ -57,6 +59,63 @@ export default function CreateMeetEventForm({
   /** The unified create page's Physical/Virtual select, shown on step 1. */
   topSlot?: React.ReactNode;
   onExit?: () => void;
+};
+
+/**
+ * Reads the saved draft first, then mounts the form with it, so every field —
+ * including the ones that keep their own state — starts from what was typed.
+ */
+export default function CreateMeetEventForm(props: FormProps) {
+  const { data: session } = useSession();
+  const organisationId = session?.activeOrganisation?.organisationId;
+  const [draft, setDraft] = useState<MeetDraft | null | undefined>(undefined);
+  // Bumped on discard, to remount an empty form.
+  const [generation, setGeneration] = useState(0);
+
+  useEffect(() => {
+    if (!organisationId) return;
+    let cancelled = false;
+    loadMeetDraft(organisationId).then((found) => {
+      if (!cancelled) setDraft(found);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [organisationId]);
+
+  if (!organisationId || draft === undefined) return null;
+
+  return (
+    <MeetEventForm
+      key={generation}
+      {...props}
+      organisationId={organisationId}
+      draft={draft}
+      onDiscard={() => {
+        clearMeetDraft(organisationId);
+        setDraft(null);
+        setGeneration((n) => n + 1);
+      }}
+    />
+  );
+}
+
+function MeetEventForm({
+  organisationId,
+  draft,
+  onDiscard,
+  eventType,
+  code,
+  providers,
+  initialProvider,
+  membershipTier,
+  paidTierName,
+  topSlot,
+  onExit,
+}: FormProps & {
+  organisationId: string;
+  draft: MeetDraft | null;
+  onDiscard: () => void;
 }) {
   const t = useTranslations("Events.create_event");
   const locale = useLocale();
@@ -68,13 +127,17 @@ export default function CreateMeetEventForm({
    * "Unhandled rejection: NEXT_REDIRECT".
    */
   const router = useRouter();
-  const [isFree, setIsfree] = useState(false);
-  const [isRefundable, setIsRefundable] = useState(false);
-  const [isPrivate, setIsPrivate] = useState(false);
-  const [category, setCategory] = useState(eventType || "");
+  const [isFree, setIsfree] = useState(draft?.isFree ?? false);
+  const [isRefundable, setIsRefundable] = useState(
+    draft?.isRefundable ?? false,
+  );
+  const [isPrivate, setIsPrivate] = useState(draft?.isPrivate ?? false);
+  const [category, setCategory] = useState(
+    eventType || draft?.category || "",
+  );
   const [categoryError, setCategoryError] = useState<string>();
   const [provider, setProvider] = useState<OnlineProvider | "">(
-    initialProvider ?? "",
+    initialProvider ?? draft?.provider ?? "",
   );
   const [providerError, setProviderError] = useState<string>();
   const [created, setCreated] = useState(false);
@@ -115,7 +178,7 @@ export default function CreateMeetEventForm({
   ];
 
   const [previousStep, setPreviousStep] = useState(0);
-  const [currentStep, setCurrentStep] = useState(0);
+  const [currentStep, setCurrentStep] = useState(draft?.step ?? 0);
   const delta = currentStep - previousStep;
 
   const {
@@ -163,6 +226,7 @@ export default function CreateMeetEventForm({
       absorbFees: false,
       onlineLink: "",
       onlinePassword: "",
+      ...(draft?.values as Partial<TForm> | undefined),
     },
   });
 
@@ -238,13 +302,20 @@ export default function CreateMeetEventForm({
       if (upload.status === "failed") {
         toast.error(t("document.errors.uploadFailedAfterCreate"));
       }
+      finished.current = true;
+      await clearMeetDraft(organisationId);
       setCreated(true);
       const target = result.eventId
         ? `/events/show/${slugify(data.eventName, result.eventId)}`
         : "/events";
       setTimeout(() => router.push(target), 1800);
     }
-    if (result.error) toast.error(result.error);
+    if (result.error) {
+      toast.error(result.error);
+      // A rejected login is forgotten server-side; re-read it so the card
+      // offers Connect instead of still saying ready.
+      router.refresh();
+    }
   };
 
   type FieldName = keyof TForm;
@@ -349,7 +420,10 @@ export default function CreateMeetEventForm({
     }
   };
 
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(() => {
+    const image = draft?.values.eventImage;
+    return image instanceof Blob ? URL.createObjectURL(image) : null;
+  });
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const input = e.target;
     const file = input.files?.[0];
@@ -361,7 +435,8 @@ export default function CreateMeetEventForm({
     input.value = "";
   };
 
-  const [eventDays, setEventDays] = useState<EventDay[]>([
+  const [eventDays, setEventDays] = useState<EventDay[]>(
+    (draft?.values.eventDays as EventDay[] | undefined) ?? [
     {
       dayNumber: 1,
       eventDate: "",
@@ -369,7 +444,96 @@ export default function CreateMeetEventForm({
       endTime: "",
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     },
-  ]);
+  ],
+  );
+
+  /*
+   * THE DRAFT: saved shortly after each change, and at once before leaving for
+   * Google. Nothing is stored for an untouched form.
+   */
+  const watched = useWatch({ control });
+  const latest = useRef<MeetDraft | null>(null);
+  // Set once the event exists, so nothing writes the draft back.
+  const finished = useRef(false);
+  const snapshot = (returnToLink = false): MeetDraft => ({
+    savedAt: Date.now(),
+    values: getValues() as Record<string, unknown>,
+    category,
+    provider,
+    isFree,
+    isRefundable,
+    isPrivate,
+    step: currentStep,
+    documentFile: document.file,
+    returnToLink,
+  });
+  const persist = async (returnToLink = false) => {
+    if (finished.current) return;
+    const next = snapshot(returnToLink);
+    const v = getValues();
+    const untouched =
+      !v.eventName &&
+      !v.eventDescription &&
+      !v.eventImage &&
+      v.activityTags.length === 0 &&
+      !provider &&
+      !category;
+    if (untouched) return;
+    latest.current = next;
+    await saveMeetDraft(organisationId, next);
+  };
+
+  useEffect(() => {
+    const timer = setTimeout(() => void persist(), 400);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [watched, category, provider, isFree, isRefundable, isPrivate, currentStep, document.file]);
+
+  // Say the form was brought back, offer to start over, and on return from
+  // Google put the platform card back on screen.
+  useEffect(() => {
+    if (!draft) return;
+    if (draft.documentFile) void document.choose(draft.documentFile);
+    toast.info(t("saved_form.restored"), {
+      id: "meet-draft",
+      action: { label: t("saved_form.discard"), onClick: onDiscard },
+    });
+    if (!draft.returnToLink) return;
+    const timer = setTimeout(() => {
+      window.document
+        .getElementById("event-link-card")
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 500);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /** Straight to Google's consent screen; it returns to this page. */
+  const [connecting, setConnecting] = useState(false);
+  const connectGoogle = async () => {
+    setConnecting(true);
+    try {
+      await persist(true);
+      const request = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/events/google/${organisationId}/authorize?locale=${locale}&origin=create`,
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${session?.user.accessToken}`,
+          },
+        },
+      );
+      const response = await request.json();
+      if (response.status === "success") {
+        window.location.href = response.authorizationUrl;
+        return;
+      }
+      toast.error(response.message);
+    } catch {
+      toast.error(t("list.online.googleMeet.connectFailed"));
+    }
+    setConnecting(false);
+  };
 
   if (created) {
     return (
@@ -421,6 +585,8 @@ export default function CreateMeetEventForm({
                 categoryError={categoryError}
                 linkSlot={
                   <EventLinkCard
+                    onConnect={connectGoogle}
+                    connecting={connecting}
                     provider={provider}
                     onProviderChange={(value) => {
                       setProvider(value);

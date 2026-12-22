@@ -2269,6 +2269,10 @@
         },
         "busy_title": "Rédaction de votre événement…",
         "busy_hint": "Patientez quelques secondes. La page est verrouillée pour que rien de ce que vous saisissez ne soit écrasé."
+      },
+      "saved_form": {
+        "restored": "Nous avons restauré votre activité non terminée.",
+        "discard": "Recommencer"
       }
     },
     "sale_price_preview": {

@@ -2274,6 +2274,10 @@
         },
         "busy_title": "Drafting your event…",
         "busy_hint": "Please wait a few seconds. The page is locked so nothing you type gets overwritten."
+      },
+      "saved_form": {
+        "restored": "We restored your unfinished event.",
+        "discard": "Start over"
       }
     },
     "price_preview": {
