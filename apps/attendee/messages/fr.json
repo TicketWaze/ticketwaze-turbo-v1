@@ -1036,7 +1036,8 @@
     "next": "Billet suivant",
     "noTickets": "Aucun billet disponible",
     "eventPassword": "Mot de passe",
-    "meet_access_note": "Vous entrez dans cette réunion avec l’adresse e-mail que vous utilisez pour vous connecter à Ticketwaze : ce doit donc être un compte Google."
+    "meet_access_note": "Vous entrez dans cette réunion avec l’adresse e-mail que vous utilisez pour vous connecter à Ticketwaze : ce doit donc être un compte Google.",
+    "join_failed": "Impossible d’ouvrir la réunion. Veuillez réessayer."
   },
   "Checkout": {
     "reward": {

@@ -127,24 +127,50 @@ export default function EventActions({
   }
   const isLive = useIsEventLive(event.eventDays);
   const countdown = useCountdownToNextDay(event.eventDays);
-  // A live event is only "joinable" when it actually has a meet link. In-person
-  // events have a null googleMeetLink, and passing null to <Link> crashes it
-  // ("Cannot read properties of null (reading 'pathname')").
   /**
    * WHERE THIS VIEWER JOINS FROM.
    *
-   * Google Meet is one link for the whole event, held on the event; an
-   * organiser's own link is held on the event too.
+   * An organiser's own link is on the event. A Google Meet address is not sent
+   * to the page: it is asked for when Join is pressed.
    */
-  const onlineJoinUrl =
-    event.onlineProvider === "custom"
-      ? (event.onlineLink ?? null)
-      : event.googleMeetLink;
+  const isMeet =
+    event.eventCategory === "meet" && event.onlineProvider !== "custom";
+  const customUrl =
+    event.onlineProvider === "custom" ? (event.onlineLink ?? null) : null;
 
-  // In-person events have a null link, and passing null to <Link> crashes it
-  // ("Cannot read properties of null (reading 'pathname')").
-  const canJoinLive = isLive && Boolean(onlineJoinUrl);
-  const joinHref = (isLive && onlineJoinUrl) || "#";
+  const canJoinLive = isLive && (isMeet || Boolean(customUrl));
+  const joinHref = (isLive && customUrl) || "#";
+
+  async function joinMeet() {
+    // Opened before the request, or the browser treats it as a pop-up.
+    const tab = window.open("about:blank", "_blank");
+    if (tab) tab.opener = null;
+    const body = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/events/upcoming/${event.eventId}/join`,
+      {
+        headers: { Authorization: `Bearer ${session?.user.accessToken}` },
+        cache: "no-store",
+      },
+    )
+      .then((response) => response.json())
+      .catch(() => null);
+
+    if (body?.status !== "success") {
+      tab?.close();
+      toast.error(body?.message ?? t("join_failed"));
+      return;
+    }
+    if (tab) tab.location.href = body.url;
+    else window.location.href = body.url;
+  }
+
+  function onJoin(e: React.MouseEvent) {
+    if (!canJoinLive) e.preventDefault();
+    else if (isMeet) {
+      e.preventDefault();
+      joinMeet();
+    }
+  }
   return (
     <div className="flex flex-col gap-8">
       <div className="flex items-center justify-between">
@@ -168,9 +194,7 @@ export default function EventActions({
             rel="noopener noreferrer"
             href={joinHref}
             aria-disabled={!canJoinLive}
-            onClick={(e) => {
-              if (!canJoinLive) e.preventDefault();
-            }}
+            onClick={onJoin}
             className={
               !canJoinLive
                 ? "opacity-50 pointer-events-none cursor-not-allowed"
@@ -187,9 +211,7 @@ export default function EventActions({
           rel="noopener noreferrer"
           href={joinHref}
           aria-disabled={!canJoinLive}
-          onClick={(e) => {
-            if (!canJoinLive) e.preventDefault();
-          }}
+          onClick={onJoin}
           className={
             !canJoinLive
               ? "opacity-50 pointer-events-none cursor-not-allowed w-full"

@@ -16,11 +16,11 @@ export default function UpcomingTicket({
 }) {
   const t = useTranslations("Event");
   const locale = useLocale();
+  // Only an organiser's own link is printed here. A Google Meet is joined with
+  // the Join button, so its address is not on the ticket to be passed around.
   const joinUrl =
-    event.eventCategory === "meet"
-      ? event.onlineProvider === "custom"
-        ? (event.onlineLink ?? null)
-        : (event.googleMeetLink ?? null)
+    event.eventCategory === "meet" && event.onlineProvider === "custom"
+      ? (event.onlineLink ?? null)
       : null;
   const isFree = ticket.ticketPrice === 0 || ticket.ticketUsdPrice === 0;
   /**
@@ -118,8 +118,7 @@ export default function UpcomingTicket({
                 )}
               </span>
             </div>
-            {/* Online: where to join (Figma "Event link"). Google Meet is one
-                link on the event. */}
+            {/* Online: where to join (Figma "Event link"). */}
             {joinUrl && (
               <div className={"flex items-center justify-between gap-4 w-full"}>
                 <span className="text-neutral-600">{t("eventLink")}</span>

@@ -992,7 +992,8 @@
     "next": "Next ticket",
     "noTickets": "No tickets available",
     "eventPassword": "Password",
-    "meet_access_note": "You are let into this meeting with the email address you sign in to Ticketwaze with, so it must be a Google account."
+    "meet_access_note": "You are let into this meeting with the email address you sign in to Ticketwaze with, so it must be a Google account.",
+    "join_failed": "We could not open the meeting. Please try again."
   },
   "Checkout": {
     "back": "Back",
