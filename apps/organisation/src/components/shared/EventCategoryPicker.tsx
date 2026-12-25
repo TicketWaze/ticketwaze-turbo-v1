@@ -18,9 +18,39 @@ import {
   Wrench,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import {
+  CATEGORY_GROUPS,
+  GROUPS,
+  type CategoryGroup,
+  type EventCategory,
+} from "@/lib/eventCategories";
+
+const GROUP_ICONS: Record<CategoryGroup, Icon> = {
+  music: Microphone2,
+  party: PartyPopper,
+  stage: Drama,
+  sport: Trophy,
+  food: Utensils,
+  art: Palette,
+  learn: Presentation,
+  work: Handshake,
+  family: Users,
+  community: HeartHandshake,
+  outdoors: Globe,
+};
+
+/** Those with a drawing of their own; the others take their group's. */
+const ICONS: Partial<Record<EventCategory, Icon>> = {
+  conference: People,
+  comedy: Laugh,
+  workshop: Wrench,
+  startup: Rocket,
+  fundraiser: HandCoins,
+  community: Building2,
+};
 
 /**
- * The in-person category grid (conference, concert, festival…).
+ * The in-person category grid, group by group.
  *
  * Shared because it is reached from two directions: creating an event from
  * scratch, and publishing a teaser that has been sitting on the dashboard. Both
@@ -35,78 +65,27 @@ export default async function EventCategoryPicker({
   hrefPrefix: string;
 }) {
   const t = await getTranslations("Events.create_event.list.inPerson");
-  const links: { label: string; href: string; Icon: Icon }[] = [
-    {
-      label: t("categories.conference.title"),
-      href: "conference",
-      Icon: People,
-    },
-    {
-      label: t("categories.concert.title"),
-      href: "concert",
-      Icon: Microphone2,
-    },
-    {
-      label: t("categories.festival.title"),
-      href: "festival",
-      Icon: PartyPopper,
-    },
-    { label: t("categories.comedy.title"), href: "comedy", Icon: Laugh },
-    { label: t("categories.theater.title"), href: "theater", Icon: Drama },
-    {
-      label: t("categories.sport.title"),
-      href: "sport",
-      Icon: Trophy,
-    },
-    { label: t("categories.workshop.title"), href: "workshop", Icon: Wrench },
-    {
-      label: t("categories.seminar.title"),
-      href: "seminar",
-      Icon: Presentation,
-    },
-    {
-      label: t("categories.networking.title"),
-      href: "networking",
-      Icon: Handshake,
-    },
-    { label: t("categories.startup.title"), href: "startup", Icon: Rocket },
-    {
-      label: t("categories.food_festival.title"),
-      href: "food_festival",
-      Icon: Utensils,
-    },
-    { label: t("categories.art.title"), href: "art", Icon: Palette },
-    { label: t("categories.cultural.title"), href: "cultural", Icon: Globe },
-    {
-      label: t("categories.charity.title"),
-      href: "charity",
-      Icon: HeartHandshake,
-    },
-    {
-      label: t("categories.fundraiser.title"),
-      href: "fundraiser",
-      Icon: HandCoins,
-    },
-    { label: t("categories.meetup.title"), href: "meetup", Icon: Users },
-    {
-      label: t("categories.community.title"),
-      href: "community",
-      Icon: Building2,
-    },
-  ];
-
   return (
-    <ul className="list-3 w-full overflow-y-scroll pb-4">
-      {links.map(({ Icon, label, href }) => (
-        <li key={label} className={"cursor-pointer"}>
-          <EventTypeCardLink
-            Icon={Icon}
-            href={`${hrefPrefix}/${href}`}
-            label={label}
-          />
-        </li>
+    <div className="flex w-full flex-col gap-10 overflow-y-scroll pb-4">
+      {GROUPS.map((group) => (
+        <section key={group} className="flex flex-col gap-4">
+          <h2 className="font-primary text-[1.8rem] font-medium text-deep-100">
+            {t(`groups.${group}`)}
+          </h2>
+          <ul className="list-3 w-full">
+            {CATEGORY_GROUPS[group].map((category) => (
+              <li key={category} className="cursor-pointer">
+                <EventTypeCardLink
+                  Icon={ICONS[category] ?? GROUP_ICONS[group]}
+                  href={`${hrefPrefix}/${category}`}
+                  label={t(`categories.${category}.title`)}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
       ))}
-    </ul>
+    </div>
   );
 }
 

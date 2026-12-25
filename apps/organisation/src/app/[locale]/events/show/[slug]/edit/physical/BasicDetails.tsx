@@ -25,6 +25,7 @@ import { Input } from "@/components/shared/Inputs";
 import { KeyboardEvent, ChangeEvent } from "react";
 import { CloseCircle, TickCircle, Warning2 } from "iconsax-reactjs";
 import type { EventNameAvailability } from "@/hooks/useEventNameAvailability";
+import CategoryItems from "@/components/create/CategoryItems";
 import RichTextEditor from "@/components/shared/RichTextEditor";
 import LocationPicker from "@/lib/LocationPicker";
 import UploadDocument from "@/assets/icons/document-upload.svg";
@@ -86,7 +87,6 @@ export default function BasicDetails({
   initialLocation,
 }: Props) {
   const t = useTranslations("Events.create_event");
-  const tCategory = useTranslations("Events.create_event.list.inPerson");
   const availableCountries = countries.map((country) => country.name);
   const [selectedCountry, setSelectedCountry] = useState<string>(
     getValues("country") ?? "",
@@ -187,15 +187,7 @@ export default function BasicDetails({
                 <SelectValue placeholder={t("category_placeholder")} />
               </SelectTrigger>
               <SelectContent>
-                {categories.map((c) => (
-                  <SelectItem
-                    key={c}
-                    value={c}
-                    className="text-[1.4rem] text-deep-100"
-                  >
-                    {tCategory(`categories.${c}.title`)}
-                  </SelectItem>
-                ))}
+                <CategoryItems categories={categories} />
               </SelectContent>
             </Select>
             {categoryError && (

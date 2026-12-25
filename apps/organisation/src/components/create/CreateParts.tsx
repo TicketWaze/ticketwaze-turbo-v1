@@ -293,28 +293,7 @@ export function CreatedScreen({
   );
 }
 
-/** Categories an event can be filed under, as stored by the API. */
-export const EVENT_CATEGORIES = [
-  "conference",
-  "concert",
-  "festival",
-  "comedy",
-  "theater",
-  "sport",
-  "workshop",
-  "seminar",
-  "networking",
-  "startup",
-  "food_festival",
-  "art",
-  "cultural",
-  "charity",
-  "fundraiser",
-  "meetup",
-  "community",
-] as const;
-
-/** The subset that makes sense online (no festivals or sport). */
-export const ONLINE_EVENT_CATEGORIES = EVENT_CATEGORIES.filter(
-  (c) => !["festival", "sport", "food_festival"].includes(c),
-);
+export {
+  EVENT_CATEGORIES,
+  ONLINE_EVENT_CATEGORIES,
+} from "@/lib/eventCategories";

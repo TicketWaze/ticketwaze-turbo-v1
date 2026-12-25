@@ -25,6 +25,7 @@ function EventCard({
   const slug = slugify(event.eventName, event.eventId);
   const locale = useLocale();
   const t = useTranslations("Event");
+  const tExplore = useTranslations("Explore");
   const ticketTypes = event.eventTicketTypes ?? [];
   // The organiser's price, with no fees added — the fee stack belongs to the
   // checkout summary, where each line can be explained.
@@ -51,9 +52,11 @@ function EventCard({
         />
         <div
           key={event.eventType}
-          className="bg-primary-50 block absolute top-4 right-4 py-1 px-4 rounded-[30px] text-[1rem] text-primary-500 font-primary font-bold leading-6 w-fit"
+          className="uppercase bg-primary-50 block absolute top-4 right-4 py-1 px-4 rounded-[30px] text-[1rem] text-primary-500 font-primary font-bold leading-6 w-fit"
         >
-          {event.eventType.toUpperCase()}
+          {tExplore.has(`categories.${event.eventType}`)
+            ? tExplore(`categories.${event.eventType}`)
+            : event.eventType.replace(/_/g, " ")}
         </div>
         <div className="absolute top-4 left-4 flex flex-col items-start gap-2">
           {isSoldOut && (

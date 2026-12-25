@@ -72,6 +72,8 @@ export default function AiDraftCard({
     const body = new FormData();
     body.append("text", text.trim());
     body.append("locale", locale);
+    // This form knows the whole list of categories.
+    body.append("categories", "all");
     if (flyer) body.append("flyer", flyer);
     let result: Awaited<ReturnType<typeof DraftEventWithAI>>;
     try {
