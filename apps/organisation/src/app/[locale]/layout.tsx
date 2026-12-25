@@ -11,6 +11,7 @@ import "@ticketwaze/ui/styles/globals.css";
 import { ConsentProvider } from "@/components/analytics/ConsentProvider";
 import ConsentModeScript from "@/components/analytics/ConsentModeScript";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
+import ProductAnalytics from "@/components/analytics/ProductAnalytics";
 import { WebVitals } from "@/components/analytics/WebVitals";
 import { CookieConsentBanner } from "@/components/analytics/CookieConsentBanner";
 
@@ -49,7 +50,10 @@ export default async function RootLayout({
         <SectionIntlProvider namespaces={["Consent"]}>
           <ConsentProvider>
             <Toaster richColors position="top-right" />
-            <AuthProvider>{children}</AuthProvider>
+            <AuthProvider>
+              {children}
+              <ProductAnalytics />
+            </AuthProvider>
             <TopLoader />
             {/* Analytics loads after hydration and only once consent is granted */}
             <GoogleAnalytics />

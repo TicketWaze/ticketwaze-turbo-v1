@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { aboutActivity } from "@/lib/aboutActivity";
 import { sanitizeRichHtml } from "@ticketwaze/ui/sanitize";
 import TrackActivityView from "@/components/activity/TrackActivityView";
 import AttendeeLayout from "@/components/Layouts/AttendeeLayout";
@@ -162,7 +163,10 @@ export default async function EventPage({
   if (event.eventType === "private") {
     return (
       <AttendeeLayout title={event.eventName}>
-        <TrackActivityView activityId={event.eventId} />
+        <TrackActivityView
+          activityId={event.eventId}
+          about={aboutActivity(event)}
+        />
         <AnimatedEventPage>
           <BackButton text={t("back")} />
           <span className="font-primary font-medium text-[2.6rem] leading-12 text-black mb-4">
@@ -506,7 +510,10 @@ export default async function EventPage({
 
   return (
     <AttendeeLayout title={event.eventName}>
-      <TrackActivityView activityId={event.eventId} />
+      <TrackActivityView
+        activityId={event.eventId}
+        about={aboutActivity(event)}
+      />
       <JsonLd data={eventJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
       <AnimatedEventPage>

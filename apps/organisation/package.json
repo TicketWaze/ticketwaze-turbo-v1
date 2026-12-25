@@ -65,6 +65,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@ticketwaze/client-logging": "*",
+    "@ticketwaze/product-analytics": "*",
     "@ticketwaze/security-headers": "*",
     "@types/node": "^20",
     "@types/react": "^19",

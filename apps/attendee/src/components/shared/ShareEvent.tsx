@@ -6,6 +6,7 @@ import { ShareDialog } from "@ticketwaze/ui/share";
 import { slugify } from "@/lib/Slugify";
 import { cn } from "@/lib/utils";
 import { Event } from "@ticketwaze/typescript-config";
+import { track } from "@ticketwaze/product-analytics";
 import { trackEngagement } from "@/lib/engagement";
 
 /**
@@ -71,7 +72,9 @@ export default function ShareEvent({
         event={event}
         kind={sharedId ? "activity" : "profile"}
         onShare={(channel) => {
-          if (sharedId) trackEngagement(sharedId, "share", channel);
+          if (!sharedId) return;
+          trackEngagement(sharedId, "share", channel);
+          track("activity_shared", { activity_id: sharedId, channel });
         }}
       />
     </>

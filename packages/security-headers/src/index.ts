@@ -200,6 +200,12 @@ export const CSP_SOURCES: Record<string, CspOptions> = {
       "https://www.googletagmanager.com",
     ],
   },
+  posthog: {
+    // The library ships with the app; it still fetches its settings and, for
+    // some of its parts, scripts from the assets host.
+    scriptSrc: ["https://us-assets.i.posthog.com"],
+    connectSrc: ["https://us.i.posthog.com", "https://us-assets.i.posthog.com"],
+  },
   googleMaps: {
     scriptSrc: ["https://maps.googleapis.com"],
     connectSrc: ["https://maps.googleapis.com"],

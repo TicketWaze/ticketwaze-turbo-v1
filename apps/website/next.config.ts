@@ -15,6 +15,7 @@ const csp = mergeCsp(
   CSP_SOURCES.turnstile,
   CSP_SOURCES.vercelAnalytics,
   CSP_SOURCES.googleAnalytics,
+  CSP_SOURCES.posthog,
   {
   imgSrc: cdn ? [`https://${cdn}`] : [],
   connectSrc: connectForApi(apiUrl),

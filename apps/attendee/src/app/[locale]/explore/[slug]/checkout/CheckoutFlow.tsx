@@ -1,4 +1,6 @@
 "use client";
+import { track } from "@ticketwaze/product-analytics";
+import { aboutActivity } from "@/lib/aboutActivity";
 import { motion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -156,6 +158,12 @@ export default function CheckoutFlow({
   const [seatAnswers, setSeatAnswers] = useState<SeatAnswers[]>([]);
 
   const idempotencyKey = useRef(crypto.randomUUID());
+
+  useEffect(() => {
+    track("checkout_started", aboutActivity(event));
+    // Once for each checkout, whatever changes in it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [event.eventId]);
 
   // Private activities cannot be purchased as a guest — send guests back to the event
   // page to sign in with their invited email. (The API enforces this too.)
@@ -853,6 +861,18 @@ export default function CheckoutFlow({
     if (session?.user?.isSuspended) {
       toast.error(tSuspension("blocked_action"), { duration: 10000 });
       return;
+    }
+    const paidWith = selectionIsFree ? "free" : method;
+    if (paidWith) {
+      track("payment_started", {
+        ...aboutActivity(event),
+        method: paidWith,
+        ticket_count: getValues("tickets").reduce(
+          (total, ticket) => total + ticket.quantity,
+          0,
+        ),
+        guest: isGuest,
+      });
     }
     // Keyed off the CART's prices, not the activity's flag: on an activity
     // that mixes tiers a free-only cart is claimed, a paid cart is charged.

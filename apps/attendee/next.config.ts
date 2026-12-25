@@ -15,6 +15,7 @@ const csp = mergeCsp(
   CSP_SOURCES.stripe,
   CSP_SOURCES.googleAuth,
   CSP_SOURCES.googleAnalytics,
+  CSP_SOURCES.posthog,
   CSP_SOURCES.vercelAnalytics,
   {
     imgSrc: cdn ? [`https://${cdn}`] : [],

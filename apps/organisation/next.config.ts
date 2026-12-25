@@ -16,6 +16,7 @@ const csp = mergeCsp(
   CSP_SOURCES.googleAuth,
   CSP_SOURCES.googleMaps,
   CSP_SOURCES.googleAnalytics,
+  CSP_SOURCES.posthog,
   {
     imgSrc: cdn ? [`https://${cdn}`] : [],
     connectSrc: connectForApi(apiUrl),

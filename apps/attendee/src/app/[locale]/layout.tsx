@@ -14,6 +14,7 @@ import { JsonLd, buildSiteJsonLd } from "@/lib/structuredData";
 import { ConsentProvider } from "@/components/analytics/ConsentProvider";
 import ConsentModeScript from "@/components/analytics/ConsentModeScript";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
+import ProductAnalytics from "@/components/analytics/ProductAnalytics";
 import { WebVitals } from "@/components/analytics/WebVitals";
 import { CookieConsentBanner } from "@/components/analytics/CookieConsentBanner";
 
@@ -94,6 +95,7 @@ export default async function RootLayout({
             <AuthProvider>
               {/* <OrganisationProvider/> */}
               {children}
+              <ProductAnalytics />
             </AuthProvider>
             <Toaster richColors position="top-right" />
             <TopLoader />
