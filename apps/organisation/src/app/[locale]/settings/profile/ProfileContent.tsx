@@ -3,7 +3,6 @@ import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
-import { InfoCircle } from "iconsax-reactjs";
 import { MembershipTier, Organisation } from "@ticketwaze/typescript-config";
 import { Input, TextArea } from "@/components/shared/Inputs";
 import { ButtonPill } from "@/components/shared/buttons";
@@ -15,11 +14,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import countries from "@/lib/Countries";
 import { UpdateOrganisationProfile } from "@/actions/organisationActions";
 import { cn } from "@/lib/utils";
@@ -380,21 +374,6 @@ export default function ProfileContent({
         title={
           <span className="flex items-center gap-3">
             {t("placeholders.social_links")}
-            {membershipTier.membershipName !== "premium" && (
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <span className="cursor-pointer flex items-center">
-                    <InfoCircle size="18" color="#E45B00" variant="Bulk" />
-                  </span>
-                </TooltipTrigger>
-                <TooltipContent
-                  side="right"
-                  className="max-w-88 text-[1.2rem] leading-6"
-                >
-                  {t("placeholders.social_links_premium")}
-                </TooltipContent>
-              </Tooltip>
-            )}
           </span>
         }
       >

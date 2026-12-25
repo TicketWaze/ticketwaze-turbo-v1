@@ -10,21 +10,13 @@ import Separator from "@/components/shared/Separator";
 import { useLocale, useTranslations } from "next-intl";
 import formatDate from "@/lib/FormatDate";
 import Image from "next/image";
-import {
-  MembershipTier,
-  OrganisationSubscription,
-  WithdrawalRequest,
-} from "@ticketwaze/typescript-config";
+import { WithdrawalRequest } from "@ticketwaze/typescript-config";
 import VerifiedOrganisationCheckMark from "@/components/VerifiedOrganisationCheckMark";
 
 export default function PayoutRequestPageWrapper({
   request,
-  organisationTier,
-  organisationActiveSubscription,
 }: {
   request: WithdrawalRequest;
-  organisationTier: MembershipTier;
-  organisationActiveSubscription: OrganisationSubscription | null;
 }) {
   const t = useTranslations("Payouts");
   const locale = useLocale();
@@ -297,11 +289,7 @@ export default function PayoutRequestPageWrapper({
               value="stats"
               className="overflow-y-auto max-h-[calc(100vh-260px)]"
             >
-              <OrganisationStats
-                organisation={request.organisation}
-                membershipTier={organisationTier}
-                subscription={organisationActiveSubscription}
-              />
+              <OrganisationStats organisation={request.organisation} />
             </TabsContent>
           </Tabs>
         </div>

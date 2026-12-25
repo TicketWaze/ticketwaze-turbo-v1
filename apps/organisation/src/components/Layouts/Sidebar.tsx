@@ -387,94 +387,45 @@ function Sidebar({
               )}
             </button>
           </li>
-          {/* Premium + Organisation */}
+          <li>
+            <Link
+              href={"/settings/profile"}
+              title={collapsed ? organisation?.organisationName : undefined}
+              className={cn(
+                "flex items-center gap-4 bg-neutral-100 p-4 mx-2 mb-2 rounded-[10px]",
+                collapsed && "justify-center",
+              )}
+            >
+              {organisation?.profileImageUrl ? (
+                <Image
+                  src={organisation.profileImageUrl}
+                  width={35}
+                  height={35}
+                  alt={organisation.organisationName}
+                  className="rounded-full shrink-0"
+                />
+              ) : (
+                <span className="w-14 h-14 shrink-0 flex items-center justify-center bg-black rounded-full text-white uppercase font-medium text-[2.2rem] leading-12 font-primary">
+                  {organisation?.organisationName?.slice()[0]?.toUpperCase()}
+                </span>
+              )}
 
-          {/* Non Premium Organisation */}
-          {membershipTier?.membershipName !== "free" ? (
-            <li>
-              <div className="mx-2 mb-2 rounded-[1.2rem] p-[.2rem] bg-linear-to-r from-primary-500 via-[#E752AE] to-[#DD068B]">
-                <Link
-                  href="/settings/profile"
-                  title={collapsed ? organisation?.organisationName : undefined}
-                  className={cn(
-                    "flex items-center gap-4 bg-neutral-100 p-4 rounded-[10px]",
-                    collapsed && "justify-center",
-                  )}
+              {!collapsed && (
+                <div
+                  className={
+                    "text-neutral-700 text-[1.5rem] flex-1 leading-8 min-w-0"
+                  }
                 >
-                  {organisation?.profileImageUrl ? (
-                    <Image
-                      src={organisation.profileImageUrl}
-                      width={35}
-                      height={35}
-                      alt={organisation.organisationName}
-                      className="rounded-full shrink-0"
-                    />
-                  ) : (
-                    <span className="w-14 h-14 shrink-0 flex items-center justify-center bg-black rounded-full text-white uppercase font-medium text-[2.2rem] leading-12 font-primary">
-                      {organisation?.organisationName
-                        ?.slice()[0]
-                        ?.toUpperCase()}
-                    </span>
-                  )}
-
-                  {!collapsed && (
-                    <div
-                      className={
-                        "text-neutral-700 text-[1.5rem] flex-1 leading-8 min-w-0"
-                      }
-                    >
-                      <span className="line-clamp-2">
-                        {organisation?.organisationName}{" "}
-                        {organisation?.isVerified ? (
-                          <VerifierOrganisationCheckMark />
-                        ) : null}
-                      </span>
-                    </div>
-                  )}
-                </Link>
-              </div>
-            </li>
-          ) : (
-            <li>
-              <Link
-                href={"/settings/profile"}
-                title={collapsed ? organisation?.organisationName : undefined}
-                className={cn(
-                  "flex items-center gap-4 bg-neutral-100 p-4 mx-2 mb-2 rounded-[10px]",
-                  collapsed && "justify-center",
-                )}
-              >
-                {organisation?.profileImageUrl ? (
-                  <Image
-                    src={organisation.profileImageUrl}
-                    width={35}
-                    height={35}
-                    alt={organisation.organisationName}
-                    className="rounded-full shrink-0"
-                  />
-                ) : (
-                  <span className="w-14 h-14 shrink-0 flex items-center justify-center bg-black rounded-full text-white uppercase font-medium text-[2.2rem] leading-12 font-primary">
-                    {organisation?.organisationName?.slice()[0]?.toUpperCase()}
+                  <span className="line-clamp-2">
+                    {organisation?.organisationName}{" "}
+                    {organisation?.isVerified ? (
+                      <VerifierOrganisationCheckMark />
+                    ) : null}
                   </span>
-                )}
-
-                {!collapsed && (
-                  <div
-                    className={
-                      "text-neutral-700 text-[1.5rem] flex-1 leading-8 min-w-0"
-                    }
-                  >
-                    <span className="line-clamp-2">
-                      {organisation?.organisationName}{" "}
-                      {organisation?.isVerified ? (
-                        <VerifierOrganisationCheckMark />
-                      ) : null}
-                    </span>
-                  </div>
-                )}
-              </Link>
-            </li>
-          )}
+                </div>
+              )}
+            </Link>
+          </li>
         </ul>
       </div>
     </aside>

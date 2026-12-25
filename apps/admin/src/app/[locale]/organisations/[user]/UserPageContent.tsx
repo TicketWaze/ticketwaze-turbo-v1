@@ -75,9 +75,13 @@ export default function UserPageContent({
   const { can } = usePermissions();
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState(() => (organisation ? fieldsOf(organisation) : null));
+  const [saved, setSaved] = useState(() =>
+    organisation ? fieldsOf(organisation) : null,
+  );
   const [draft, setDraft] = useState(saved);
-  const [errors, setErrors] = useState<Partial<Record<keyof OrganisationFields, string>>>({});
+  const [errors, setErrors] = useState<
+    Partial<Record<keyof OrganisationFields, string>>
+  >({});
 
   if (!organisation || !saved || !draft) {
     return (
@@ -93,7 +97,8 @@ export default function UserPageContent({
     if (!draft || !organisation) return;
     const found: typeof errors = {};
     const name = draft.organisationName.trim();
-    if (name.length < 3 || name.length > 30) found.organisationName = t("errors.name");
+    if (name.length < 3 || name.length > 30)
+      found.organisationName = t("errors.name");
     if (draft.organisationDescription.trim().length > 350)
       found.organisationDescription = t("errors.about");
     setErrors(found);
@@ -160,7 +165,9 @@ export default function UserPageContent({
 
         {/* An active suspension explains everything else on this page — the
             missing events, the frozen balance — so it is stated up front. */}
-        {organisation.suspension && <SuspensionNotice suspension={organisation.suspension} />}
+        {organisation.suspension && (
+          <SuspensionNotice suspension={organisation.suspension} />
+        )}
 
         <div className="w-full grid grid-cols-1 lg:grid-cols-[15fr_21fr] gap-8 lg:gap-16">
           <div className="w-full min-w-0 flex flex-col gap-12 pb-4">
@@ -188,16 +195,25 @@ export default function UserPageContent({
                 appLanguage={owner.appLanguage}
               />
             )}
-            <SubscriptionCard subscription={organisation.subscription ?? null} />
+            {/* Only what was bought before memberships ended. */}
+            {organisation.subscription && (
+              <SubscriptionCard subscription={organisation.subscription} />
+            )}
           </div>
 
           <div className="min-w-0 lg:min-h-[75vh]">
             <Tabs defaultValue="summary" className="w-full h-full">
               <TabsList className="w-full min-w-0 lg:w-fit mx-auto lg:mx-0 mb-8">
-                <TabsTrigger value="summary" className="whitespace-normal lg:whitespace-nowrap">
+                <TabsTrigger
+                  value="summary"
+                  className="whitespace-normal lg:whitespace-nowrap"
+                >
                   {t("summary.title")}
                 </TabsTrigger>
-                <TabsTrigger value="finance" className="whitespace-normal lg:whitespace-nowrap">
+                <TabsTrigger
+                  value="finance"
+                  className="whitespace-normal lg:whitespace-nowrap"
+                >
                   {t("finance.title")}
                 </TabsTrigger>
               </TabsList>
@@ -225,7 +241,10 @@ function Row({
 }) {
   return (
     <li className="flex justify-between gap-8">
-      <span className="text-[1.5rem] text-neutral-600 leading-8 shrink-0" title={hint}>
+      <span
+        className="text-[1.5rem] text-neutral-600 leading-8 shrink-0"
+        title={hint}
+      >
         {label}
       </span>
       <span className="text-[1.5rem] text-deep-100 font-medium leading-8 text-right">
@@ -252,8 +271,12 @@ function Finance({
   const locale = useLocale();
   const usd = organisation.currency === "USD";
   const currency = usd ? "USD" : "HTG";
-  const available = usd ? organisation.usdAvailableBalance : organisation.availableBalance;
-  const pending = usd ? organisation.usdPendingBalance : organisation.pendingBalance;
+  const available = usd
+    ? organisation.usdAvailableBalance
+    : organisation.availableBalance;
+  const pending = usd
+    ? organisation.usdPendingBalance
+    : organisation.pendingBalance;
   const pair = (value: { htg: number; usd: number } | undefined) => (
     <>
       {formatMoney(value?.htg ?? 0, "HTG", locale)}
@@ -279,7 +302,9 @@ function Finance({
           {formatMoney(Number(available ?? 0), currency, locale)}
           {Number(pending ?? 0) > 0 && (
             <span className="block text-[1.2rem] font-normal text-neutral-500">
-              {t("pending", { amount: formatMoney(Number(pending), currency, locale) })}
+              {t("pending", {
+                amount: formatMoney(Number(pending), currency, locale),
+              })}
             </span>
           )}
         </Row>
@@ -303,7 +328,10 @@ function SubscriptionCard({
   const badge = !sub
     ? null
     : sub.paymentMethod === "complimentary"
-      ? { label: t("complimentary"), className: "text-primary-500 bg-primary-50" }
+      ? {
+          label: t("complimentary"),
+          className: "text-primary-500 bg-primary-50",
+        }
       : sub.isTrial
         ? { label: t("trial"), className: "text-[#EA961C] bg-[#FEF3E2]" }
         : { label: t("active"), className: "text-success bg-success/10" };
@@ -316,7 +344,9 @@ function SubscriptionCard({
       <ul className="flex flex-col gap-6 border border-neutral-100 rounded-[20px] p-6">
         <Row label={t("plan")}>
           <span className="inline-flex items-center gap-3">
-            <span className="capitalize">{sub ? sub.membershipTier : t("free")}</span>
+            <span className="capitalize">
+              {sub ? sub.membershipTier : t("free")}
+            </span>
             {badge && (
               <span
                 className={cn(
@@ -331,7 +361,9 @@ function SubscriptionCard({
         </Row>
         {sub ? (
           <>
-            {!sub.isTrial && <Row label={t("billing")}>{t(sub.billingCycle)}</Row>}
+            {!sub.isTrial && (
+              <Row label={t("billing")}>{t(sub.billingCycle)}</Row>
+            )}
             <Row label={t("started")}>
               {formatDate(sub.createdAt as unknown as string, locale, "local")}
             </Row>
@@ -343,7 +375,9 @@ function SubscriptionCard({
             </Row>
           </>
         ) : (
-          <li className="text-[1.4rem] text-neutral-500 leading-7">{t("none")}</li>
+          <li className="text-[1.4rem] text-neutral-500 leading-7">
+            {t("none")}
+          </li>
         )}
       </ul>
     </div>

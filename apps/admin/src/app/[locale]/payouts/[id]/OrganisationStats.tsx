@@ -1,10 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import {
-  MembershipTier,
-  Organisation,
-  OrganisationSubscription,
-} from "@ticketwaze/typescript-config";
+import { Organisation } from "@ticketwaze/typescript-config";
 import { useLocale, useTranslations } from "next-intl";
 import formatDate from "@/lib/FormatDate";
 import Separator from "@/components/shared/Separator";
@@ -75,12 +71,8 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 
 export default function OrganisationStats({
   organisation,
-  membershipTier,
-  subscription,
 }: {
   organisation: Organisation;
-  membershipTier: MembershipTier;
-  subscription: OrganisationSubscription | null;
 }) {
   const t = useTranslations("Payouts.stats");
   const locale = useLocale();
@@ -257,106 +249,6 @@ export default function OrganisationStats({
           </>
         )}
 
-      <Separator />
-
-      {/* Membership tier */}
-      <SectionTitle>{t("sections.membership")}</SectionTitle>
-      {membershipTier ? (
-        <>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-6">
-            <Row
-              label={t("fields.plan")}
-              value={
-                <span className="flex items-center gap-3">
-                  <span className="font-semibold text-primary-500">
-                    {membershipTier.membershipName}
-                  </span>
-                  {!subscription ? (
-                    <span className="text-[1.1rem] font-bold uppercase leading-6 text-neutral-500 bg-neutral-100 px-2 py-[0.3rem] rounded-[30px]">
-                      {t("subscription.free")}
-                    </span>
-                  ) : subscription.isTrial ? (
-                    <span className="text-[1.1rem] font-bold uppercase leading-6 text-[#EA961C] bg-[#FEF3E2] px-2 py-[0.3rem] rounded-[30px]">
-                      {t("subscription.trial")}
-                    </span>
-                  ) : null}
-                </span>
-              }
-            />
-            {subscription && !subscription.isTrial && (
-              <Row
-                label={t("fields.planPrice")}
-                value={
-                  <span>
-                    <span className="font-medium">
-                      {membershipTier.membershipPrice.toLocaleString()}
-                    </span>{" "}
-                    <span className="text-neutral-500 text-[1.3rem]">HTG</span>
-                    {membershipTier.membershipUsdPrice > 0 && (
-                      <span className="text-neutral-400 text-[1.3rem] ml-4">
-                        / {membershipTier.membershipUsdPrice.toLocaleString()}{" "}
-                        USD
-                      </span>
-                    )}
-                  </span>
-                }
-              />
-            )}
-            <Row
-              label={t("fields.teamMembers")}
-              value={membershipTier.teamMember}
-            />
-            <Row
-              label={t("fields.freeTickets")}
-              value={membershipTier.freeTickets}
-            />
-            {membershipTier.membershipDescription && (
-              <Row
-                label={t("fields.planDescription")}
-                value={membershipTier.membershipDescription}
-              />
-            )}
-          </div>
-
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
-            {(
-              [
-                ["fields.emailSupport", membershipTier.emailSupport],
-                ["fields.customTickets", membershipTier.customTicketTypes],
-                ["fields.discountCodes", membershipTier.discountCodes],
-                ["fields.prioritySupport", membershipTier.prioritySupport],
-                ["fields.aiFeatures", membershipTier.aiFeatures],
-                ["fields.earlyAccess", membershipTier.earlyAccess],
-                ["fields.verifiedBadge", membershipTier.verifiedBadge],
-                ["fields.customBranding", membershipTier.customBranding],
-                ["fields.apiAccess", membershipTier.apiAccess],
-                [
-                  "fields.accountManager",
-                  membershipTier.dedicatedAccountManager,
-                ],
-              ] as [string, boolean][]
-            ).map(([key, enabled]) => (
-              <div
-                key={key}
-                className={`flex items-center gap-3 px-4 py-3 rounded-[.8rem] ${enabled ? "bg-[#f0faf0]" : "bg-neutral-100"}`}
-              >
-                {enabled ? (
-                  <TickCircle size={16} color="#349C2E" variant="Bulk" />
-                ) : (
-                  <CloseCircle size={16} color="#9ca3af" variant="Bulk" />
-                )}
-                <span
-                  className={`text-[1.3rem] leading-6 ${enabled ? "text-neutral-900" : "text-neutral-400"}`}
-                >
-                  {t(key as any)}
-                </span>
-              </div>
-            ))}
-          </div>
-        </>
-      ) : (
-        <p className="text-[1.5rem] text-neutral-400">—</p>
-      )}
       <div></div>
       <div></div>
       <div></div>

@@ -177,7 +177,7 @@
     "invited": "Invited",
     "you": "You",
     "more": "More",
-    "teamLimit": "Upgrade your membership to add more team members.",
+    "teamLimit": "Your team is full.",
     "edit": "Edit",
     "remove": "Remove",
     "remove_member": "Remove",
@@ -1330,23 +1330,6 @@
         "success": "Organisation verified successfully",
         "success_remove": "Verification removed successfully",
         "error": "Failed to update verification status"
-      },
-      "grant_subscription": {
-        "trigger": "Give subscription",
-        "title": "Give a complimentary subscription",
-        "description": "Grant this organisation a free Pro or Premium subscription for the selected period. They won't be charged. Any existing complimentary subscription will be replaced.",
-        "tierLabel": "Plan",
-        "tiers": {
-          "pro": "Pro",
-          "premium": "Premium"
-        },
-        "durationLabel": "Duration",
-        "days": "days",
-        "year": "year",
-        "cancel": "Cancel",
-        "confirm": "Grant subscription",
-        "success": "Granted a {days}-day complimentary {plan} subscription",
-        "error": "Failed to grant the subscription"
       },
       "subscription": {
         "title": "Subscription",

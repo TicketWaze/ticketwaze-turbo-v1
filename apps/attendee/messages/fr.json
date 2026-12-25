@@ -125,7 +125,8 @@
         "organisation_name": "Nom de l'organisation",
         "organisation_email": "E-mail de l'organisation",
         "password": "Créer un mot de passe",
-        "confirm": "Confirmer le mot de passe"
+        "confirm": "Confirmer le mot de passe",
+        "phone": "Numéro WhatsApp"
       },
       "errors": {
         "characters": "Au moins 8 caractères",
@@ -138,7 +139,8 @@
         "lastname_length": "Le nom de famille doit contenir au moins 2 caractères",
         "firstname_validation": "Le prénom ne doit contenir que des lettres, espaces ou traits d'union",
         "lastname_validation": "Le nom de famille ne doit contenir que des lettres, espaces ou traits d'union",
-        "email": "Le champ e-mail ne peut pas être vide"
+        "email": "Le champ e-mail ne peut pas être vide",
+        "phone": "Ce numéro n’est pas complet. Hors d’Haïti, commencez par l’indicatif du pays, comme +1."
       },
       "cta": {
         "submit": "Créer un compte",

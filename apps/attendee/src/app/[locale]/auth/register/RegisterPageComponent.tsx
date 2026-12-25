@@ -44,6 +44,7 @@ import {
 } from "@/components/auth/AuthParts";
 import TermsNote from "@/components/auth/TermsNote";
 import OtpCodeInput, { emptyOtp } from "@/components/auth/OtpCodeInput";
+import { isPhone } from "@/lib/phoneNumber";
 import { authHref, safeCallbackPath } from "@/lib/authRedirect";
 
 type RegisterStep = "role" | "register" | "otp" | "verified";
@@ -108,6 +109,10 @@ export default function RegisterPageComponent({
       firstName: z.string().min(2, { error: t("errors.firstname_length") }),
       lastName: z.string().min(2, { error: t("errors.lastname_length") }),
       email: z.string().min(1, { error: t("errors.email") }),
+      whatsappPhoneNumber: z
+        .string()
+        .trim()
+        .refine(isPhone, { error: t("errors.phone") }),
       password: z
         .string()
         .min(8, { message: t("errors.password_length") })
@@ -489,6 +494,17 @@ export default function RegisterPageComponent({
                         error={errors.email?.message}
                       >
                         {t("placeholders.email")}
+                      </Input>
+                    </AuthItem>
+                    <AuthItem>
+                      <Input
+                        {...register("whatsappPhoneNumber")}
+                        type="tel"
+                        autoComplete="tel"
+                        maxLength={24}
+                        error={errors.whatsappPhoneNumber?.message}
+                      >
+                        {t("placeholders.phone")}
                       </Input>
                     </AuthItem>
                     <AuthItem>

@@ -42,10 +42,9 @@ export default function ExportDialog({
   const t = useTranslations("Events.single_event.export_dialog");
   const tReport = useTranslations("Events.single_event.report");
   const locale = useLocale();
-  const reportLocked = membershipTier.membershipName === "free";
   const [selected, setSelected] = useState<Record<FileKind, boolean>>({
     attendees: true,
-    report: !reportLocked,
+    report: true,
   });
   const [busy, setBusy] = useState(false);
 
@@ -54,7 +53,7 @@ export default function ExportDialog({
     label: string;
     hint: string;
     icon: React.ReactNode;
-    locked: boolean;
+    locked?: boolean;
   }[] = [
     {
       kind: "attendees",
@@ -66,17 +65,16 @@ export default function ExportDialog({
     {
       kind: "report",
       label: t("report"),
-      hint: reportLocked ? t("report_locked") : t("report_hint"),
+      hint: t("report_hint"),
       icon: (
         <DocumentText size="22" variant="Bulk" color="#DE0028" aria-hidden />
       ),
-      locked: reportLocked,
     },
   ];
 
   async function handleExport() {
     const kinds = (Object.keys(selected) as FileKind[]).filter(
-      (k) => selected[k] && !(k === "report" && reportLocked),
+      (k) => selected[k],
     );
     if (kinds.length === 0) {
       toast.error(t("none"));

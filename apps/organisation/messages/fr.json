@@ -197,7 +197,8 @@
         "email": "Adresse e-mail",
         "organisation_name": "Nom de l’organisation",
         "password": "Créer un mot de passe",
-        "confirm": "Confirmer le mot de passe"
+        "confirm": "Confirmer le mot de passe",
+        "phone": "Numéro WhatsApp"
       },
       "errors": {
         "password_length": "Le mot de passe doit contenir au moins 8 caractères",
@@ -214,7 +215,8 @@
         "characters": "Au moins 8 caractères",
         "capital": "Au moins une lettre majuscule",
         "special": "Au moins un caractère spécial",
-        "number": "Au moins un chiffre"
+        "number": "Au moins un chiffre",
+        "phone": "Ce numéro n’est pas complet. Hors d’Haïti, commencez par l’indicatif du pays, comme +1."
       },
       "cta": {
         "submit": "Créer un compte",
@@ -723,7 +725,6 @@
       "events": "Activités",
       "finance": "Finance",
       "verified": "Organisation vérifiée",
-      "upgrade": "Mettre à niveau l’abonnement",
       "collapse": "Reduire le menu",
       "expand": "Deployer le menu"
     },
@@ -737,14 +738,11 @@
     "noAccess": "Malheureusement, vous n'avez actuellement pas accès à cette page. Elle peut être réservée à certains membres de l'organisation. Si vous pensez que vous devriez y avoir accès, je recommande de contacter l'équipe appropriée pour obtenir de l'aide.",
     "parameterMissing": "Cette page ne peut pas être affichée car certaines informations requises pour le rendu de la vue sont manquantes. Veuillez vérifier vos données et réessayer.",
     "back": "Retour",
-    "fetchFailedError": "Nous n’avons pas pu récupérer les données demandées pour le moment. Veuillez vérifier votre connexion Internet et réessayer. Si l’erreur persiste, veuillez contacter le",
-    "proFeature": "Ceci est une fonctionnalité Pro"
+    "fetchFailedError": "Nous n’avons pas pu récupérer les données demandées pour le moment. Veuillez vérifier votre connexion Internet et réessayer. Si l’erreur persiste, veuillez contacter le"
   },
   "Analytics": {
     "title": "Aperçu des activités",
     "description": "Suivez le succès de vos activités avec des analyses détaillées et des tendances",
-    "upgrade": "Mettre à niveau l’abonnement",
-    "upgradeAlert": "Vous êtes actuellement sur le plan Gratuit, qui inclut uniquement des analyses de base. Pour débloquer des informations avancées et consulter des analyses plus détaillées, veuillez mettre à niveau votre abonnement.",
     "noActivity": "Aucune Activité",
     "revenue": "Revenus totaux",
     "sold": "Billets vendus",
@@ -1724,7 +1722,6 @@
         "attendees_hint": "Excel (.xlsx)",
         "report": "Rapport de l'activité",
         "report_hint": "PDF",
-        "report_locked": "Disponible avec les forfaits payants",
         "download": "Télécharger",
         "preparing": "Préparation…",
         "none": "Choisissez au moins un fichier.",
@@ -1759,7 +1756,6 @@
         "resend_ticket_daily": "Ce billet a déjà été renvoyé 3 fois aujourd’hui. Réessayez demain.",
         "resend_org_daily": "Votre organisation a atteint la limite de renvois du jour. Réessayez dans {hours} h."
       },
-      "create_ticket_upgrade": "L'ajout de classes de billets est disponible avec Pro.",
       "multi_match": "Billet multi-matchs",
       "sold_multi_match": "+{count, plural, one {# billet multi-matchs} other {# billets multi-matchs}}",
       "order_print": "Commander des billets imprimés",
@@ -1835,8 +1831,6 @@
       "basic": "Détails de base",
       "category_search": "Rechercher une catégorie",
       "no_result": "Aucun résultat pour le mot-clé ",
-      "proFeature": "La création d’activités privées fait partie de notre abonnement Pro+. Avec Pro+, vous débloquez la possibilité de garder vos activités entièrement privées, vous offrant un meilleur contrôle et une tranquillité d’esprit dans la gestion et le partage de vos activités. La mise à niveau vous donne non seulement accès à la création d’activités privées, mais vous assure également de profiter de l’ensemble des fonctionnalités avancées conçues pour rendre votre expérience plus fluide, plus sécurisée et plus personnalisée. Si la confidentialité et l’exclusivité comptent pour vous, Pro+ est le niveau d’abonnement qui répond à vos attentes.",
-      "upgrade": "Mettre à niveau l’abonnement",
       "tagTip": {
         "title": "Astuce",
         "description": "Les hashtags aident les gens à découvrir plus facilement votre activité. En ajoutant des hashtags pertinents, vous facilitez la recherche de votre événement par les utilisateurs lorsqu’ils explorent des activités similaires sur la plateforme. Choisissez des mots-clés décrivant votre événement, son thème, son lieu ou son public (par exemple : #networking, #concert, #haiti)"
@@ -2349,7 +2343,7 @@
         "tags_tip": "Les mots-clés aident les acheteurs à trouver votre produit. Utilisez les mots qu'ils chercheraient.",
         "file": "Le fichier que vous vendez",
         "file_text": "Glissez votre fichier ici ou",
-        "file_tip": "Un seul fichier par produit. Compressez-le en zip si vous en vendez plusieurs. Votre formule fixe la taille maximale.",
+        "file_tip": "Un seul fichier par produit. Compressez-le en zip si vous en vendez plusieurs. 1 Go au maximum.",
         "file_remove": "Retirer le fichier",
         "uploading": "Envoi en cours… {percent}%",
         "pricing": "Prix",
@@ -2947,11 +2941,11 @@
         "description": "Rendez-vous dans les Paramètres pour personnaliser votre profil. Ajoutez votre logo, une description, votre site web et vos réseaux sociaux. Un profil complet inspire confiance à vos participants."
       },
       "trial": {
-        "title": "Votre essai Pro de 14 jours est actif !",
-        "description": "Pour vous aider à tirer le meilleur de Ticketwaze, nous avons débloqué un essai Pro gratuit de 14 jours pour votre organisation. Aucune carte bancaire requise.",
-        "feature1": "14 jours d’accès Pro complet, entièrement gratuit",
+        "title": "Tout est inclus",
+        "description": "Toutes les fonctions de Ticketwaze sont ouvertes à votre organisation, sans abonnement ni formule à choisir.",
+        "feature1": "Codes promo, questions aux acheteurs et récompenses",
         "feature2": "Analyses avancées pour suivre vos ventes et votre audience",
-        "feature3": "Jusqu'à 300 billets gratuits par activité & types personnalisés"
+        "feature3": "Plusieurs types de billets par activité"
       }
     }
   },
@@ -3035,7 +3029,6 @@
         "instagram": "Identifiant Instagram",
         "twitter": "Identifiant X (Twitter)",
         "social_links": "Réseaux sociaux",
-        "social_links_premium": "Les liens sociaux ne sont affichés sur votre profil public qu'avec un abonnement Premium.",
         "address": "Adresse",
         "about": "À propos de l'organisation",
         "email": "E-mail de contact",
@@ -3071,7 +3064,7 @@
       "invited": "Invité",
       "you": "Vous",
       "more": "Plus",
-      "teamLimit": "Mettez à niveau votre abonnement pour ajouter plus de membres.",
+      "teamLimit": "Votre équipe est au complet.",
       "edit": "Modifier",
       "remove": "Supprimer",
       "remove_member": "Supprimer",
@@ -3242,157 +3235,6 @@
       "payment_update": "Mises à jour de paiement",
       "platform": "Annonces de la plateforme",
       "error": "Impossible d’enregistrer vos préférences de notification. Réessayez."
-    },
-    "subscriptions": {
-      "title": "Abonnements",
-      "back": "Retour",
-      "upgrade": "Mettre à niveau l’abonnement",
-      "history": "Historique des abonnements",
-      "soon": "Bientôt disponible",
-      "plan_label": "Plan",
-      "started": "Démarré le",
-      "expires": "Expire le",
-      "elapsed": "utilisé",
-      "day_left": "1 jour restant",
-      "days_left": "{count} jours restants",
-      "expires_today": "Expire aujourd’hui",
-      "trial_badge": "Essai",
-      "billed_via_stripe": "Facturé via Stripe",
-      "billed_via_moncash": "Facturé via Mon Cash",
-      "billed_via_natcash": "Facturé via Natcash",
-      "billed_trial": "Essai gratuit",
-      "trial_cta": "Commencer l'essai gratuit de {days} jours",
-      "trial_success": "Votre essai gratuit de {days} jours est maintenant actif !",
-      "trial_error": "Échec du démarrage de l'essai. Veuillez réessayer.",
-      "resubscribe": "Choisir un nouveau plan",
-      "canceled_notice": "Votre abonnement est annulé. Vous gardez l'accès jusqu'au {date}.",
-      "cancel_sub": "Annuler l’abonnement",
-      "cancel_title": "Annuler l’abonnement",
-      "cancel_warning": "Êtes-vous sûr de vouloir annuler ? Vous conserverez l’accès aux fonctionnalités de votre plan jusqu’à la fin de la période en cours, puis votre compte reviendra au plan Gratuit.",
-      "cancel_confirm": "Oui, annuler l’abonnement",
-      "cancel_back": "Conserver mon abonnement",
-      "cancel_success": "Votre abonnement a été annulé.",
-      "cancel_error": "Échec de l’annulation. Veuillez réessayer.",
-      "free_plan_desc": "Passez à un plan supérieur pour débloquer des fonctionnalités avancées.",
-      "description": "Vous n’avez souscrit à aucun plan d’abonnement pour le moment. Dès que vous activerez un abonnement, votre historique apparaîtra ici.",
-      "table": {
-        "id": "ID de transaction",
-        "tier": "Niveau d’abonnement",
-        "amount": "Montant payé",
-        "status": "Statut de la transaction",
-        "date": "Date d’achat"
-      },
-      "drawer": {
-        "title": "Détails de l’abonnement",
-        "plan": "Plan",
-        "billing_cycle": "Cycle de facturation",
-        "payment_method": "Méthode de paiement",
-        "amount_usd": "Montant payé",
-        "start_date": "Date de début",
-        "end_date": "Date de fin",
-        "subscription_id": "ID d’abonnement",
-        "stripe_id": "ID Stripe",
-        "trial_label": "Abonnement d’essai",
-        "cancel_at_end": "Annulation en fin de période",
-        "monthly": "Mensuel",
-        "yearly": "Annuel",
-        "stripe": "Carte bancaire",
-        "moncash": "Mon Cash",
-        "natcash": "Natcash",
-        "close": "Fermer"
-      },
-      "free": {
-        "subtitle": "0 $ / mois",
-        "title": "Gratuit",
-        "list": {
-          "1": "Analyses de base",
-          "2": "Jusqu’à 3 membres d’équipe",
-          "3": "Jusqu’à 100 billets gratuits par activité",
-          "4": "Support par e‑mail",
-          "5": "Gratuit pour toujours"
-        },
-        "cta": "Commencer maintenant !",
-        "waitlist": "Rejoindre la liste d’attente !"
-      },
-      "pro": {
-        "subtitle": "9,99 $ / MOIS",
-        "tag": "ACTUEL",
-        "most": "LE PLUS POPULAIRE",
-        "title": "Pro",
-        "list": {
-          "1": "Toutes les fonctionnalités Gratuites +",
-          "2": "Jusqu’à 7 membres d’équipe",
-          "3": "Jusqu’à 300 billets gratuits par activité",
-          "4": "Analyses avancées",
-          "5": "Activité privée",
-          "6": "Types de billets personnalisés & codes de réduction",
-          "7": "Support prioritaire"
-        },
-        "cta": "Commencer avec Pro !",
-        "waitlist": "Rejoindre la liste d’attente !"
-      },
-      "premium": {
-        "subtitle": "19,99 $ / MOIS",
-        "title": "Premium",
-        "verified": "Ceci est une organisation vérifiée",
-        "list": {
-          "1": "Toutes les fonctionnalités Pro +",
-          "2": "Jusqu’à 15 membres d’équipe",
-          "3": "Billets gratuits illimités",
-          "4": "Analyses assistées par IA",
-          "5": "Création d’activités assistée par IA",
-          "6": "Accès anticipé aux nouvelles fonctionnalités",
-          "7": "Badge d’organisation vérifiée"
-        },
-        "cta": "Contacter les ventes !",
-        "waitlist": "Rejoindre la liste d’attente !"
-      },
-      "payment": {
-        "step_plan": "Choisir un plan",
-        "step_payment": "Paiement",
-        "step_checkout": "Paiement sécurisé",
-        "proceed": "Continuer",
-        "upgrade": "Mettre à niveau",
-        "pay_moncash": "Payer avec Moncash",
-        "pay_natcash": "Payer avec Natcash",
-        "pay_card": "Payer par carte",
-        "secured": "Votre sécurité est notre priorité. Toutes les transactions sont effectuées via des canaux cryptés et sont surveillées en temps réel afin de prévenir toute fraude et de garantir la protection de vos informations personnelles. Nos systèmes sont supervisés par des partenaires de confiance et respectent les normes les plus strictes en matière de sécurité des paiements et des données.",
-        "title": "Moyen de paiement",
-        "subtitle": "Choisissez comment vous souhaitez payer",
-        "billed_monthly": "Mensuel",
-        "billed_yearly": "Annuel",
-        "billing_monthly": "Mensuel",
-        "billing_yearly": "Annuel",
-        "billing_save": "-10%",
-        "billed_yearly_label": "Facturé annuellement",
-        "back_plan": "Retour aux plans",
-        "back_payment": "Retour au paiement",
-        "moncash": "Mon Cash",
-        "moncash_desc": "Payez avec votre portefeuille mobile Mon Cash",
-        "moncash_enter": "Entrez votre numéro Mon Cash",
-        "phone": "Numéro de téléphone Mon Cash",
-        "card": "Carte de crédit / débit",
-        "card_desc": "Paiement sécurisé via Stripe",
-        "proceed_stripe": "Continuer vers le paiement sécurisé",
-        "confirm": "Confirmer et payer",
-        "error": "Une erreur est survenue. Veuillez réessayer.",
-        "finalizing": "Finalisation de votre abonnement...",
-        "success_title": "C'est parti !",
-        "success_desc": "Votre abonnement a été activé. Profitez de toutes vos nouvelles fonctionnalités.",
-        "success_back": "Voir mes abonnements",
-        "pending_title": "Paiement en cours",
-        "pending_desc": "Votre paiement est en cours de traitement. Nous activerons votre abonnement dès confirmation.",
-        "error_title": "Une erreur est survenue",
-        "error_desc": "Nous n'avons pas pu activer votre abonnement. Veuillez réessayer ou contacter le support.",
-        "error_retry": "Réessayer"
-      },
-      "billing": "Facturation",
-      "ends": "Se termine",
-      "status": {
-        "active": "Actif",
-        "canceled": "Annulé",
-        "expired": "Expiré"
-      }
     },
     "integrations": {
       "title": "Intégrations",

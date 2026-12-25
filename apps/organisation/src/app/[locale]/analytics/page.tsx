@@ -3,9 +3,6 @@ import { auth } from "@/lib/auth";
 import { getLocale, getTranslations } from "next-intl/server";
 import UnauthorizedView from "@/components/Layouts/UnauthorizedView";
 import { redirect } from "next/navigation";
-import { Crown, InfoCircle } from "iconsax-reactjs";
-import ProFeatureAlert from "@/components/Layouts/ProFeatureAlert";
-import { LinkPrimary } from "@/components/shared/Links";
 import FetchFailedErrorView from "@/components/shared/FetchFailedErrorView";
 import { cn } from "@/lib/utils";
 import {
@@ -26,20 +23,6 @@ import {
   TrendBadge,
   Unit,
 } from "./parts";
-
-function UpgradeButton({ label }: { label: string }) {
-  return (
-    <div className="w-fit p-[.2rem] rounded-[30px] bg-linear-to-r from-primary-500 via-[#E752AE] to-[#DD068B]">
-      <LinkPrimary
-        className="bg-transparent gap-4 py-2 items-center"
-        href="/settings/subscriptions/upgrade"
-      >
-        <Crown size="24" color="#fff" variant="Bulk" />
-        <span>{label}</span>
-      </LinkPrimary>
-    </div>
-  );
-}
 
 export default async function AnalyticsPage({
   searchParams,
@@ -105,7 +88,6 @@ export default async function AnalyticsPage({
     );
   }
 
-  const isFree = analytics.membershipTier?.membershipName === "free";
   const eventId: string | null = analytics.filters?.eventId ?? null;
 
   const num = (value: number, digits = 0) =>
@@ -325,7 +307,7 @@ export default async function AnalyticsPage({
               <PanelTitle>
                 {t("event.event_demographics.gender_distribution.title")}
               </PanelTitle>
-              {isFree ? <ProFeatureAlert /> : <BarList rows={genderRows} />}
+              <BarList rows={genderRows} />
             </div>
             <div className="flex flex-col gap-8 pt-8 lg:pt-0 lg:pl-[2.5rem] lg:pb-10 min-w-0">
               <PanelTitle>
@@ -336,131 +318,117 @@ export default async function AnalyticsPage({
           </div>
         </Reveal>
 
-        {isFree ? (
-          <div className="flex items-center flex-col gap-8">
-            <div className="flex items-center flex-col gap-4">
-              <InfoCircle size="32" color="#D5D8DC" />
-              <span className="font-primary text-[1.4rem] text-neutral-500 text-center">
-                {t("upgradeAlert")}
-              </span>
-            </div>
-            <UpgradeButton label={t("upgrade")} />
+        {/* Engagement & Feedback */}
+        <Reveal as="section" delay={0.39} className="flex flex-col gap-10">
+          <SectionTitle>{t("feedback.title")}</SectionTitle>
+          <div className="flex flex-col gap-8 lg:flex-row lg:justify-between lg:gap-12">
+            <Metric label={t("feedback.action.click_on_event")}>
+              {num(analytics.eventViews)}
+            </Metric>
+            <Metric label={t("feedback.action.social_media_shares")}>
+              {num(analytics.socialShares)}
+            </Metric>
+            <Metric label={t("feedback.action.add_favorite")}>
+              {num(analytics.favorites)}
+            </Metric>
+            <Metric label={t("feedback.action.rated")}>
+              {analytics.average} <Unit>/ 5</Unit>
+            </Metric>
+            <Metric label={t("feedback.action.reviews")}>
+              {num(analytics.totalReviews)}
+            </Metric>
           </div>
-        ) : (
-          <>
-            {/* Engagement & Feedback */}
-            <Reveal as="section" delay={0.39} className="flex flex-col gap-10">
-              <SectionTitle>{t("feedback.title")}</SectionTitle>
-              <div className="flex flex-col gap-8 lg:flex-row lg:justify-between lg:gap-12">
-                <Metric label={t("feedback.action.click_on_event")}>
-                  {num(analytics.eventViews)}
-                </Metric>
-                <Metric label={t("feedback.action.social_media_shares")}>
-                  {num(analytics.socialShares)}
-                </Metric>
-                <Metric label={t("feedback.action.add_favorite")}>
-                  {num(analytics.favorites)}
-                </Metric>
-                <Metric label={t("feedback.action.rated")}>
-                  {analytics.average} <Unit>/ 5</Unit>
-                </Metric>
-                <Metric label={t("feedback.action.reviews")}>
-                  {num(analytics.totalReviews)}
-                </Metric>
-              </div>
-            </Reveal>
+        </Reveal>
 
-            {/* More insights — post-design metrics, in the same visual language */}
-            <Reveal
-              as="section"
-              delay={0.46}
-              className="flex flex-col gap-10 border-t border-neutral-100 pt-16"
-            >
-              <SectionTitle>{t("more.title")}</SectionTitle>
-              <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-x-12">
-                <Metric label={t("kpi.orders")} size="responsive">
-                  {num(analytics.totalOrders)}
-                </Metric>
-                <Metric label={t("kpi.avgOrderValue")} size="responsive">
-                  {money(analytics.averageOrderValue)} <Unit>USD</Unit>
-                </Metric>
-                <Metric label={t("kpi.totalEvents")} size="responsive">
-                  {num(analytics.totalEvents)}
-                </Metric>
-                <Metric label={t("kpi.pastEvents")} size="responsive">
-                  {num(analytics.pastEvents)}
-                </Metric>
-                <Metric label={t("content.followers")} size="responsive">
-                  {num(analytics.followers)}
-                </Metric>
-                <Metric label={t("engagement.conversion")} size="responsive">
-                  {analytics.conversionRate}
-                  <Unit>%</Unit>
-                </Metric>
-                <Metric label={t("engagement.checkIn")} size="responsive">
-                  {analytics.checkInRate}
-                  <Unit>%</Unit>
-                </Metric>
-                <Metric label={t("engagement.refund")} size="responsive">
-                  {analytics.refundRate}
-                  <Unit>%</Unit>
-                </Metric>
-              </div>
-            </Reveal>
+        {/* More insights — post-design metrics, in the same visual language */}
+        <Reveal
+          as="section"
+          delay={0.46}
+          className="flex flex-col gap-10 border-t border-neutral-100 pt-16"
+        >
+          <SectionTitle>{t("more.title")}</SectionTitle>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-x-12">
+            <Metric label={t("kpi.orders")} size="responsive">
+              {num(analytics.totalOrders)}
+            </Metric>
+            <Metric label={t("kpi.avgOrderValue")} size="responsive">
+              {money(analytics.averageOrderValue)} <Unit>USD</Unit>
+            </Metric>
+            <Metric label={t("kpi.totalEvents")} size="responsive">
+              {num(analytics.totalEvents)}
+            </Metric>
+            <Metric label={t("kpi.pastEvents")} size="responsive">
+              {num(analytics.pastEvents)}
+            </Metric>
+            <Metric label={t("content.followers")} size="responsive">
+              {num(analytics.followers)}
+            </Metric>
+            <Metric label={t("engagement.conversion")} size="responsive">
+              {analytics.conversionRate}
+              <Unit>%</Unit>
+            </Metric>
+            <Metric label={t("engagement.checkIn")} size="responsive">
+              {analytics.checkInRate}
+              <Unit>%</Unit>
+            </Metric>
+            <Metric label={t("engagement.refund")} size="responsive">
+              {analytics.refundRate}
+              <Unit>%</Unit>
+            </Metric>
+          </div>
+        </Reveal>
 
-            <Reveal as="section" delay={0.53} className="flex flex-col gap-10">
-              <PanelTitle>{t("chart.monthly")}</PanelTitle>
-              <RevenueTicketsChart
-                revenueByMonth={analytics.revenueByMonth}
-                ticketsByMonth={analytics.ticketsByMonth}
-              />
-            </Reveal>
+        <Reveal as="section" delay={0.53} className="flex flex-col gap-10">
+          <PanelTitle>{t("chart.monthly")}</PanelTitle>
+          <RevenueTicketsChart
+            revenueByMonth={analytics.revenueByMonth}
+            ticketsByMonth={analytics.ticketsByMonth}
+          />
+        </Reveal>
 
-            <Reveal
-              as="section"
-              delay={0.55}
-              className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-neutral-100 border-y border-neutral-100"
-            >
-              <div className="py-10 lg:pr-[2.5rem]">
-                <DonutChart
-                  title={t("audience.guestVsRegistered")}
-                  items={guestVsRegisteredItems}
-                />
-              </div>
-              <div className="py-10 lg:pl-[2.5rem]">
-                <DonutChart
-                  title={t("audience.paymentProviders")}
-                  items={paymentProviderItems}
-                />
-              </div>
-            </Reveal>
+        <Reveal
+          as="section"
+          delay={0.55}
+          className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-neutral-100 border-y border-neutral-100"
+        >
+          <div className="py-10 lg:pr-[2.5rem]">
+            <DonutChart
+              title={t("audience.guestVsRegistered")}
+              items={guestVsRegisteredItems}
+            />
+          </div>
+          <div className="py-10 lg:pl-[2.5rem]">
+            <DonutChart
+              title={t("audience.paymentProviders")}
+              items={paymentProviderItems}
+            />
+          </div>
+        </Reveal>
 
-            <Reveal
-              as="section"
-              delay={0.55}
-              className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-neutral-100"
-            >
-              <div className="flex flex-col gap-8 pb-10 lg:pr-[2.5rem] min-w-0">
-                <PanelTitle>{t("more.topByViews")}</PanelTitle>
-                {topEventsByViewsRows.length > 0 ? (
-                  <BarList rows={topEventsByViewsRows} truncateLabels />
-                ) : (
-                  <span className="font-sans text-[1.4rem] text-neutral-500">
-                    {t("noActivity")}
-                  </span>
-                )}
-              </div>
-              <div className="flex flex-col gap-8 pt-10 lg:pt-0 lg:pl-[2.5rem] min-w-0">
-                <PanelTitle>{t("reviews.title")}</PanelTitle>
-                <StarRatingChart
-                  distribution={analytics.reviewDistribution}
-                  average={analytics.average}
-                  total={analytics.totalReviews}
-                />
-              </div>
-            </Reveal>
-          </>
-        )}
+        <Reveal
+          as="section"
+          delay={0.55}
+          className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-neutral-100"
+        >
+          <div className="flex flex-col gap-8 pb-10 lg:pr-[2.5rem] min-w-0">
+            <PanelTitle>{t("more.topByViews")}</PanelTitle>
+            {topEventsByViewsRows.length > 0 ? (
+              <BarList rows={topEventsByViewsRows} truncateLabels />
+            ) : (
+              <span className="font-sans text-[1.4rem] text-neutral-500">
+                {t("noActivity")}
+              </span>
+            )}
+          </div>
+          <div className="flex flex-col gap-8 pt-10 lg:pt-0 lg:pl-[2.5rem] min-w-0">
+            <PanelTitle>{t("reviews.title")}</PanelTitle>
+            <StarRatingChart
+              distribution={analytics.reviewDistribution}
+              average={analytics.average}
+              total={analytics.totalReviews}
+            />
+          </div>
+        </Reveal>
       </div>
     </OrganizerLayout>
   );

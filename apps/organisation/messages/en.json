@@ -198,7 +198,8 @@
         "email": "Email Address",
         "organisation_name": "Organization Name",
         "password": "Create Password",
-        "confirm": "Confirm Password"
+        "confirm": "Confirm Password",
+        "phone": "WhatsApp number"
       },
       "errors": {
         "password_length": "Password must be at least 8 characters long",
@@ -215,7 +216,8 @@
         "characters": "At least 8 characters",
         "capital": "At least one capital letter",
         "special": "At least one special character",
-        "number": "At least one number"
+        "number": "At least one number",
+        "phone": "This number is not complete. Outside Haiti, start with the country code, like +1."
       },
       "cta": {
         "submit": "Create account",
@@ -724,7 +726,6 @@
       "events": "Activities",
       "finance": "Finance",
       "verified": "Verified organisation",
-      "upgrade": "Upgrade membership",
       "collapse": "Collapse menu",
       "expand": "Expand menu"
     },
@@ -738,14 +739,11 @@
     "noAccess": "Unfortunately, you don't currently have access to that page. It may be restricted to certain members of the organization. If you believe you should have access, I recommend reaching out to the appropriate team for assistance.",
     "parameterMissing": "This page cannot be displayed because some required information is missing to render the view. Please verify your data and try again.",
     "back": "Go back",
-    "fetchFailedError": "We couldn’t retrieve the requested data at the moment. Please check your internet connection and try again. If the error persit, reach out",
-    "proFeature": "This is a Pro feature"
+    "fetchFailedError": "We couldn’t retrieve the requested data at the moment. Please check your internet connection and try again. If the error persit, reach out"
   },
   "Analytics": {
     "title": "Activity Overview",
     "description": "Track your success with detailed analytics and trends",
-    "upgrade": "Upgrade membership",
-    "upgradeAlert": "You are currently on the Free plan, which includes only basic analytics. To see more detailed analytics, please upgrade your membership.",
     "noActivity": "No Activity",
     "revenue": "Total Revenue",
     "sold": "Tickets Sold",
@@ -1725,7 +1723,6 @@
         "attendees_hint": "Excel (.xlsx)",
         "report": "Activity report",
         "report_hint": "PDF",
-        "report_locked": "Available on paid plans",
         "download": "Download file",
         "preparing": "Preparing…",
         "none": "Choose at least one file.",
@@ -1760,7 +1757,6 @@
         "resend_ticket_daily": "This ticket was already resent 3 times today. Try again tomorrow.",
         "resend_org_daily": "Your organisation reached today’s resend limit. Try again in {hours} h."
       },
-      "create_ticket_upgrade": "Adding ticket classes is available on Pro.",
       "multi_match": "Multi-match ticket",
       "sold_multi_match": "+{count, plural, one {# multi-match ticket} other {# multi-match tickets}}",
       "order_print": "Order printed tickets",
@@ -1836,8 +1832,6 @@
       "basic": "Basic Details",
       "category_search": "Search for category",
       "no_result": "They is no result for the keyword ",
-      "proFeature": "Private activity creation is part of our Pro+ membership. With Pro+ you can keep your activities fully private, giving you greater control over how you manage and share them. Upgrading also gives you access to the full set of advanced features, including more detailed analytics and higher limits.",
-      "upgrade": "Upgrade membership",
       "tagTip": {
         "title": "Tip",
         "description": "Hashtags help people discover your activity more easily. By adding relevant hashtags, you make it easier for users to find your event when they search or explore similar activities on the platform. Choose keywords that describe your event, theme, location, or audience (for example: #networking, #concert, #haiti)"
@@ -2181,8 +2175,7 @@
             "warning": "To create a Google Meet event, sign in with your Google account. We only ask for permission to create Meet meetings and manage who can join them, never your calendar, mail or files. Each buyer is let in with the email they use on Ticketwaze, so they join without waiting to be admitted. If you disconnect later, new buyers can no longer be added to your Google Meet events.",
             "reconnectNeeded": "Sign in with Google again to continue.",
             "reconnectBody": "Your Google connection needs to be renewed with the Meet permission. Sign in with Google again to continue."
-          },
-          "upgrade": "Upgrade"
+          }
         },
         "event": {
           "title": "Event",
@@ -2354,7 +2347,7 @@
         "tags_tip": "Tags help buyers find your product. Use the words someone would search for.",
         "file": "The file you are selling",
         "file_text": "Drag your file here or",
-        "file_tip": "One file per product. Zip it first if you are selling more than one. Your plan sets the size limit.",
+        "file_tip": "One file per product. Zip it first if you are selling more than one. 1 GB at most.",
         "file_remove": "Remove file",
         "uploading": "Uploading… {percent}%",
         "pricing": "Price",
@@ -2952,11 +2945,11 @@
         "description": "Head to Organisation Settings to customise your profile. Add your logo, a description, your website, and social links. A complete profile builds trust with your attendees."
       },
       "trial": {
-        "title": "Your 14-day Pro trial is active!",
-        "description": "To help you get the most out of Ticketwaze, we've unlocked a free 14-day Pro trial for your organisation. No credit card needed.",
-        "feature1": "14 days of full Pro access, completely free",
-        "feature2": "Advanced analytics to track sales & audience",
-        "feature3": "Up to 300 free tickets per activity & custom types"
+        "title": "Everything is included",
+        "description": "Every Ticketwaze feature is open to your organisation, with no subscription and no plan to choose.",
+        "feature1": "Promo codes, questions to buyers and rewards",
+        "feature2": "Advanced analytics to follow your sales and audience",
+        "feature3": "Several ticket types per activity"
       }
     }
   },
@@ -3040,7 +3033,6 @@
         "instagram": "Instagram handle",
         "twitter": "X (Twitter) handle",
         "social_links": "Social Links",
-        "social_links_premium": "Social links are only displayed on your public profile with a Premium membership.",
         "address": "Address",
         "about": "About the organization",
         "email": "Contact Email",
@@ -3076,7 +3068,7 @@
       "invited": "Invited",
       "you": "You",
       "more": "More",
-      "teamLimit": "Upgrade your membership to add more team members.",
+      "teamLimit": "Your team is full.",
       "edit": "Edit",
       "remove": "Remove",
       "remove_member": "Remove",
@@ -3247,157 +3239,6 @@
       "payment_update": "Payment Updates",
       "platform": "Platform Announcements",
       "error": "Couldn’t save your notification settings. Try again."
-    },
-    "subscriptions": {
-      "title": "Subscriptions",
-      "back": "Back",
-      "upgrade": "Upgrade membership",
-      "history": "Subscriptions history",
-      "soon": "Coming soon",
-      "plan_label": "Plan",
-      "started": "Started",
-      "expires": "Expires",
-      "elapsed": "used",
-      "day_left": "1 day left",
-      "days_left": "{count} days left",
-      "expires_today": "Expires today",
-      "trial_badge": "Trial",
-      "billed_via_stripe": "Billed via Stripe",
-      "billed_via_moncash": "Billed via Mon Cash",
-      "billed_via_natcash": "Billed via Natcash",
-      "billed_trial": "Free trial",
-      "trial_cta": "Start {days}-day free trial",
-      "trial_success": "Your {days}-day free trial is now active!",
-      "trial_error": "Failed to start trial. Please try again.",
-      "resubscribe": "Get a new plan",
-      "canceled_notice": "Your subscription is canceled. You still have access until {date}.",
-      "cancel_sub": "Cancel subscription",
-      "cancel_title": "Cancel subscription",
-      "cancel_warning": "Are you sure you want to cancel? You’ll keep access to your plan features until the end of the current period, then your account will revert to the Free plan.",
-      "cancel_confirm": "Yes, cancel subscription",
-      "cancel_back": "Keep my subscription",
-      "cancel_success": "Your subscription has been canceled.",
-      "cancel_error": "Failed to cancel. Please try again.",
-      "free_plan_desc": "Upgrade to get advanced features for your organisation.",
-      "description": "You haven’t subscribed to any membership plan yet. Once you activate a subscription, your history will appear here.",
-      "table": {
-        "id": "Transaction ID",
-        "tier": "Membership tier",
-        "amount": "Amount paid",
-        "status": "Transaction Status",
-        "date": "Date Purchased"
-      },
-      "drawer": {
-        "title": "Subscription details",
-        "plan": "Plan",
-        "billing_cycle": "Billing cycle",
-        "payment_method": "Payment method",
-        "amount_usd": "Amount paid",
-        "start_date": "Start date",
-        "end_date": "End date",
-        "subscription_id": "Subscription ID",
-        "stripe_id": "Stripe ID",
-        "trial_label": "Trial subscription",
-        "cancel_at_end": "Cancels at period end",
-        "monthly": "Monthly",
-        "yearly": "Annual",
-        "stripe": "Credit / Debit Card",
-        "moncash": "Mon Cash",
-        "natcash": "Natcash",
-        "close": "Close"
-      },
-      "free": {
-        "subtitle": "$0 / month",
-        "title": "Free",
-        "list": {
-          "1": "Basic analytics",
-          "2": "Up to 3 team members",
-          "3": "Up to 100 free tickets per activity",
-          "4": "Email support",
-          "5": "Free forever"
-        },
-        "cta": "Start now!",
-        "waitlist": "Join the waitlist!"
-      },
-      "pro": {
-        "subtitle": "$9.99 / MONTH",
-        "tag": "CURRENT",
-        "most": "MOST POPULAR",
-        "title": "Pro",
-        "list": {
-          "1": "All Free features +",
-          "2": "Up to 7 team members",
-          "3": "Up to 300 free tickets per activity",
-          "4": "Advanced analytics",
-          "5": "Private Activity",
-          "6": "Custom ticket types & discount codes",
-          "7": "Priority support"
-        },
-        "cta": "Get Started with pro!",
-        "waitlist": "Join the waitlist!"
-      },
-      "premium": {
-        "subtitle": "$19.99 / MONTH",
-        "title": "PREMIUM",
-        "verified": "This is a verified organisation",
-        "list": {
-          "1": "All Pro features +",
-          "2": "Up to 15 team members",
-          "3": "Unlimited free tickets",
-          "4": "AI powered analytics",
-          "5": "AI-powered activity creation",
-          "6": "Early access to new features",
-          "7": "Verified organisation badge"
-        },
-        "cta": "Talk to sales!",
-        "waitlist": "Join the waitlist!"
-      },
-      "payment": {
-        "step_plan": "Choose a plan",
-        "step_payment": "Payment",
-        "step_checkout": "Checkout",
-        "proceed": "Proceed",
-        "upgrade": "Upgrade",
-        "pay_moncash": "Pay with Moncash",
-        "pay_natcash": "Pay with Natcash",
-        "pay_card": "Pay with card",
-        "secured": "Your security matters to us. Every transaction is processed through encrypted channels and monitored in real time to prevent fraud and ensure your personal information remains protected. Our systems are supervised by trusted partners and comply with the highest industry standards for data and payment security.",
-        "title": "Payment method",
-        "subtitle": "Choose how you'd like to pay",
-        "billed_monthly": "Monthly",
-        "billed_yearly": "Yearly",
-        "billing_monthly": "Monthly",
-        "billing_yearly": "Yearly",
-        "billing_save": "10% off",
-        "billed_yearly_label": "Billed annually",
-        "back_plan": "Back to plans",
-        "back_payment": "Back to payment",
-        "moncash": "Mon Cash",
-        "moncash_desc": "Pay with your Mon Cash mobile wallet",
-        "moncash_enter": "Enter your Mon Cash number",
-        "phone": "Mon Cash phone number",
-        "card": "Credit / Debit Card",
-        "card_desc": "Secure payment via Stripe",
-        "proceed_stripe": "Continue to secure payment",
-        "confirm": "Confirm & pay",
-        "error": "Something went wrong. Please try again.",
-        "finalizing": "Finalizing your subscription...",
-        "success_title": "You're all set!",
-        "success_desc": "Your subscription has been activated. Enjoy all your new features.",
-        "success_back": "Go to my subscriptions",
-        "pending_title": "Payment pending",
-        "pending_desc": "Your payment is being processed. We'll activate your subscription as soon as it's confirmed.",
-        "error_title": "Something went wrong",
-        "error_desc": "We couldn't activate your subscription. Please try again or contact support.",
-        "error_retry": "Try again"
-      },
-      "billing": "Billing",
-      "ends": "Ends",
-      "status": {
-        "active": "Active",
-        "canceled": "Canceled",
-        "expired": "Expired"
-      }
     },
     "integrations": {
       "title": "Integrations",

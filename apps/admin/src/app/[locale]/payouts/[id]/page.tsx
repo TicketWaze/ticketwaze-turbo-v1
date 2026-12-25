@@ -23,11 +23,7 @@ export default async function PayoutRequestPage({
   const response = await request.json();
   return (
     <AdminLayout>
-      <PayoutRequestPageWrapper
-        request={response.request}
-        organisationTier={response.organisationTier}
-        organisationActiveSubscription={response.organisationActiveSubscription}
-      />
+      <PayoutRequestPageWrapper request={response.request} />
     </AdminLayout>
   );
 }

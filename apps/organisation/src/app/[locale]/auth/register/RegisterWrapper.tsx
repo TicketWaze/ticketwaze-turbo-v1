@@ -31,6 +31,7 @@ import {
 } from "@/components/auth/AuthParts";
 import TermsNote from "@/components/auth/TermsNote";
 import OtpCodeInput, { emptyOtp } from "@/components/auth/OtpCodeInput";
+import { isPhone } from "@/lib/phoneNumber";
 import mail from "@/assets/icons/mail-big.svg";
 
 // Figma "Organizers + Mobile" → Authentication → Sign up: role choice →
@@ -87,6 +88,7 @@ export default function RegisterWrapper() {
         .min(3, t("errors.organisation_name"))
         .max(30, t("errors.organisation_name")),
       email: z.email(t("errors.email")),
+      whatsappPhoneNumber: z.string().trim().refine(isPhone, t("errors.phone")),
       password: z
         .string()
         .min(8, t("errors.password_length"))
@@ -154,8 +156,7 @@ export default function RegisterWrapper() {
   async function handleVerifyOtp(entered?: string | React.SyntheticEvent) {
     // OtpCodeInput passes the code it just completed; the Verify button
     // passes its click event, so fall back to state then.
-    const code =
-      typeof entered === "string" ? entered : otp.join("");
+    const code = typeof entered === "string" ? entered : otp.join("");
     if (!saved || code.length < 6 || isVerifying) return;
     setIsVerifying(true);
     setOtpError("");
@@ -340,6 +341,17 @@ export default function RegisterWrapper() {
                         error={errors.email?.message}
                       >
                         {t("placeholders.email")}
+                      </Input>
+                    </AuthItem>
+                    <AuthItem>
+                      <Input
+                        {...register("whatsappPhoneNumber")}
+                        type="tel"
+                        autoComplete="tel"
+                        maxLength={24}
+                        error={errors.whatsappPhoneNumber?.message}
+                      >
+                        {t("placeholders.phone")}
                       </Input>
                     </AuthItem>
                     <AuthItem>

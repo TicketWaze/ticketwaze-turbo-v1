@@ -236,7 +236,9 @@ export default function EventPageDetails({
   const searchParams = useSearchParams();
   const returnedOrderId = searchParams.get("printOrder");
   const returnedStripeSession = searchParams.get("session_id");
-  const [printOrderOpen, setPrintOrderOpen] = useState(Boolean(returnedOrderId));
+  const [printOrderOpen, setPrintOrderOpen] = useState(
+    Boolean(returnedOrderId),
+  );
   const more = (
     <MoreComponent
       daysLeft={daysLeft}
@@ -263,11 +265,7 @@ export default function EventPageDetails({
   const createTicket = canCreateTicket && (
     <ButtonPill
       tone="primary"
-      onClick={() =>
-        membershipTier.customTicketTypes
-          ? router.push(`/events/show/${slug}/tickets/new`)
-          : toast.info(t("create_ticket_upgrade"))
-      }
+      onClick={() => router.push(`/events/show/${slug}/tickets/new`)}
     >
       {t("create_ticket")}
     </ButtonPill>

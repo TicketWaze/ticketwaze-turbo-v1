@@ -592,7 +592,7 @@
     "invited": "Invité",
     "you": "Vous",
     "more": "Plus",
-    "teamLimit": "Mettez à niveau votre abonnement pour ajouter plus de membres.",
+    "teamLimit": "Votre équipe est au complet.",
     "edit": "Modifier",
     "remove": "Supprimer",
     "remove_member": "Supprimer",
@@ -1323,23 +1323,6 @@
         "success": "Organisation vérifiée avec succès",
         "success_remove": "Vérification retirée avec succès",
         "error": "Échec de la mise à jour du statut de vérification"
-      },
-      "grant_subscription": {
-        "trigger": "Offrir un abonnement",
-        "title": "Offrir un abonnement gratuit",
-        "description": "Accordez à cette organisation un abonnement Pro ou Premium gratuit pour la période sélectionnée. Elle ne sera pas facturée. Tout abonnement gratuit existant sera remplacé.",
-        "tierLabel": "Forfait",
-        "tiers": {
-          "pro": "Pro",
-          "premium": "Premium"
-        },
-        "durationLabel": "Durée",
-        "days": "jours",
-        "year": "an",
-        "cancel": "Annuler",
-        "confirm": "Accorder l'abonnement",
-        "success": "Abonnement {plan} gratuit de {days} jours accordé",
-        "error": "Échec de l'attribution de l'abonnement"
       },
       "subscription": {
         "title": "Abonnement",

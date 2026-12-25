@@ -119,7 +119,8 @@
         "organisation_name": "Organisation Name",
         "organisation_email": "Organisation Email",
         "password": "Create Password",
-        "confirm": "Confirm Password"
+        "confirm": "Confirm Password",
+        "phone": "WhatsApp number"
       },
       "errors": {
         "characters": "At least 8 characters",
@@ -132,7 +133,8 @@
         "lastname_length": "Last name must be at least 2 characters",
         "firstname_validation": "First name must contain only letters, spaces, or hyphens",
         "lastname_validation": "Last name must contain only letters, spaces, or hyphens",
-        "email": "Email field cannot be blank"
+        "email": "Email field cannot be blank",
+        "phone": "This number is not complete. Outside Haiti, start with the country code, like +1."
       },
       "cta": {
         "submit": "Create account",

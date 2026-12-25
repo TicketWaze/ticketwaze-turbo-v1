@@ -1,8 +1,12 @@
 "use client";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Crown1, More, ShieldSecurity, Verify } from "iconsax-reactjs";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { More, ShieldSecurity, Verify } from "iconsax-reactjs";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import LoadingCircleSmall from "@/components/shared/LoadingCircleSmall";
 import { Link } from "@/i18n/navigation";
 import { usePermissions } from "@/hooks/usePermissions";
@@ -10,17 +14,16 @@ import { cn } from "@/lib/utils";
 import { SuspendDialog } from "./SuspendDialog";
 import { ReactivateDialog } from "./ReactivateDialog";
 import { VerifyDialog } from "./VerifyDialog";
-import { GrantSubscriptionDialog } from "./GrantSubscriptionDialog";
 
 const pill =
   "h-[4.4rem] px-3 sm:px-8 rounded-[10rem] text-[1.3rem] sm:text-[1.4rem] font-medium inline-flex items-center justify-center whitespace-nowrap cursor-pointer transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex-1 sm:flex-none min-w-0";
 
-type DialogKind = "suspend" | "reactivate" | "verify" | "grant";
+type DialogKind = "suspend" | "reactivate" | "verify";
 
 /**
  * Figma's profile header: "Suspend account" (outlined red) and "Edit profile"
  * (orange). While editing, the pair becomes Cancel / Save changes. The
- * post-design actions (complimentary subscription, verified badge, KYC) sit in
+ * post-design actions (verified badge, KYC) sit in
  * a ⋯ beside them. Dialogs are rendered here, not in the popover (see
  * lib/dialogControl.ts).
  */
@@ -65,7 +68,10 @@ export default function ProfileActions({
               type="button"
               onClick={onCancel}
               disabled={saving}
-              className={cn(pill, "border-2 border-neutral-200 text-neutral-700 hover:bg-neutral-50")}
+              className={cn(
+                pill,
+                "border-2 border-neutral-200 text-neutral-700 hover:bg-neutral-50",
+              )}
             >
               {t("edit.cancel")}
             </button>
@@ -73,7 +79,10 @@ export default function ProfileActions({
               type="button"
               onClick={onSave}
               disabled={saving}
-              className={cn(pill, "sm:min-w-[14rem] bg-primary-500 text-white hover:bg-primary-600")}
+              className={cn(
+                pill,
+                "sm:min-w-[14rem] bg-primary-500 text-white hover:bg-primary-600",
+              )}
             >
               {saving ? <LoadingCircleSmall /> : t("edit.save")}
             </button>
@@ -85,7 +94,10 @@ export default function ProfileActions({
                 <button
                   type="button"
                   onClick={() => setDialog("reactivate")}
-                  className={cn(pill, "border-2 border-success text-success bg-success/5 hover:bg-success/10")}
+                  className={cn(
+                    pill,
+                    "border-2 border-success text-success bg-success/5 hover:bg-success/10",
+                  )}
                 >
                   {t("reactivate.trigger")}
                 </button>
@@ -93,7 +105,10 @@ export default function ProfileActions({
                 <button
                   type="button"
                   onClick={() => setDialog("suspend")}
-                  className={cn(pill, "border-2 border-failure text-failure bg-failure/5 hover:bg-failure/10")}
+                  className={cn(
+                    pill,
+                    "border-2 border-failure text-failure bg-failure/5 hover:bg-failure/10",
+                  )}
                 >
                   {t("suspend.trigger")}
                 </button>
@@ -102,7 +117,10 @@ export default function ProfileActions({
               <button
                 type="button"
                 onClick={onEdit}
-                className={cn(pill, "bg-primary-500 text-white hover:bg-primary-600")}
+                className={cn(
+                  pill,
+                  "bg-primary-500 text-white hover:bg-primary-600",
+                )}
               >
                 {t("button.edit")}
               </button>
@@ -125,21 +143,12 @@ export default function ProfileActions({
                       className={item}
                       onClick={() => {
                         setMenuOpen(false);
-                        setDialog("grant");
-                      }}
-                    >
-                      {t("grant_subscription.trigger")}
-                      <Crown1 size="18" variant="Bulk" color="#2E3237" />
-                    </button>
-                    <button
-                      type="button"
-                      className={item}
-                      onClick={() => {
-                        setMenuOpen(false);
                         setDialog("verify");
                       }}
                     >
-                      {isVerified ? t("verify.trigger_remove") : t("verify.trigger")}
+                      {isVerified
+                        ? t("verify.trigger_remove")
+                        : t("verify.trigger")}
                       <Verify size="18" variant="Bulk" color="#2E3237" />
                     </button>
                   </>
@@ -160,14 +169,19 @@ export default function ProfileActions({
 
       {canEdit && (
         <>
-          <SuspendDialog organisationId={organisationId} {...control("suspend")} />
-          <ReactivateDialog organisationId={organisationId} {...control("reactivate")} />
+          <SuspendDialog
+            organisationId={organisationId}
+            {...control("suspend")}
+          />
+          <ReactivateDialog
+            organisationId={organisationId}
+            {...control("reactivate")}
+          />
           <VerifyDialog
             organisationId={organisationId}
             isVerified={isVerified}
             {...control("verify")}
           />
-          <GrantSubscriptionDialog organisationId={organisationId} {...control("grant")} />
         </>
       )}
     </>

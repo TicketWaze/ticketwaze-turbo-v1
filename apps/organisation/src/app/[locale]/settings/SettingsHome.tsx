@@ -5,7 +5,6 @@ import {
   CardPos,
   I24Support,
   Link21,
-  MoneySend,
   Notification,
   Profile2User,
   SecuritySafe,
@@ -19,7 +18,7 @@ import SwitchOrganisationMobile from "./SwitchOrganisationMobile";
 
 /**
  * Settings home (Figma 1809:15286, phone 2226:68956): Figma's six cards, then
- * Subscriptions, Integrations and Ticketwaze Pay (post-design). Phones add Help, Switch
+ * Integrations and Ticketwaze Pay (post-design). Phones add Help, Switch
  * organisation and Log out under the list.
  */
 export default function SettingsHome({ helpUrl }: { helpUrl: string }) {
@@ -38,11 +37,6 @@ export default function SettingsHome({ helpUrl }: { helpUrl: string }) {
       label: t("notification.title"),
       href: "/settings/notification",
       Icon: Notification,
-    },
-    {
-      label: t("subscriptions.title"),
-      href: "/settings/subscriptions",
-      Icon: MoneySend,
     },
     {
       label: t("integrations.title"),
