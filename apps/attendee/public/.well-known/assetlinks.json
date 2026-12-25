@@ -22,5 +22,17 @@
         "B6:3C:0C:D9:E2:D7:50:C2:FF:BC:B4:CD:CB:06:C7:A9:61:24:5C:AC:B8:F0:77:00:EF:74:C9:A1:89:BF:31:BF"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ticketwaze.preview",
+      "sha256_cert_fingerprints": [
+        "36:EB:26:12:68:2B:2B:E6:2D:28:49:F8:85:1D:5A:53:A2:81:C7:62:D8:F4:B9:F1:11:61:10:85:1B:7D:09:46"
+      ]
+    }
   }
 ]
