@@ -48,6 +48,9 @@ const TOKEN =
   (onStaging ? STAGING_TOKEN : undefined);
 const HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com";
 
+/** Whether there is anything to ask the visitor's consent for. */
+export const isProductAnalyticsOn = (): boolean => Boolean(TOKEN);
+
 let client: PostHog | null = null;
 let loading: Promise<void> | null = null;
 // Null until the page has read the visitor's choice.

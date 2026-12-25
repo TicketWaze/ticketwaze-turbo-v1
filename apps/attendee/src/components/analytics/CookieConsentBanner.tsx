@@ -1,5 +1,6 @@
 "use client";
 
+import { isProductAnalyticsOn } from "@ticketwaze/product-analytics";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ButtonPrimary, ButtonNeutral } from "@/components/shared/buttons";
@@ -23,7 +24,9 @@ export function CookieConsentBanner() {
   useEffect(() => setMounted(true), []);
 
   // Nothing to consent to when analytics is disabled (dev / no real ID).
-  if (!mounted || !isAnalyticsEnabled() || consent !== "unknown") return null;
+  // Either tool is a reason to ask: without a choice, neither ever starts.
+  const asks = isAnalyticsEnabled() || isProductAnalyticsOn();
+  if (!mounted || !asks || consent !== "unknown") return null;
 
   return (
     <div
