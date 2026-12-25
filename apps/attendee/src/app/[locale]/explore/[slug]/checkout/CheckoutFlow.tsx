@@ -1,5 +1,5 @@
 "use client";
-import { track } from "@ticketwaze/product-analytics";
+import { track, visitorHeader } from "@ticketwaze/product-analytics";
 import { aboutActivity } from "@/lib/aboutActivity";
 import { motion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -604,6 +604,7 @@ export default function CheckoutFlow({
             "Content-Type": "application/json",
             "X-Idempotency-Key": idempotencyKey.current,
             ...reductionHeaders,
+            ...visitorHeader(),
           },
           body: JSON.stringify({ guest: guestInfo, tickets }),
         },
@@ -628,6 +629,7 @@ export default function CheckoutFlow({
           "Content-Type": "application/json",
           "X-Idempotency-Key": idempotencyKey.current,
           ...reductionHeaders,
+          ...visitorHeader(),
         },
         body: JSON.stringify(validAttendees),
       },
@@ -675,6 +677,7 @@ export default function CheckoutFlow({
           Authorization: `Bearer ${accessToken}`,
           "Content-Type": "application/json",
           ...reductionHeaders,
+          ...visitorHeader(),
         },
         body: JSON.stringify(validAttendees),
       },
@@ -702,6 +705,7 @@ export default function CheckoutFlow({
           "Content-Type": "application/json",
           "X-Idempotency-Key": idempotencyKey.current,
           ...reductionHeaders,
+          ...visitorHeader(),
         },
         body: JSON.stringify(validAttendees),
       },
@@ -904,7 +908,8 @@ export default function CheckoutFlow({
 
   // The button finishes the checkout on the payment step and, for a free claim,
   // on whichever step comes last.
-  const finishesCheckout = step === "payment" || (selectionIsFree && isLastStep);
+  const finishesCheckout =
+    step === "payment" || (selectionIsFree && isLastStep);
   const footerButtonText = finishesCheckout
     ? selectionIsFree
       ? t("summary.confirm_free")

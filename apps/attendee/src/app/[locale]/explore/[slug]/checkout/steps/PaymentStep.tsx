@@ -1,4 +1,5 @@
 "use client";
+import { useOpenMethods } from "@/lib/useOpenMethods";
 import { motion } from "framer-motion";
 import {
   ArrowRight2,
@@ -47,6 +48,7 @@ export default function PaymentStep({
   reductions,
 }: Props) {
   const t = useTranslations("Checkout");
+  const open = useOpenMethods();
 
   const optionClass = (type: PaymentType) =>
     `flex items-center justify-between cursor-pointer p-[15px] rounded-[15px] border transition-all ease-in-out duration-300 ${
@@ -83,7 +85,8 @@ export default function PaymentStep({
             )}
 
             <button
-              className={optionClass("moncash")}
+              className={`${optionClass("moncash")} disabled:opacity-50 disabled:cursor-not-allowed`}
+              disabled={!open.moncash}
               onClick={() => onSelectPayment("moncash")}
             >
               <div className="flex items-center gap-4">
@@ -92,12 +95,19 @@ export default function PaymentStep({
                   {t("payment.moncash")}
                 </span>
               </div>
-              <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />
+              {open.moncash ? (
+                <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />
+              ) : (
+                <span className="text-[1.3rem] text-neutral-500">
+                  {t("payment.paused")}
+                </span>
+              )}
             </button>
 
             {NATCASH_ENABLED && (
               <button
-                className={optionClass("natcash")}
+                className={`${optionClass("natcash")} disabled:opacity-50 disabled:cursor-not-allowed`}
+                disabled={!open.natcash}
                 onClick={() => onSelectPayment("natcash")}
               >
                 <div className="flex items-center gap-4">
@@ -111,7 +121,13 @@ export default function PaymentStep({
                     {t("payment.natcash")}
                   </span>
                 </div>
-                <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />
+                {open.natcash ? (
+                  <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />
+                ) : (
+                  <span className="text-[1.3rem] text-neutral-500">
+                    {t("payment.paused")}
+                  </span>
+                )}
               </button>
             )}
 

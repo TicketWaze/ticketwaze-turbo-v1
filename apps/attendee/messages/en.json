@@ -1109,7 +1109,8 @@
         "name": "Card Name",
         "expiry": "Expiry",
         "number": "Card number"
-      }
+      },
+      "paused": "Unavailable right now"
     },
     "summary": {
       "title": "Order Summary",

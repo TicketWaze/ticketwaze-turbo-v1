@@ -190,6 +190,18 @@ export function trackPage(): void {
   tell((posthog) => posthog.capture("$pageview"));
 }
 
+/**
+ * Sent with a payment, which ends in a request of the provider's: the API can
+ * then tie the purchase to the visit. "none" is an answer too: this visitor
+ * refused, and what they buy is counted as anybody's.
+ */
+export function visitorHeader(): Record<string, string> {
+  if (!TOKEN) return {};
+  if (allowed === true && client)
+    return { "X-Analytics-Id": client.get_distinct_id() };
+  return allowed === true ? {} : { "X-Analytics-Id": "none" };
+}
+
 /** Whose events the next ones are. Null is a visitor who is not signed in. */
 export function trackPerson(userId: string | null): void {
   tell((posthog) => {

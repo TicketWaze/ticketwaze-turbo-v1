@@ -1,4 +1,5 @@
 "use client";
+import { useOpenMethods } from "@/lib/useOpenMethods";
 import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSession } from "next-auth/react";
@@ -10,11 +11,23 @@ import {
   EmbeddedCheckout,
   EmbeddedCheckoutProvider,
 } from "@stripe/react-stripe-js";
-import { ArrowRight2, Card, Wallet2, MoneyRecive, DocumentDownload, Gallery, CloseCircle } from "iconsax-reactjs";
+import {
+  ArrowRight2,
+  Card,
+  Wallet2,
+  MoneyRecive,
+  DocumentDownload,
+  Gallery,
+  CloseCircle,
+} from "iconsax-reactjs";
 import { Event } from "@ticketwaze/typescript-config";
 import { formatMoney } from "@ticketwaze/currency";
 import { Dialog } from "@/components/ui/dialog";
-import { DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import ModalShell from "@/components/shared/ModalShell";
 import { ButtonNeutral, ButtonPrimary } from "@/components/shared/buttons";
 import { Input, TextArea } from "@/components/shared/Inputs";
@@ -100,6 +113,7 @@ export default function PrintOrderDialog({
   paymentFailed?: boolean;
 }) {
   const t = useTranslations("Events.single_event.print_order");
+  const methods = useOpenMethods();
   const locale = useLocale();
   const { data: session } = useSession();
   const organisationId = session?.activeOrganisation?.organisationId ?? "";
@@ -153,7 +167,8 @@ export default function PrintOrderDialog({
       setOrders(data.orders);
       setEligible(Boolean(data.eligible));
       setBlockedReason(data.blockedReason ?? null);
-      if (typeof data.unitPriceHtg === "number") setUnitPrice(data.unitPriceHtg);
+      if (typeof data.unitPriceHtg === "number")
+        setUnitPrice(data.unitPriceHtg);
     } catch {
       setOrders([]);
     }
@@ -184,7 +199,12 @@ export default function PrintOrderDialog({
     Boolean(focusOrderId && stripeSessionId),
   );
   useEffect(() => {
-    if (!open || !focusOrderId || !stripeSessionId || !session?.user.accessToken)
+    if (
+      !open ||
+      !focusOrderId ||
+      !stripeSessionId ||
+      !session?.user.accessToken
+    )
       return;
     let stop = false;
     (async () => {
@@ -293,11 +313,15 @@ export default function PrintOrderDialog({
         const data = await res.json().catch(() => null);
         if (!res.ok || !data?.url) throw new Error(data?.message);
         setDesignImages((current) =>
-          current.length < MAX_DESIGN_IMAGES ? [...current, data.url as string] : current,
+          current.length < MAX_DESIGN_IMAGES
+            ? [...current, data.url as string]
+            : current,
         );
       }
     } catch (error) {
-      toast.error(error instanceof Error && error.message ? error.message : t("error"));
+      toast.error(
+        error instanceof Error && error.message ? error.message : t("error"),
+      );
     } finally {
       setUploading(false);
     }
@@ -314,9 +338,7 @@ export default function PrintOrderDialog({
           kind,
           eventTicketTypeId: ticketTypeId,
           quantity: qty,
-          ...(kind === "custom"
-            ? { brief: brief.trim(), designImages }
-            : {}),
+          ...(kind === "custom" ? { brief: brief.trim(), designImages } : {}),
           delivery: {
             name: name.trim(),
             address: address.trim(),
@@ -337,7 +359,9 @@ export default function PrintOrderDialog({
         setTab("orders");
       }
     } catch (error) {
-      toast.error(error instanceof Error && error.message ? error.message : t("error"));
+      toast.error(
+        error instanceof Error && error.message ? error.message : t("error"),
+      );
     } finally {
       setBusy(null);
     }
@@ -395,7 +419,9 @@ export default function PrintOrderDialog({
       if (data.status !== "success") throw new Error(data.message);
       await load();
     } catch (error) {
-      toast.error(error instanceof Error && error.message ? error.message : t("error"));
+      toast.error(
+        error instanceof Error && error.message ? error.message : t("error"),
+      );
     } finally {
       setBusy(null);
     }
@@ -424,7 +450,7 @@ export default function PrintOrderDialog({
             <button
               type="button"
               className={optionClass(false)}
-              disabled={busy !== null}
+              disabled={busy !== null || !methods.moncash}
               onClick={() => pay("moncash")}
             >
               <span className="flex items-center gap-[1.2rem]">
@@ -433,13 +459,21 @@ export default function PrintOrderDialog({
                   {t("pay_moncash")}
                 </span>
               </span>
-              {busy === "moncash" ? <LoadingCircleSmall /> : <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />}
+              {busy === "moncash" ? (
+                <LoadingCircleSmall />
+              ) : methods.moncash ? (
+                <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />
+              ) : (
+                <span className="text-[1.3rem] text-neutral-500">
+                  {t("pay_paused")}
+                </span>
+              )}
             </button>
             {NATCASH_ENABLED && (
               <button
                 type="button"
                 className={optionClass(false)}
-                disabled={busy !== null}
+                disabled={busy !== null || !methods.natcash}
                 onClick={() => pay("natcash")}
               >
                 <span className="flex items-center gap-[1.2rem]">
@@ -448,7 +482,15 @@ export default function PrintOrderDialog({
                     {t("pay_natcash")}
                   </span>
                 </span>
-                {busy === "natcash" ? <LoadingCircleSmall /> : <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />}
+                {busy === "natcash" ? (
+                  <LoadingCircleSmall />
+                ) : methods.natcash ? (
+                  <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />
+                ) : (
+                  <span className="text-[1.3rem] text-neutral-500">
+                    {t("pay_paused")}
+                  </span>
+                )}
               </button>
             )}
             <button
@@ -463,7 +505,11 @@ export default function PrintOrderDialog({
                   {t("pay_card")}
                 </span>
               </span>
-              {busy === "stripe" ? <LoadingCircleSmall /> : <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />}
+              {busy === "stripe" ? (
+                <LoadingCircleSmall />
+              ) : (
+                <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />
+              )}
             </button>
             <button
               type="button"
@@ -472,12 +518,21 @@ export default function PrintOrderDialog({
               onClick={() => pay("cash")}
             >
               <span className="flex items-center gap-[1.2rem]">
-                <MoneyRecive size="26" variant="Bulk" color="#E45B00" aria-hidden />
+                <MoneyRecive
+                  size="26"
+                  variant="Bulk"
+                  color="#E45B00"
+                  aria-hidden
+                />
                 <span className="font-medium text-[1.5rem] leading-8 text-deep-100">
                   {t("pay_cash")}
                 </span>
               </span>
-              {busy === "cash" ? <LoadingCircleSmall /> : <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />}
+              {busy === "cash" ? (
+                <LoadingCircleSmall />
+              ) : (
+                <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />
+              )}
             </button>
             <button
               type="button"
@@ -491,7 +546,11 @@ export default function PrintOrderDialog({
                   {t("pay_balance")}
                 </span>
               </span>
-              {busy === "balance" ? <LoadingCircleSmall /> : <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />}
+              {busy === "balance" ? (
+                <LoadingCircleSmall />
+              ) : (
+                <ArrowRight2 size="20" color="#0d0d0d" variant="Bulk" />
+              )}
             </button>
             <ButtonNeutral
               type="button"
@@ -544,7 +603,9 @@ export default function PrintOrderDialog({
               onClick={() => setTab(value)}
               className={cn(
                 "flex-1 py-[8px] rounded-full text-[1.4rem] font-medium transition-colors cursor-pointer",
-                tab === value ? "bg-white text-black shadow-sm" : "text-neutral-500",
+                tab === value
+                  ? "bg-white text-black shadow-sm"
+                  : "text-neutral-500",
               )}
             >
               {label}
@@ -566,7 +627,11 @@ export default function PrintOrderDialog({
               </span>
               {(
                 [
-                  ["basic", t("basic"), t("basic_hint", { price: money(unitPrice) })],
+                  [
+                    "basic",
+                    t("basic"),
+                    t("basic_hint", { price: money(unitPrice) }),
+                  ],
                   ["custom", t("custom"), t("custom_hint")],
                 ] as const
               ).map(([value, label, hint]) => (
@@ -596,7 +661,9 @@ export default function PrintOrderDialog({
                 <button
                   key={tier.eventTicketTypeId}
                   type="button"
-                  className={optionClass(tier.eventTicketTypeId === ticketTypeId)}
+                  className={optionClass(
+                    tier.eventTicketTypeId === ticketTypeId,
+                  )}
                   onClick={() => setTicketTypeId(tier.eventTicketTypeId)}
                 >
                   <span className="font-medium text-[1.5rem] text-deep-100">
@@ -604,7 +671,9 @@ export default function PrintOrderDialog({
                   </span>
                   <span className="text-[1.4rem] text-neutral-600">
                     {formatMoney(
-                      event.currency === "USD" ? tier.usdPrice : tier.ticketTypePrice,
+                      event.currency === "USD"
+                        ? tier.usdPrice
+                        : tier.ticketTypePrice,
                       event.currency === "USD" ? "USD" : "HTG",
                       locale,
                     )}
@@ -621,7 +690,11 @@ export default function PrintOrderDialog({
                 max={MAX_QUANTITY}
                 value={quantity}
                 onChange={(e) => setQuantity(e.target.value)}
-                error={qtyValid ? undefined : t("quantity_error", { max: MAX_QUANTITY })}
+                error={
+                  qtyValid
+                    ? undefined
+                    : t("quantity_error", { max: MAX_QUANTITY })
+                }
               >
                 {t("quantity")}
               </Input>
@@ -642,7 +715,12 @@ export default function PrintOrderDialog({
                 {busy === "preview" ? (
                   <LoadingCircleSmall />
                 ) : (
-                  <DocumentDownload size="18" variant="Bulk" color="#E45B00" aria-hidden />
+                  <DocumentDownload
+                    size="18"
+                    variant="Bulk"
+                    color="#E45B00"
+                    aria-hidden
+                  />
                 )}
                 {t("preview")}
               </button>
@@ -673,16 +751,26 @@ export default function PrintOrderDialog({
                         className="relative w-[9rem] h-[9rem] rounded-[1.2rem] overflow-hidden bg-neutral-100"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={url} alt="" className="w-full h-full object-cover" />
+                        <img
+                          src={url}
+                          alt=""
+                          className="w-full h-full object-cover"
+                        />
                         <button
                           type="button"
                           aria-label={t("design_remove")}
                           onClick={() =>
-                            setDesignImages((current) => current.filter((u) => u !== url))
+                            setDesignImages((current) =>
+                              current.filter((u) => u !== url),
+                            )
                           }
                           className="absolute top-[0.4rem] right-[0.4rem] cursor-pointer rounded-full bg-white"
                         >
-                          <CloseCircle size="20" variant="Bold" color="#E53935" />
+                          <CloseCircle
+                            size="20"
+                            variant="Bold"
+                            color="#E53935"
+                          />
                         </button>
                       </div>
                     ))}
@@ -696,7 +784,12 @@ export default function PrintOrderDialog({
                         {uploading ? (
                           <LoadingCircleSmall />
                         ) : (
-                          <Gallery size="22" variant="Bulk" color="#E45B00" aria-hidden />
+                          <Gallery
+                            size="22"
+                            variant="Bulk"
+                            color="#E45B00"
+                            aria-hidden
+                          />
                         )}
                         {t("design_add")}
                         <input
@@ -721,16 +814,32 @@ export default function PrintOrderDialog({
               <span className="font-medium text-[1.5rem] text-deep-100 pb-[0.5rem]">
                 {t("delivery")}
               </span>
-              <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={120}>
+              <Input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                maxLength={120}
+              >
                 {t("delivery_name")}
               </Input>
-              <Input value={address} onChange={(e) => setAddress(e.target.value)} maxLength={200}>
+              <Input
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                maxLength={200}
+              >
                 {t("delivery_address")}
               </Input>
-              <Input value={city} onChange={(e) => setCity(e.target.value)} maxLength={80}>
+              <Input
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                maxLength={80}
+              >
                 {t("delivery_city")}
               </Input>
-              <Input value={country} onChange={(e) => setCountry(e.target.value)} maxLength={80}>
+              <Input
+                value={country}
+                onChange={(e) => setCountry(e.target.value)}
+                maxLength={80}
+              >
                 {t("delivery_country")}
               </Input>
               <Input
@@ -828,14 +937,14 @@ export default function PrintOrderDialog({
                         )}
                       {order.status === "awaiting_payment" &&
                         !(confirming && order.orderId === focusOrderId) && (
-                        <button
-                          type="button"
-                          onClick={() => setPaying(order)}
-                          className="text-[1.3rem] font-medium text-primary-500 cursor-pointer"
-                        >
-                          {t("pay_now")}
-                        </button>
-                      )}
+                          <button
+                            type="button"
+                            onClick={() => setPaying(order)}
+                            className="text-[1.3rem] font-medium text-primary-500 cursor-pointer"
+                          >
+                            {t("pay_now")}
+                          </button>
+                        )}
                       <button
                         type="button"
                         disabled={busy !== null}
