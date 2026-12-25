@@ -34,7 +34,18 @@ export type AnalyticsEvents = {
   };
 };
 
-const TOKEN = process.env.NEXT_PUBLIC_POSTHOG_TOKEN;
+/**
+ * PostHog's project token only allows sending events, and is made to be public:
+ * every page that sends one shows it. The staging sites have it by default;
+ * production sends nothing until NEXT_PUBLIC_POSTHOG_TOKEN is set.
+ */
+const STAGING_TOKEN = "phc_CRN67EVcwJRpU3r4bJsarmgTcx27bD6ZBQHe6CFWYDsE";
+const onStaging =
+  typeof window !== "undefined" &&
+  /(^|[.-])staging[.-].*ticketwaze\.com$/.test(window.location.hostname);
+const TOKEN =
+  process.env.NEXT_PUBLIC_POSTHOG_TOKEN ||
+  (onStaging ? STAGING_TOKEN : undefined);
 const HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com";
 
 let client: PostHog | null = null;
