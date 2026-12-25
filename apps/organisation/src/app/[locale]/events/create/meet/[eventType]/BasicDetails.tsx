@@ -17,6 +17,7 @@ import { Input } from "@/components/shared/Inputs";
 import { KeyboardEvent, ChangeEvent } from "react";
 import { CloseCircle, TickCircle, Warning2 } from "iconsax-reactjs";
 import type { EventNameAvailability } from "@/hooks/useEventNameAvailability";
+import CategoryItems from "@/components/create/CategoryItems";
 import RichTextEditor from "@/components/shared/RichTextEditor";
 import UploadDocument from "@/assets/icons/document-upload.svg";
 import ToggleIcon from "@/components/shared/ToggleIcon";
@@ -25,7 +26,6 @@ import type useEventDocumentField from "@/hooks/useEventDocumentField";
 import {
   Select,
   SelectContent,
-  SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
@@ -79,7 +79,6 @@ export default function BasicDetails({
   categoryError,
 }: Props) {
   const t = useTranslations("Events.create_event");
-  const tCategory = useTranslations("Events.create_event.list.inPerson");
   const nameLength = (useWatch({ control, name: "eventName" }) ?? "").length;
 
   const [tags, setTags] = useState<string[]>(getValues("activityTags"));
@@ -154,11 +153,7 @@ export default function BasicDetails({
                 <SelectValue placeholder={t("category_placeholder")} />
               </SelectTrigger>
               <SelectContent>
-                {categories.map((c) => (
-                  <SelectItem key={c} value={c} className="text-[1.4rem] text-deep-100">
-                    {tCategory(`categories.${c}.title`)}
-                  </SelectItem>
-                ))}
+                <CategoryItems categories={categories} />
               </SelectContent>
             </Select>
             {categoryError && (

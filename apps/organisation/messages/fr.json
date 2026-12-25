@@ -1918,7 +1918,216 @@
             "tournament": {
               "title": "Sport",
               "value": "sport"
+            },
+            "konpa": {
+              "title": "Konpa",
+              "value": "konpa"
+            },
+            "rap": {
+              "title": "Rap et trap",
+              "value": "rap"
+            },
+            "rara": {
+              "title": "Rara",
+              "value": "rara"
+            },
+            "twoubadou": {
+              "title": "Troubadour",
+              "value": "twoubadou"
+            },
+            "racine": {
+              "title": "Musique racine",
+              "value": "racine"
+            },
+            "gospel": {
+              "title": "Gospel",
+              "value": "gospel"
+            },
+            "jazz": {
+              "title": "Jazz",
+              "value": "jazz"
+            },
+            "reggae": {
+              "title": "Reggae et dancehall",
+              "value": "reggae"
+            },
+            "afrobeats": {
+              "title": "Afrobeats",
+              "value": "afrobeats"
+            },
+            "electro": {
+              "title": "DJ et électro",
+              "value": "electro"
+            },
+            "classical": {
+              "title": "Musique classique",
+              "value": "classical"
+            },
+            "carnival": {
+              "title": "Carnaval",
+              "value": "carnival"
+            },
+            "party": {
+              "title": "Soirée",
+              "value": "party"
+            },
+            "beach_party": {
+              "title": "Fête à la plage",
+              "value": "beach_party"
+            },
+            "country_fair": {
+              "title": "Fête champêtre",
+              "value": "country_fair"
+            },
+            "dance": {
+              "title": "Danse",
+              "value": "dance"
+            },
+            "cinema": {
+              "title": "Cinéma",
+              "value": "cinema"
+            },
+            "poetry": {
+              "title": "Poésie et slam",
+              "value": "poetry"
+            },
+            "fashion": {
+              "title": "Mode",
+              "value": "fashion"
+            },
+            "football": {
+              "title": "Football",
+              "value": "football"
+            },
+            "basketball": {
+              "title": "Basket",
+              "value": "basketball"
+            },
+            "volleyball": {
+              "title": "Volley",
+              "value": "volleyball"
+            },
+            "running": {
+              "title": "Course à pied",
+              "value": "running"
+            },
+            "cycling": {
+              "title": "Vélo",
+              "value": "cycling"
+            },
+            "martial_arts": {
+              "title": "Arts martiaux",
+              "value": "martial_arts"
+            },
+            "fitness": {
+              "title": "Fitness et yoga",
+              "value": "fitness"
+            },
+            "tasting": {
+              "title": "Dégustation",
+              "value": "tasting"
+            },
+            "street_food": {
+              "title": "Cuisine de rue",
+              "value": "street_food"
+            },
+            "cooking_class": {
+              "title": "Cours de cuisine",
+              "value": "cooking_class"
+            },
+            "crafts": {
+              "title": "Artisanat",
+              "value": "crafts"
+            },
+            "books": {
+              "title": "Livres",
+              "value": "books"
+            },
+            "photography": {
+              "title": "Photo",
+              "value": "photography"
+            },
+            "training": {
+              "title": "Formation",
+              "value": "training"
+            },
+            "languages": {
+              "title": "Langues",
+              "value": "languages"
+            },
+            "education": {
+              "title": "Études et bourses",
+              "value": "education"
+            },
+            "health": {
+              "title": "Santé et bien-être",
+              "value": "health"
+            },
+            "business": {
+              "title": "Affaires",
+              "value": "business"
+            },
+            "tech": {
+              "title": "Tech",
+              "value": "tech"
+            },
+            "jobs": {
+              "title": "Emploi",
+              "value": "jobs"
+            },
+            "agriculture": {
+              "title": "Agriculture",
+              "value": "agriculture"
+            },
+            "kids": {
+              "title": "Enfants",
+              "value": "kids"
+            },
+            "family": {
+              "title": "Sortie en famille",
+              "value": "family"
+            },
+            "games": {
+              "title": "Jeux",
+              "value": "games"
+            },
+            "video_games": {
+              "title": "Jeux vidéo",
+              "value": "video_games"
+            },
+            "religious": {
+              "title": "Événement religieux",
+              "value": "religious"
+            },
+            "diaspora": {
+              "title": "Diaspora",
+              "value": "diaspora"
+            },
+            "trip": {
+              "title": "Excursion",
+              "value": "trip"
+            },
+            "hiking": {
+              "title": "Randonnée",
+              "value": "hiking"
+            },
+            "beach": {
+              "title": "Plage",
+              "value": "beach"
             }
+          },
+          "groups": {
+            "music": "Musique",
+            "party": "Fêtes et nuit",
+            "stage": "Scène et écran",
+            "sport": "Sport",
+            "food": "Cuisine",
+            "art": "Art et culture",
+            "learn": "Apprendre",
+            "work": "Travail",
+            "family": "Famille et amis",
+            "community": "Communauté",
+            "outdoors": "Nature et voyage"
           }
         },
         "meet": {

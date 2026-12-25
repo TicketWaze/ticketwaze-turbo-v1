@@ -1,7 +1,7 @@
 import countries from "@/lib/Countries";
 import type { EventDraft } from "@/actions/EventActions";
 import type { MembershipTier } from "@ticketwaze/typescript-config";
-import { EVENT_CATEGORIES } from "@/components/create/CreateParts";
+import { EVENT_CATEGORIES } from "@/lib/eventCategories";
 
 /**
  * What the create form starts with when it is opened from an AI draft.
