@@ -1,4 +1,5 @@
 "use client";
+import { visitorHeader } from "@ticketwaze/product-analytics";
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -192,6 +193,7 @@ export default function SaleCheckout({
         sale.saleId,
         locale,
         giftTo,
+        visitorHeader(),
       );
       if (result.status === "success") {
         toast.success(t("purchaseComplete"));
@@ -211,6 +213,7 @@ export default function SaleCheckout({
         sale.saleId,
         locale,
         giftTo,
+        visitorHeader(),
       );
       if (result.status === "success" && result.clientSecret) {
         setStripeClientSecret(result.clientSecret);
@@ -224,8 +227,20 @@ export default function SaleCheckout({
 
     const result =
       method === "moncash"
-        ? await StartSaleMoncash(accessToken, sale.saleId, locale, giftTo)
-        : await StartSaleNatcash(accessToken, sale.saleId, locale, giftTo);
+        ? await StartSaleMoncash(
+            accessToken,
+            sale.saleId,
+            locale,
+            giftTo,
+            visitorHeader(),
+          )
+        : await StartSaleNatcash(
+            accessToken,
+            sale.saleId,
+            locale,
+            giftTo,
+            visitorHeader(),
+          );
 
     if (result.status === "success" && result.paymentURL) {
       window.location.href = result.paymentURL;

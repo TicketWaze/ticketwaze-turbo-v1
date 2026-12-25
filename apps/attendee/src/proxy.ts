@@ -43,7 +43,10 @@ const middleware = auth(async (req) => {
     const newUrl = new URL(`/${locale}/auth/login`, req.nextUrl.origin);
     // Back to the page that was asked for (e.g. the profile reminder email's
     // /profile?edit=1) once signed in. Locale-less, as the login page expects.
-    const path = req.nextUrl.pathname.replace(new RegExp(`^/${locale}(?=/|$)`), "");
+    const path = req.nextUrl.pathname.replace(
+      new RegExp(`^/${locale}(?=/|$)`),
+      "",
+    );
     if (path && path !== "/") {
       newUrl.searchParams.set("callbackUrl", path + req.nextUrl.search);
     }
@@ -119,5 +122,5 @@ export const config = {
   // Match all pathnames except for
   // - … if they start with `/api`, `/trpc`, `/_next` or `/_vercel`
   // - … the ones containing a dot (e.g. `favicon.ico`)
-  matcher: "/((?!api|trpc|_next|_vercel|.*\\..*).*)",
+  matcher: "/((?!api|tw-relay|trpc|_next|_vercel|.*\\..*).*)",
 };

@@ -1,5 +1,7 @@
 "use server";
 
+import { asBuyer, type Visitor } from "@/lib/asBuyer";
+
 /**
  * Failures carry the API's `code` alongside its `message`. The message is
  * localized copy for ordinary errors, but a refusal for account suspension
@@ -13,6 +15,7 @@ export async function FreeEventTicket(
   eventId: string,
   body: unknown,
   locale: string,
+  visitor?: Visitor,
 ) {
   try {
     const res = await fetch(
@@ -24,6 +27,7 @@ export async function FreeEventTicket(
           Authorization: `Bearer ${accessToken}`,
           "Accept-Language": locale,
           origin: process.env.NEXT_PUBLIC_ATTENDEE_URL!,
+          ...asBuyer(visitor),
         },
         body: JSON.stringify(body),
       },
@@ -58,6 +62,7 @@ export async function BuySaleWallet(
   saleId: string,
   locale: string,
   recipientEmail?: string,
+  visitor?: Visitor,
 ) {
   return startSalePayment(
     "wallet",
@@ -65,6 +70,7 @@ export async function BuySaleWallet(
     saleId,
     locale,
     recipientEmail,
+    visitor,
   );
 }
 
@@ -73,6 +79,7 @@ export async function StartSaleStripe(
   saleId: string,
   locale: string,
   recipientEmail?: string,
+  visitor?: Visitor,
 ) {
   return startSalePayment(
     "stripe",
@@ -80,6 +87,7 @@ export async function StartSaleStripe(
     saleId,
     locale,
     recipientEmail,
+    visitor,
   );
 }
 
@@ -88,6 +96,7 @@ export async function StartSaleMoncash(
   saleId: string,
   locale: string,
   recipientEmail?: string,
+  visitor?: Visitor,
 ) {
   return startSalePayment(
     "moncash",
@@ -95,6 +104,7 @@ export async function StartSaleMoncash(
     saleId,
     locale,
     recipientEmail,
+    visitor,
   );
 }
 
@@ -103,6 +113,7 @@ export async function StartSaleNatcash(
   saleId: string,
   locale: string,
   recipientEmail?: string,
+  visitor?: Visitor,
 ) {
   return startSalePayment(
     "natcash",
@@ -110,6 +121,7 @@ export async function StartSaleNatcash(
     saleId,
     locale,
     recipientEmail,
+    visitor,
   );
 }
 
@@ -133,6 +145,7 @@ async function startSalePayment(
    * trusted as merely "an email to deliver to".
    */
   recipientEmail?: string,
+  visitor?: Visitor,
 ) {
   try {
     const res = await fetch(
@@ -144,6 +157,7 @@ async function startSalePayment(
           Authorization: `Bearer ${accessToken}`,
           "Accept-Language": locale,
           origin: process.env.NEXT_PUBLIC_ATTENDEE_URL!,
+          ...asBuyer(visitor),
         },
         body: JSON.stringify(recipientEmail ? { recipientEmail } : {}),
       },

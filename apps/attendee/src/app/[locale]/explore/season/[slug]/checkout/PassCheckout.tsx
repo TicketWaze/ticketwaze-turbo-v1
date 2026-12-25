@@ -1,4 +1,5 @@
 "use client";
+import { visitorHeader } from "@ticketwaze/product-analytics";
 import { useOpenMethods } from "@/lib/useOpenMethods";
 import { useEffect, useState } from "react";
 import Image from "next/image";
@@ -185,6 +186,7 @@ export default function PassCheckout({
         pass.seasonPassTypeId,
         quantity,
         locale,
+        visitorHeader(),
       );
       if (result.status === "success") {
         toast.success(t("success"));
@@ -203,6 +205,7 @@ export default function PassCheckout({
       quantity,
       locale,
       guest,
+      visitorHeader(),
     );
     if (
       result.status === "success" &&

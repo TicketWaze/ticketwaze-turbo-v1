@@ -22,11 +22,23 @@ const csp = mergeCsp(
     connectSrc: connectForApi(apiUrl),
     reportUri: apiUrl ? `${apiUrl}/csp-report` : undefined,
     reportOnly: true,
-  }
+  },
 );
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  // PostHog's addresses end with a slash (see tw-relay): no detour for them.
+  // Every other one still loses it, as Next does by itself.
+  skipTrailingSlashRedirect: true,
+  async redirects() {
+    return [
+      {
+        source: "/:path((?!tw-relay/).+)/",
+        destination: "/:path",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders({ csp }) }];
   },

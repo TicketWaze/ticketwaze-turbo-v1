@@ -21,7 +21,9 @@ const csp = mergeCsp(CSP_SOURCES.stripe, {
 const nextConfig: NextConfig = {
   reactCompiler: true,
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders({ csp, noindex: true }) }];
+    return [
+      { source: "/(.*)", headers: securityHeaders({ csp, noindex: true }) },
+    ];
   },
   images: {
     remotePatterns: [

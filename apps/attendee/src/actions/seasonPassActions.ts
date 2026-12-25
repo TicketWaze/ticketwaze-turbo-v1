@@ -1,4 +1,5 @@
 "use server";
+import { asBuyer, type Visitor } from "@/lib/asBuyer";
 import { auth } from "@/lib/auth";
 
 /**
@@ -18,6 +19,7 @@ async function call(
   locale: string,
   body?: unknown,
   signedIn = true,
+  visitor?: Visitor,
 ) {
   const session = signedIn ? await auth() : null;
   try {
@@ -30,6 +32,7 @@ async function call(
         ...(session?.user?.accessToken
           ? { Authorization: `Bearer ${session.user.accessToken}` }
           : {}),
+        ...asBuyer(visitor),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
       cache: "no-store",
@@ -72,10 +75,16 @@ export async function BuySeasonPassWallet(
   passTypeId: string,
   quantity: number,
   locale: string,
+  visitor?: Visitor,
 ): Promise<{ status: "success"; orderId: string } | Failed> {
-  return call("POST", `/season-passes/${passTypeId}/payments/wallet`, locale, {
-    quantity,
-  });
+  return call(
+    "POST",
+    `/season-passes/${passTypeId}/payments/wallet`,
+    locale,
+    { quantity },
+    true,
+    visitor,
+  );
 }
 
 /** Stripe (embedded) or a mobile wallet, signed in or as a guest. */
@@ -85,6 +94,7 @@ export async function StartSeasonPassPayment(
   quantity: number,
   locale: string,
   guest?: Guest,
+  visitor?: Visitor,
 ): Promise<
   | { status: "success"; clientSecret?: string; paymentURL?: string }
   | (Failed & { accountExists?: boolean })
@@ -96,10 +106,16 @@ export async function StartSeasonPassPayment(
         locale,
         { quantity, guest },
         false,
+        visitor,
       )
-    : call("POST", `/season-passes/${passTypeId}/payments/${method}`, locale, {
-        quantity,
-      });
+    : call(
+        "POST",
+        `/season-passes/${passTypeId}/payments/${method}`,
+        locale,
+        { quantity },
+        true,
+        visitor,
+      );
 }
 
 /** The Stripe return: records the passes once the session is paid. */
@@ -122,4 +138,3 @@ export async function FinishSeasonPassStripe(
       )
     : call("GET", `/season-passes/stripe/finish/${sessionId}`, locale);
 }
-

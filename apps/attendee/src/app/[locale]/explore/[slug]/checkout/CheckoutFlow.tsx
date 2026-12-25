@@ -546,6 +546,7 @@ export default function CheckoutFlow({
       event.eventId,
       validAttendees,
       locale,
+      visitorHeader(),
     );
     if (result.status === "success") {
       router.push(`/upcoming/${slugify(event.eventName, event.eventId)}`);

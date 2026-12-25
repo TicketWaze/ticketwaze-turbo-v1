@@ -17,11 +17,12 @@ const csp = mergeCsp(
   CSP_SOURCES.googleAnalytics,
   CSP_SOURCES.posthog,
   {
-  imgSrc: cdn ? [`https://${cdn}`] : [],
-  connectSrc: connectForApi(apiUrl),
-  reportUri: apiUrl ? `${apiUrl}/csp-report` : undefined,
-  reportOnly: true,
-});
+    imgSrc: cdn ? [`https://${cdn}`] : [],
+    connectSrc: connectForApi(apiUrl),
+    reportUri: apiUrl ? `${apiUrl}/csp-report` : undefined,
+    reportOnly: true,
+  },
+);
 
 const nextConfig: NextConfig = {
   // Event images on the landing page's sponsored section come from the CDN.
@@ -30,6 +31,18 @@ const nextConfig: NextConfig = {
   },
   /* config options here */
   reactCompiler: true,
+  // PostHog's addresses end with a slash (see tw-relay): no detour for them.
+  // Every other one still loses it, as Next does by itself.
+  skipTrailingSlashRedirect: true,
+  async redirects() {
+    return [
+      {
+        source: "/:path((?!tw-relay/).+)/",
+        destination: "/:path",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders({ csp }) }];
   },

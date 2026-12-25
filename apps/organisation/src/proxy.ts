@@ -38,7 +38,9 @@ export default auth(async (req) => {
   // sign-in error never reached the page that reports it. Falling through to
   // the intl middleware instead adds the locale and keeps the search params.
   const pathname = req.nextUrl.pathname;
-  const hasLocalePrefix = routing.locales.includes(pathnameLocale as "en" | "fr");
+  const hasLocalePrefix = routing.locales.includes(
+    pathnameLocale as "en" | "fr",
+  );
   const pathWithoutLocale = hasLocalePrefix
     ? pathname.slice(pathnameLocale.length + 1) || "/"
     : pathname;
@@ -107,5 +109,5 @@ export default auth(async (req) => {
 });
 
 export const config = {
-  matcher: "/((?!api|trpc|_next|_vercel|.*\\..*).*)",
+  matcher: "/((?!api|tw-relay|trpc|_next|_vercel|.*\\..*).*)",
 };

@@ -1,4 +1,5 @@
 import type { PostHog } from "posthog-js";
+import { RELAY } from "./relay";
 
 /**
  * PRODUCT ANALYTICS (PostHog) for the sites.
@@ -18,6 +19,7 @@ export type Site = "attendee" | "organisation" | "website";
 
 type About = {
   activity_id: string;
+  organisation_id?: string;
   category?: string;
   city?: string | null;
   online?: boolean;
@@ -46,7 +48,6 @@ const onStaging =
 const TOKEN =
   process.env.NEXT_PUBLIC_POSTHOG_TOKEN ||
   (onStaging ? STAGING_TOKEN : undefined);
-const HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com";
 
 /** Whether there is anything to ask the visitor's consent for. */
 export const isProductAnalyticsOn = (): boolean => Boolean(TOKEN);
@@ -119,7 +120,10 @@ export function allowAnalytics(site: Site): void {
         return;
       }
       posthog.init(TOKEN, {
-        api_host: HOST,
+        // Through our own address: many browsers that block ads block
+        // PostHog's too. Whoever refused is not concerned: nothing is sent.
+        api_host: RELAY,
+        ui_host: "https://us.posthog.com",
         defaults: "2026-08-30",
         // Pages are told by hand, with a clean address; clicks and keys never.
         capture_pageview: false,
@@ -135,7 +139,7 @@ export function allowAnalytics(site: Site): void {
         advanced_disable_flags: true,
         person_profiles: "identified_only",
         before_send: (event) => {
-          if (!event) return event;
+          if (!event || tooMany()) return null;
           clean(event.properties);
           clean(event.$set);
           clean(event.$set_once);
@@ -182,6 +186,16 @@ function environment(): "local" | "staging" | "production" {
     : "staging";
 }
 
+/** More than anybody clicks in an hour: a page that loops must not use up the month. */
+const MOST_AN_HOUR = 600;
+let hour = { since: 0, count: 0 };
+function tooMany(): boolean {
+  const now = Date.now();
+  if (now - hour.since > 3_600_000) hour = { since: now, count: 0 };
+  hour.count += 1;
+  return hour.count > MOST_AN_HOUR;
+}
+
 /** Never throws, never waits: nothing may depend on it. */
 function tell(act: (posthog: PostHog) => void): void {
   if (allowed === false || !TOKEN) return;
@@ -197,7 +211,36 @@ export function track<K extends keyof AnalyticsEvents>(
   event: K,
   properties: AnalyticsEvents[K],
 ): void {
-  tell((posthog) => posthog.capture(event, properties));
+  const { organisation_id: organisation } = properties as About;
+  if (!organisation)
+    return tell((posthog) => posthog.capture(event, properties));
+  // An organiser looking at their own activity is not the public. Known at
+  // once, or within three seconds.
+  let told = false;
+  const send = () => {
+    if (told) return;
+    told = true;
+    tell((posthog) =>
+      posthog.capture(event, {
+        ...properties,
+        own_team: own?.has(organisation) ?? false,
+      }),
+    );
+  };
+  if (own) return send();
+  known.push(send);
+  setTimeout(send, 3000);
+}
+
+/** The organisations of whoever is signed in. Undefined while nobody knows. */
+let own: ReadonlySet<string> | undefined;
+let known: (() => void)[] = [];
+export function setOwnOrganisations(ids: string[] | undefined): void {
+  own = ids && new Set(ids);
+  if (!own) return;
+  const late = known;
+  known = [];
+  for (const go of late) go();
 }
 
 export function trackPage(): void {

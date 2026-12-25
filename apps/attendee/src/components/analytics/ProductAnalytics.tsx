@@ -7,6 +7,7 @@ import {
   allowAnalytics,
   holdAnalytics,
   refuseAnalytics,
+  setOwnOrganisations,
   trackPage,
   trackPerson,
 } from "@ticketwaze/product-analytics";
@@ -32,6 +33,27 @@ export default function ProductAnalytics() {
   useEffect(() => {
     if (granted && status !== "loading") trackPerson(userId);
   }, [granted, status, userId]);
+
+  // Which activities are their own: looking at those is not a visit.
+  const accessToken = session?.user?.accessToken;
+  useEffect(() => {
+    if (!granted || status === "loading") return;
+    if (!accessToken) return setOwnOrganisations([]);
+    const controller = new AbortController();
+    setOwnOrganisations(undefined);
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/organisations/self`, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+      signal: controller.signal,
+    })
+      .then((response) => response.json())
+      .then((body: { organisations?: { organisationId: string }[] }) =>
+        setOwnOrganisations(
+          (body.organisations ?? []).map((item) => item.organisationId),
+        ),
+      )
+      .catch(() => {});
+    return () => controller.abort();
+  }, [granted, status, accessToken]);
 
   useEffect(() => {
     if (granted) trackPage();
