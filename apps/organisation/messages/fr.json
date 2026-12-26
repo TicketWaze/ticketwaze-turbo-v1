@@ -582,11 +582,11 @@
       },
       "identity": {
         "title": "Envoyez votre pièce d’identité",
-        "description": "Photos nettes, les quatre coins visibles, sans reflet."
+        "description": "Photos nettes, les quatre coins visibles, sans reflet. Ajoutez les documents un par un."
       },
       "documents": {
         "title": "Documents de l’organisation",
-        "description": "Scans ou photos de vos documents officiels. Le PDF est accepté."
+        "description": "Scans ou photos de vos documents officiels. Le PDF est accepté. Ajoutez les documents un par un."
       },
       "kinds": {
         "passport_front": {

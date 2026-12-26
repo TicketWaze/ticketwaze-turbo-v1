@@ -264,7 +264,8 @@ export default function VerificationWrapper({
         <button
           type="button"
           onClick={() => (onboarding ? setSkipOpen(true) : finishWithoutSubmitting())}
-          className="text-[1.5rem] leading-8 text-neutral-600 hover:text-primary-500 transition-colors"
+          disabled={busy || submitting}
+          className="disabled:opacity-50 disabled:cursor-not-allowed text-[1.5rem] leading-8 text-neutral-600 hover:text-primary-500 transition-colors"
         >
           {onboarding ? t("skip") : t("not_now")}
         </button>
@@ -272,7 +273,12 @@ export default function VerificationWrapper({
     </div>
   );
 
-  const tile = (kind: KycFileKind, optional = false) => {
+  // One document at a time, in order: each opens once those before it are sent.
+  const lockedIn = (kinds: KycFileKind[], kind: KycFileKind) =>
+    uploads[kind]?.status !== "uploading" &&
+    (busy || (!done(kind) && kind !== kinds.find((k) => !done(k))));
+
+  const tile = (kind: KycFileKind, locked: boolean, optional = false) => {
     // The selfie is the face alone, taken with the camera.
     if (kind === "selfie") {
       return (
@@ -280,6 +286,7 @@ export default function VerificationWrapper({
           <KycSelfieCapture
             label={t("kinds.selfie.label")}
             hint={t("kinds.selfie.hint")}
+            locked={locked}
             state={uploads.selfie ?? { status: "idle" }}
             onCapture={(file) => pick("selfie", file)}
           />
@@ -295,6 +302,7 @@ export default function VerificationWrapper({
           formats={t(isPhotoKind(kind) ? "upload.photo_hint" : "upload.doc_hint")}
           accept={isPhotoKind(kind) ? KYC_PHOTO_ACCEPT : KYC_DOCUMENT_ACCEPT}
           optional={optional}
+          locked={locked}
           state={uploads[kind] ?? { status: "idle" }}
           onPick={(file) => pick(kind, file)}
         />
@@ -422,7 +430,7 @@ export default function VerificationWrapper({
                 <div className="flex flex-col gap-16 items-center w-full">
                   <AuthHeading title={t("identity.title")} description={t("identity.description")} />
                   <div className="w-full flex flex-col gap-8">
-                    {identityKinds(idType).map((kind) => tile(kind))}
+                    {identityKinds(idType).map((kind) => tile(kind, lockedIn(identityKinds(idType), kind)))}
                   </div>
                   {actions(identityKinds(idType).every(done), !needsDocuments)}
                 </div>
@@ -436,8 +444,10 @@ export default function VerificationWrapper({
                 <div className="flex flex-col gap-16 items-center w-full">
                   <AuthHeading title={t("documents.title")} description={t("documents.description")} />
                   <div className="w-full flex flex-col gap-8">
-                    {docs.required.map((kind) => tile(kind))}
-                    {docs.optional.map((kind) => tile(kind, true))}
+                    {docs.required.map((kind) => tile(kind, lockedIn(docs.required, kind)))}
+                    {docs.optional.map((kind) =>
+                      tile(kind, lockedIn([...docs.required, ...docs.optional], kind), true),
+                    )}
                   </div>
                   {actions(docs.required.every(done), true)}
                 </div>

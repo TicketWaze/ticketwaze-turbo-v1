@@ -25,6 +25,7 @@ export default function KycUploadTile({
   formats,
   accept,
   optional = false,
+  locked = false,
   state,
   onPick,
 }: {
@@ -35,6 +36,8 @@ export default function KycUploadTile({
   formats: string;
   accept: string;
   optional?: boolean;
+  /** Another document is uploading, or an earlier one is still missing. */
+  locked?: boolean;
   state: UploadState;
   onPick: (file: File) => void;
 }) {
@@ -60,14 +63,14 @@ export default function KycUploadTile({
       className="hidden"
       onChange={(e) => {
         const picked = e.target.files?.[0];
-        if (picked) onPick(picked);
+        if (picked && !locked) onPick(picked);
         e.target.value = "";
       }}
     />
   );
 
   return (
-    <div className="flex flex-col gap-3 w-full">
+    <div className={cn("flex flex-col gap-3 w-full transition-opacity", locked && "opacity-50")}>
       <div className="flex items-baseline justify-between gap-4 px-2">
         <span className="font-medium text-[1.5rem] leading-8 text-deep-100">
           {label}
@@ -82,13 +85,17 @@ export default function KycUploadTile({
           <motion.button
             key="idle"
             type="button"
+            disabled={locked}
             onClick={() => input.current?.click()}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            whileHover={{ scale: 1.01 }}
-            whileTap={{ scale: 0.99 }}
-            className="py-10 px-6 rounded-[2rem] border border-[#e5e5e5] border-dashed bg-[#FBFBFB] hover:border-primary-300 transition-colors flex flex-col items-center gap-4 cursor-pointer"
+            whileHover={locked ? undefined : { scale: 1.01 }}
+            whileTap={locked ? undefined : { scale: 0.99 }}
+            className={cn(
+              "py-10 px-6 rounded-[2rem] border border-[#e5e5e5] border-dashed bg-[#FBFBFB] transition-colors flex flex-col items-center gap-4",
+              locked ? "cursor-not-allowed" : "hover:border-primary-300 cursor-pointer",
+            )}
           >
             <Image src={UploadDocument} alt="" width={24} height={24} />
             <span className="text-[1.5rem] leading-6 text-neutral-500 text-center">
@@ -154,7 +161,8 @@ export default function KycUploadTile({
               <button
                 type="button"
                 onClick={() => input.current?.click()}
-                className="text-[1.4rem] font-medium text-primary-500 hover:underline shrink-0"
+                disabled={locked}
+                className="text-[1.4rem] font-medium text-primary-500 hover:underline disabled:no-underline disabled:cursor-not-allowed shrink-0"
               >
                 {state.status === "error" ? t("retry") : t("replace")}
               </button>

@@ -583,11 +583,11 @@
       },
       "identity": {
         "title": "Upload your ID",
-        "description": "Clear photos with all four corners visible and no glare."
+        "description": "Clear photos with all four corners visible and no glare. Add the documents one by one."
       },
       "documents": {
         "title": "Organisation documents",
-        "description": "Scans or photos of your official papers. PDF is accepted."
+        "description": "Scans or photos of your official papers. PDF is accepted. Add the documents one by one."
       },
       "kinds": {
         "passport_front": {

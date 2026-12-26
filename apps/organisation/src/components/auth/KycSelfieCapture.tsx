@@ -20,11 +20,14 @@ type CameraState = "off" | "starting" | "live" | "denied" | "unavailable";
 export default function KycSelfieCapture({
   label,
   hint,
+  locked = false,
   state,
   onCapture,
 }: {
   label: string;
   hint: string;
+  /** Another document is uploading, or an earlier one is still missing. */
+  locked?: boolean;
   state: UploadState;
   onCapture: (file: File) => void;
 }) {
@@ -109,7 +112,7 @@ export default function KycSelfieCapture({
   const cameraBlocked = camera === "denied" || camera === "unavailable";
 
   return (
-    <div className="flex flex-col gap-3 w-full">
+    <div className={cn("flex flex-col gap-3 w-full transition-opacity", locked && "opacity-50")}>
       <span className="font-medium text-[1.5rem] leading-8 text-deep-100 px-2">{label}</span>
       <input
         ref={upload}
@@ -119,7 +122,7 @@ export default function KycSelfieCapture({
         className="hidden"
         onChange={(e) => {
           const file = e.target.files?.[0];
-          if (file) picked(file);
+          if (file && !locked) picked(file);
           e.target.value = "";
         }}
       />
@@ -167,7 +170,7 @@ export default function KycSelfieCapture({
               <ButtonPrimary
                 type="button"
                 onClick={take}
-                disabled={camera !== "live"}
+                disabled={locked || camera !== "live"}
                 className="flex-[2] h-[5.5rem]"
               >
                 <span className="flex items-center gap-3 justify-center">
@@ -211,7 +214,8 @@ export default function KycSelfieCapture({
               <button
                 type="button"
                 onClick={cameraBlocked ? () => upload.current?.click() : open}
-                className="text-[1.4rem] font-medium text-primary-500 hover:underline shrink-0"
+                disabled={locked}
+                className="text-[1.4rem] font-medium text-primary-500 hover:underline disabled:no-underline disabled:cursor-not-allowed shrink-0"
               >
                 {t("retake")}
               </button>
@@ -235,13 +239,14 @@ export default function KycSelfieCapture({
               </p>
             )}
             <div className="flex flex-col sm:flex-row gap-3 w-full justify-center">
-              <ButtonPrimary type="button" onClick={open} className="h-[5rem] px-10">
+              <ButtonPrimary type="button" onClick={open} disabled={locked} className="h-[5rem] px-10">
                 {cameraBlocked ? t("retry") : t("open")}
               </ButtonPrimary>
               {cameraBlocked && (
                 <button
                   type="button"
                   onClick={() => upload.current?.click()}
+                  disabled={locked}
                   className={cn(pillActionClass, "h-[5rem]")}
                 >
                   {t("upload")}
